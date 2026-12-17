@@ -100,7 +100,12 @@ Die Bildaufnahme des verdeckten Fensters war schwarz. Die interaktive
 Bestätigung des Skin-Wechsels, sichtbare Widgets und Medienwiedergabe sind
 damit nicht abgenommen. Die persönliche Kodi-Installation blieb unangetastet.
 
-GitHub-Pages-Prüfung: ausstehend.
+Release-Commit: a3c97ac auf main.
+GitHub Actions und Pages erfolgreich: https://github.com/c00perFC-hash/NovaMediaCenter/actions/runs/50057344283
+Öffentlich verifiziert: Downloadseite, drei Kodi-Pakete, Universal-ZIP,
+Repository-XML/MD5, Katalog, Lock und alle veröffentlichten SHA-256-Werte.
+Alle 18 Paketbestandteile im Universal-ZIP stimmen mit dem inneren Lock.
+Veröffentlichte Größe des Universal-ZIPs: 6995266 Bytes.
 
 OFFENE GERÄTEPRÜFUNGEN
 Fire TV inklusive D-Pad, Kodi-ARM-Binärmodule, kontogebundene Wiedergabe und
