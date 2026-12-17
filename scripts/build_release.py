@@ -129,7 +129,7 @@ def build(output):
     packages = []
     for addon_id, location in SOURCES.items():
         files = package_files(location)
-        files["LICENSE"] = (ROOT / "LICENSE").read_bytes()
+        files["LICENSE"] = (ROOT / "LICENSE").read_text(encoding="utf-8").encode("utf-8")
         if addon_id == INSTALLER:
             files.update({
                 "resources/omega.json": config_path.read_bytes(),

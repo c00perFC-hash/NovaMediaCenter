@@ -50,7 +50,16 @@ https://c00perfc-hash.github.io/NovaMediaCenter/version.json
 https://c00perfc-hash.github.io/NovaMediaCenter/SHA256SUMS.txt
 
 VERÖFFENTLICHUNG UND ABNAHME
-Lokaler Paketbau erfolgreich, sieben automatisierte Tests bestanden.
-Die Online-Prüfung folgt nach dem GitHub-Pages-Deployment.
+Release-Commit 48aa284 auf main gepusht. GitHub Actions hat den Build und
+Pages-Deploy erfolgreich abgeschlossen.
+https://github.com/c00perFC-hash/NovaMediaCenter/actions/runs/50009266717
+
+Sieben automatisierte Tests bestanden. Öffentlich geprüft: Downloadseite,
+Kodi-lesbarer ZIP-Link im Stammverzeichnis, Installationsanleitung, Feed mit
+beiden Add-ons auf 1.0.1, MD5 des Feeds, Versionsmanifest, alle ZIPs samt
+SHA-256 und Paketinhalt. Das Root-ZIP und das Repository-ZIP im Feed sind
+bytegleich. builds/1.0.1 enthält die tatsächlich veröffentlichten ZIPs und
+Prüfsummen. Der Generator vereinheitlicht die Zeilenenden des Lizenztexts;
+ZIP-Kompression kann zwischen Python-Umgebungen byteweise abweichen.
 Fire-TV-Gerätetest für D-Pad, Kodi-HTTPS-Quellenauswahl und Wiedergabe offen.
 Siehe docs/FIRE_TV_TEST.md.
