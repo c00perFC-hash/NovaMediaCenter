@@ -1,5 +1,11 @@
 # Änderungen
 
+## 3.0.0 Personal Edition – 2026-12-17
+
+- Neue schwarze und goldene Startseite mit fünf nativen Kodi-Kacheln und eigenen Landschaftsbildern.
+- Filme und Serien öffnen die jeweils gewählte Quelle. Das Systemmenü erkennt aktivierte Video-Add-ons und verwaltet Updates und Sicherungen.
+- Lokales Privatpaket, öffentliche Repository-Pakete und getrennte Add-on- und Repository-Kataloge.
+
 ## 2.1.0 Personal Edition – 2026-12-17
 
 - Vier native, direkt ausführbare Kacheln mit eigenen Fantasy-Illustrationen, Goldfokus und festen Maus-/Tastatur-/D-Pad-Wegen.
