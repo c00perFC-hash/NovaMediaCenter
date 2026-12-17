@@ -1,0 +1,40 @@
+Auftrag 011 · NovaMediaCenter 3.1.0 Dirk Edition
+
+Gestaltung
+Schwarz-goldene Nova-Oberfläche mit silberner Typografie und gelbem Fokus.
+Wappen mit goldenem D, schwarzem Schild und gekreuzten Schwertern. Sechs
+Kinomotive zeigen Gebirge, Festung, Ritter, Stadion, Gitarre und Burgtor.
+Vier Begrüßungen folgen Kodis lokaler Uhrzeit. Die fünf Hauptkacheln und
+ihre bestehenden Navigationseinstiege bleiben erhalten.
+
+Aufnahmen und Intro
+Echte Kodi-Aufnahmen: screenshots/3.1.0/{home,movies,series,favorites,system,intro}.png.
+Standalone: builds/3.1.0/NovaMediaCenter-3.1.0-Dirk-Intro.mp4.
+Paketdatei: skins/skin.novamedia/media/nova/dirk-intro.mp4.
+FFmpeg-Messung: 10,00 s, 1920 × 1080, 30 fps, H.264 High, yuv420p,
+AAC-LC 48 kHz Stereo, 4.041.451 Byte. Mittelwert −24,6 dBFS, Spitze −8,1 dBFS.
+Eigenes synthetisiertes Audio und für das Projekt generierte Bildmotive.
+Verwendete Motive und CC BY-SA 4.0: docs/dirk-edition-artwork.md.
+
+Integration
+Das native Kodi-Startfenster ruft den Intro-Einstieg auf. Der Einstieg prüft
+den Nova-Skin, die Sitzung, die Einstellung, bestehende Wiedergaben und die
+lokale Datei. Der Player kehrt nach Ende oder Stopp zur Startseite zurück.
+Der Schutz für laufende Wiedergaben ist automatisiert geprüft. Tonlose
+Wiedergabe verwendet eine zweite Datei mit derselben Videospur. Keine
+Netzwerkverbindung und kein dauerhafter Hintergrunddienst erforderlich.
+
+Abnahme
+Kodi 21.3 Windows, isoliertes portables Profil: automatischer Start und
+natürliches Ende, manuelles Wiederholen, Überspringen per Zurück, Neustart
+mit ausgeschaltetem Intro, Abendbegrüßung an/aus, alle fünf Kacheln,
+Film- und Serienauswahldialoge, Favoriten und direktes Beenden geprüft.
+Fire-TV-Fernbedienung und Leistung wurden nicht auf einem Stick getestet.
+Ein beschädigtes Video und andere Uhrzeitgrenzen wurden nicht praktisch
+simuliert. Die echte Kodi-Installationssprache des Testprofils war Englisch.
+
+Veröffentlichung
+Repository-ID, URLs und Kennungen der Nova-Komponenten bleiben gleich.
+Der Status des Updateversuchs und des Pages-Deployments folgt nach dem Push.
+https://c00perfc-hash.github.io/NovaMediaCenter/
+https://c00perfc-hash.github.io/NovaMediaCenter/repository.novamedia-3.1.0.zip

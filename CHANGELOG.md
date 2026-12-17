@@ -1,5 +1,11 @@
 # Änderungen
 
+## 3.1.0 Dirk Edition – 2026-12-17
+
+- Persönliches Wappen, sechs neue Kinomotive, schwarz-gelbe Fokusmarkierung und tageszeitabhängige Begrüßung.
+- Zehn Sekunden animiertes Offline-Intro mit eigener Tonspur, direkt wiederholbar und über das Systemmenü abschaltbar.
+- Das Repository-Update verwendet weiterhin die bestehenden Add-on-IDs und Quelleneinstellungen.
+
 ## 3.0.1 Personal Edition – 2026-12-17
 
 - Nova fragt Kodi nach allen installierten, aktivierten Video-Add-ons. Film- und Serienquellen bleiben getrennt gespeichert und öffnen das gewählte Add-on direkt.

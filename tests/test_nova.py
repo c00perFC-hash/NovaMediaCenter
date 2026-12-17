@@ -175,6 +175,34 @@ class PersonalSourcesTests(unittest.TestCase):
                                               "script.other": ("script.other", "xbmc.python.script")})
 
 
+class IntroTests(unittest.TestCase):
+    def test_startup_is_once_disabled_is_respected_and_other_media_is_untouched(self):
+        import importlib.util
+        addon = build_release.SOURCES[build_release.INSTALLER]
+        stubs = {name: ModuleType(name) for name in ("xbmc", "xbmcaddon", "xbmcgui", "xbmcvfs")}
+        spec = importlib.util.spec_from_file_location("intro_under_test", addon / "resources/nova/intro.py")
+        intro = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, stubs):
+            spec.loader.exec_module(intro)
+        properties = {}
+        stubs["xbmcgui"].Window = lambda _: SimpleNamespace(
+            getProperty=properties.get, setProperty=lambda k, v: properties.update({k: v}))
+        stubs["xbmc"].getSkinDir = lambda: intro.SKIN_ID
+        stubs["xbmc"].getCondVisibility = lambda label: label.endswith(f"({intro.DISABLED})")
+        with patch.object(stubs["xbmc"], "Player", create=True) as player:
+            self.assertFalse(intro.play(startup=True))
+            stubs["xbmc"].getCondVisibility = lambda _: False
+            self.assertFalse(intro.play(startup=True))
+            player.assert_not_called()
+            stubs["xbmcaddon"].Addon = lambda _: SimpleNamespace(getAddonInfo=lambda _: "/skin")
+            stubs["xbmcvfs"].translatePath = lambda path: path
+            stubs["xbmc"].Monitor = lambda: SimpleNamespace()
+            player.return_value.isPlaying.return_value = True
+            self.assertFalse(intro.play())
+            player.return_value.play.assert_not_called()
+            player.return_value.stop.assert_not_called()
+
+
 class BundleTests(unittest.TestCase):
     def test_platform_uses_kodi_process_bitness(self):
         from resources.nova.edition import architecture

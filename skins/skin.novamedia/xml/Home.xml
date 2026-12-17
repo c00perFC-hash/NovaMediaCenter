@@ -1,94 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<window><defaultcontrol>9001</defaultcontrol><backgroundcolor>background</backgroundcolor><controls>
-<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="CBFFFFFF">nova/horizon-hero.jpg</texture></control>
-<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="AE08090A">nova/pixel.png</texture></control>
-<control type="image"><left>84</left><top>46</top><width>89</width><height>89</height><texture colordiffuse="FFFFFFFF">nova/mark.png</texture></control>
-<control type="label"><left>202</left><top>47</top><width>1200</width><height>86</height><aligny>center</aligny><font>font60</font><textcolor>FFFFE6A6</textcolor><label>NovaMediaCenter</label></control>
-<control type="label"><left>1585</left><top>60</top><width>220</width><height>58</height><aligny>center</aligny><font>font27</font><textcolor>FFE4BD72</textcolor><label>3.0.1</label></control>
-<control type="image"><left>84</left><top>149</top><width>1752</width><height>2</height><texture colordiffuse="FFB88C43">nova/pixel.png</texture></control>
+<window><defaultcontrol>9001</defaultcontrol><backgroundcolor>background</backgroundcolor>
+<animation effect="fade" start="0" end="100" time="240" condition="Window.Previous(FullscreenVideo)">WindowOpen</animation><controls>
+<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="FFFFFFFF">nova/dirk-landscape.jpg</texture></control>
+<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="97090909">nova/pixel.png</texture></control>
+<control type="image"><left>84</left><top>19</top><width>123</width><height>123</height><texture colordiffuse="FFFFFFFF">nova/dirk-crest.png</texture></control>
+<control type="label"><left>232</left><top>31</top><width>970</width><height>63</height><aligny>center</aligny><font>font52_title</font><textcolor>FFD8D2C5</textcolor><label>NOVA MEDIACENTER</label></control>
+<control type="label"><left>236</left><top>93</top><width>540</width><height>40</height><aligny>center</aligny><font>font27</font><textcolor>FFB89546</textcolor><label>D I R K   E D I T I O N</label></control>
+<control type="label"><left>1270</left><top>53</top><width>520</width><height>58</height><aligny>center</aligny><font>font37</font><textcolor>FFFFDD00</textcolor><label>Guten Morgen, Dirk!</label><visible>!Skin.HasSetting(NovaHideGreeting) + System.Time(05:00,11:00)</visible></control>
+<control type="label"><left>1270</left><top>53</top><width>520</width><height>58</height><aligny>center</aligny><font>font37</font><textcolor>FFFFDD00</textcolor><label>Guten Tag, Dirk!</label><visible>!Skin.HasSetting(NovaHideGreeting) + System.Time(11:00,18:00)</visible></control>
+<control type="label"><left>1270</left><top>53</top><width>520</width><height>58</height><aligny>center</aligny><font>font37</font><textcolor>FFFFDD00</textcolor><label>Guten Abend, Dirk!</label><visible>!Skin.HasSetting(NovaHideGreeting) + System.Time(18:00,23:00)</visible></control>
+<control type="label"><left>1270</left><top>53</top><width>520</width><height>58</height><aligny>center</aligny><font>font37</font><textcolor>FFFFDD00</textcolor><label>Gute Nacht, Dirk!</label><visible>!Skin.HasSetting(NovaHideGreeting) + System.Time(23:00,05:00)</visible></control>
+<control type="label"><left>1746</left><top>95</top><width>90</width><height>35</height><aligny>center</aligny><font>font27</font><textcolor>FFB89546</textcolor><label>3.1.0</label></control>
+<control type="image"><left>84</left><top>149</top><width>1752</width><height>2</height><texture colordiffuse="FFB89546">nova/pixel.png</texture></control>
 
     <control type="group">
       <left>84</left><top>187</top><width>854</width><height>546</height>
-      <control type="image"><left>0</left><top>0</top><width>854</width><height>546</height><texture colordiffuse="FF584627">nova/pixel.png</texture></control>
-      <control type="image"><left>3</left><top>3</top><width>848</width><height>540</height><texture colordiffuse="FFFFFFFF">nova/movies-hero.jpg</texture></control>
-      <control type="image"><left>3</left><top>406</top><width>848</width><height>137</height><texture colordiffuse="FFFFFFFF">nova/shade.png</texture></control>
+      <control type="image"><left>0</left><top>0</top><width>854</width><height>546</height><texture colordiffuse="FFB89546">nova/pixel.png</texture></control>
+      <control type="image"><left>3</left><top>3</top><width>848</width><height>540</height><texture colordiffuse="FFFFFFFF">nova/dirk-movies.jpg</texture></control>
+      <control type="image"><left>3</left><top>3</top><width>848</width><height>540</height><texture colordiffuse="FFFFFFFF">nova/dirk-shade.png</texture></control>
       <control type="button" id="9001">
         <left>0</left><top>0</top><width>854</width><height>546</height><label>Filme</label><font>font52_title</font>
         <textcolor>00FFFFFF</textcolor><focusedcolor>00FFFFFF</focusedcolor>
-        <texturefocus>nova/frame-tall.png</texturefocus><texturenofocus>-</texturenofocus>
+        <texturefocus border="8">nova/dirk-focus.png</texturefocus><texturenofocus>-</texturenofocus>
         <animation effect="fade" start="76" end="100" time="115">Focus</animation>
         <onleft>9002</onleft><onright>9002</onright><onup>9003</onup><ondown>9003</ondown><onclick>RunScript(script.novamedia.installer,personal_movies)</onclick>
       </control>
-      <control type="label"><left>35</left><top>428</top><width>754</width><height>72</height><aligny>center</aligny><font>font60</font><textcolor>FFF5E7C3</textcolor><label>Filme</label></control>
+      <control type="label"><left>35</left><top>428</top><width>754</width><height>72</height><aligny>center</aligny><font>font60</font><textcolor>FFD8D2C5</textcolor><label>Filme</label></control>
       <control type="label"><left>39</left><top>502</top><width>774</width><height>34</height><aligny>center</aligny><font>font12</font><textcolor>FFF2D29A</textcolor><label>Deine Filmquelle</label></control>
-      <control type="image"><left>703</left><top>27</top><width>105</width><height>105</height><texture colordiffuse="FFFFFFFF">nova/movies-emblem.png</texture></control>
     </control>
 
     <control type="group">
       <left>982</left><top>187</top><width>854</width><height>546</height>
-      <control type="image"><left>0</left><top>0</top><width>854</width><height>546</height><texture colordiffuse="FF584627">nova/pixel.png</texture></control>
-      <control type="image"><left>3</left><top>3</top><width>848</width><height>540</height><texture colordiffuse="FFFFFFFF">nova/series-hero.jpg</texture></control>
-      <control type="image"><left>3</left><top>406</top><width>848</width><height>137</height><texture colordiffuse="FFFFFFFF">nova/shade.png</texture></control>
+      <control type="image"><left>0</left><top>0</top><width>854</width><height>546</height><texture colordiffuse="FFB89546">nova/pixel.png</texture></control>
+      <control type="image"><left>3</left><top>3</top><width>848</width><height>540</height><texture colordiffuse="FFFFFFFF">nova/dirk-series.jpg</texture></control>
+      <control type="image"><left>3</left><top>3</top><width>848</width><height>540</height><texture colordiffuse="FFFFFFFF">nova/dirk-shade.png</texture></control>
       <control type="button" id="9002">
         <left>0</left><top>0</top><width>854</width><height>546</height><label>Serien</label><font>font52_title</font>
         <textcolor>00FFFFFF</textcolor><focusedcolor>00FFFFFF</focusedcolor>
-        <texturefocus>nova/frame-tall.png</texturefocus><texturenofocus>-</texturenofocus>
+        <texturefocus border="8">nova/dirk-focus.png</texturefocus><texturenofocus>-</texturenofocus>
         <animation effect="fade" start="76" end="100" time="115">Focus</animation>
         <onleft>9001</onleft><onright>9001</onright><onup>9005</onup><ondown>9005</ondown><onclick>RunScript(script.novamedia.installer,personal_series)</onclick>
       </control>
-      <control type="label"><left>35</left><top>428</top><width>754</width><height>72</height><aligny>center</aligny><font>font60</font><textcolor>FFF5E7C3</textcolor><label>Serien</label></control>
+      <control type="label"><left>35</left><top>428</top><width>754</width><height>72</height><aligny>center</aligny><font>font60</font><textcolor>FFD8D2C5</textcolor><label>Serien</label></control>
       <control type="label"><left>39</left><top>502</top><width>774</width><height>34</height><aligny>center</aligny><font>font12</font><textcolor>FFF2D29A</textcolor><label>Deine Serienquelle</label></control>
-      <control type="image"><left>703</left><top>27</top><width>105</width><height>105</height><texture colordiffuse="FFFFFFFF">nova/series-emblem.png</texture></control>
     </control>
 
     <control type="group">
       <left>84</left><top>790</top><width>558</width><height>181</height>
-      <control type="image"><left>0</left><top>0</top><width>558</width><height>181</height><texture colordiffuse="FF584627">nova/pixel.png</texture></control>
-      <control type="image"><left>3</left><top>3</top><width>552</width><height>175</height><texture colordiffuse="FFFFFFFF">nova/favourites.png</texture></control>
-
+      <control type="image"><left>0</left><top>0</top><width>558</width><height>181</height><texture colordiffuse="FFB89546">nova/pixel.png</texture></control>
+      <control type="image"><left>3</left><top>3</top><width>552</width><height>175</height><texture colordiffuse="FFFFFFFF">nova/dirk-favourites.jpg</texture></control>
+      <control type="image"><left>3</left><top>3</top><width>552</width><height>175</height><texture colordiffuse="FFFFFFFF">nova/dirk-shade.png</texture></control>
       <control type="button" id="9003">
         <left>0</left><top>0</top><width>558</width><height>181</height><label>Favoriten</label><font>font52_title</font>
         <textcolor>00FFFFFF</textcolor><focusedcolor>00FFFFFF</focusedcolor>
-        <texturefocus>nova/frame-low.png</texturefocus><texturenofocus>-</texturenofocus>
+        <texturefocus border="8">nova/dirk-focus.png</texturefocus><texturenofocus>-</texturenofocus>
         <animation effect="fade" start="76" end="100" time="115">Focus</animation>
         <onleft>9005</onleft><onright>9004</onright><onup>9001</onup><ondown>9001</ondown><onclick>ActivateWindow(FavouritesBrowser)</onclick>
       </control>
-      <control type="label"><left>35</left><top>0</top><width>458</width><height>181</height><aligny>center</aligny><font>font37</font><textcolor>FFF5E7C3</textcolor><label>Favoriten</label></control>
-
+      <control type="label"><left>35</left><top>0</top><width>458</width><height>181</height><aligny>center</aligny><font>font37</font><textcolor>FFD8D2C5</textcolor><label>Favoriten</label></control>
 
     </control>
 
     <control type="group">
       <left>681</left><top>790</top><width>558</width><height>181</height>
-      <control type="image"><left>0</left><top>0</top><width>558</width><height>181</height><texture colordiffuse="FF584627">nova/pixel.png</texture></control>
-      <control type="image"><left>3</left><top>3</top><width>552</width><height>175</height><texture colordiffuse="FFFFFFFF">nova/system.png</texture></control>
-
+      <control type="image"><left>0</left><top>0</top><width>558</width><height>181</height><texture colordiffuse="FFB89546">nova/pixel.png</texture></control>
+      <control type="image"><left>3</left><top>3</top><width>552</width><height>175</height><texture colordiffuse="FFFFFFFF">nova/dirk-system.jpg</texture></control>
+      <control type="image"><left>3</left><top>3</top><width>552</width><height>175</height><texture colordiffuse="FFFFFFFF">nova/dirk-shade.png</texture></control>
       <control type="button" id="9004">
         <left>0</left><top>0</top><width>558</width><height>181</height><label>System</label><font>font52_title</font>
         <textcolor>00FFFFFF</textcolor><focusedcolor>00FFFFFF</focusedcolor>
-        <texturefocus>nova/frame-low.png</texturefocus><texturenofocus>-</texturenofocus>
+        <texturefocus border="8">nova/dirk-focus.png</texturefocus><texturenofocus>-</texturenofocus>
         <animation effect="fade" start="76" end="100" time="115">Focus</animation>
         <onleft>9003</onleft><onright>9005</onright><onup>9001</onup><ondown>9001</ondown><onclick>RunScript(script.novamedia.installer,personal_system)</onclick>
       </control>
-      <control type="label"><left>35</left><top>0</top><width>458</width><height>181</height><aligny>center</aligny><font>font37</font><textcolor>FFF5E7C3</textcolor><label>System</label></control>
-
+      <control type="label"><left>35</left><top>0</top><width>458</width><height>181</height><aligny>center</aligny><font>font37</font><textcolor>FFD8D2C5</textcolor><label>System</label></control>
 
     </control>
 
     <control type="group">
       <left>1278</left><top>790</top><width>558</width><height>181</height>
-      <control type="image"><left>0</left><top>0</top><width>558</width><height>181</height><texture colordiffuse="FF584627">nova/pixel.png</texture></control>
-      <control type="image"><left>3</left><top>3</top><width>552</width><height>175</height><texture colordiffuse="FFFFFFFF">nova/power.png</texture></control>
-
+      <control type="image"><left>0</left><top>0</top><width>558</width><height>181</height><texture colordiffuse="FFB89546">nova/pixel.png</texture></control>
+      <control type="image"><left>3</left><top>3</top><width>552</width><height>175</height><texture colordiffuse="FFFFFFFF">nova/dirk-power.jpg</texture></control>
+      <control type="image"><left>3</left><top>3</top><width>552</width><height>175</height><texture colordiffuse="FFFFFFFF">nova/dirk-shade.png</texture></control>
       <control type="button" id="9005">
         <left>0</left><top>0</top><width>558</width><height>181</height><label>Beenden</label><font>font52_title</font>
         <textcolor>00FFFFFF</textcolor><focusedcolor>00FFFFFF</focusedcolor>
-        <texturefocus>nova/frame-low.png</texturefocus><texturenofocus>-</texturenofocus>
+        <texturefocus border="8">nova/dirk-focus.png</texturefocus><texturenofocus>-</texturenofocus>
         <animation effect="fade" start="76" end="100" time="115">Focus</animation>
         <onleft>9004</onleft><onright>9003</onright><onup>9002</onup><ondown>9002</ondown><onclick>Quit()</onclick>
       </control>
-      <control type="label"><left>35</left><top>0</top><width>458</width><height>181</height><aligny>center</aligny><font>font37</font><textcolor>FFF5E7C3</textcolor><label>Beenden</label></control>
-
+      <control type="label"><left>35</left><top>0</top><width>458</width><height>181</height><aligny>center</aligny><font>font37</font><textcolor>FFD8D2C5</textcolor><label>Beenden</label></control>
 
     </control>
 </controls></window>

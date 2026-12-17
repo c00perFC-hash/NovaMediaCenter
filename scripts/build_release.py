@@ -205,7 +205,7 @@ def build(output):
     if not screenshots.is_dir():
         screenshots = screenshots.parent
     cards = []
-    for name in ("home", "movies", "series", "favorites", "system"):
+    for name in ("home", "movies", "series", "favorites", "system", "intro"):
         source = screenshots / f"{name}.png"
         if source.is_file():
             destination = output / "screenshots" / source.name

@@ -16,6 +16,7 @@ import xbmcvfs
 from .bundle import SKIN
 from .edition import (SKIN_SETTING, acquire_skin, architecture, install_complete,
                       kodi_snapshot, setting)
+from . import intro
 from .personal import PersonalSources, video_entries
 from .state import Profile, read_json, write_json
 from .updates import release, verify_release
@@ -483,6 +484,10 @@ class Installer:
             ("Add-ons verwalten", lambda: settings_window("ActivateWindow(AddonBrowser,addons://user/,return)")),
             ("Filmquelle konfigurieren", lambda: sources.configure("movies", self.dialog, video_entries(rpc))),
             ("Serienquelle konfigurieren", lambda: sources.configure("series", self.dialog, video_entries(rpc))),
+            ("Intro beim Start aktivieren/deaktivieren", lambda: intro.toggle(intro.DISABLED)),
+            ("Intro erneut abspielen", intro.play),
+            ("Introton ein-/ausschalten", lambda: intro.toggle(intro.SILENT)),
+            ("Persönliche Begrüßung aktivieren/deaktivieren", lambda: intro.toggle(intro.HIDE_GREETING)),
             ("Repositories anzeigen", lambda: settings_window("ActivateWindow(AddonBrowser,addons://repos/,return)")),
             ("Repository-Status prüfen", self.repository_status),
             ("Add-ons aktualisieren", lambda: settings_window("ActivateWindow(AddonBrowser,addons://outdated/,return)")),
@@ -514,6 +519,9 @@ class Installer:
         return False
 
     def route(self, key):
+        if key == "intro_start":
+            intro.play(startup=True)
+            return
         if key == "personal_system":
             self.personal_system()
             return
