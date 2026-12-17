@@ -1,5 +1,7 @@
 """Play the short local Dirk Edition intro without taking over other media."""
+import hashlib
 import os
+from pathlib import Path
 import time
 
 import xbmc
@@ -23,6 +25,19 @@ def toggle(name):
     xbmc.executebuiltin(f"Skin.ToggleSetting({name})", True)
 
 
+def valid_intro(path):
+    video = Path(path)
+    try:
+        expected = video.with_suffix(".sha256").read_text(encoding="ascii").strip()
+        digest = hashlib.sha256()
+        with video.open("rb") as stream:
+            for block in iter(lambda: stream.read(256 * 1024), b""):
+                digest.update(block)
+        return digest.hexdigest() == expected
+    except (OSError, UnicodeError):
+        return False
+
+
 def play(startup=False):
     if xbmc.getSkinDir() != SKIN_ID:
         return False
@@ -39,7 +54,7 @@ def play(startup=False):
     path = os.path.normpath(xbmcvfs.translatePath(f"{skin_path}/media/nova/{filename}"))
     player = xbmc.Player()
     monitor = xbmc.Monitor()
-    if player.isPlaying() or not xbmcvfs.exists(path) or monitor.abortRequested():
+    if player.isPlaying() or not valid_intro(path) or monitor.abortRequested():
         return False
 
     player.play(path)

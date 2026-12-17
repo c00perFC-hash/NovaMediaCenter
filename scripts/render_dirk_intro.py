@@ -1,4 +1,5 @@
 """Render the original Dirk Edition artwork and synthesize its ten-second soundtrack."""
+import hashlib
 import math
 from pathlib import Path
 import random
@@ -172,9 +173,12 @@ def main():
         encoder.stdin.close()
         if encoder.wait():
             raise RuntimeError("FFmpeg konnte das Intro nicht kodieren.")
+    silent = MEDIA / "dirk-intro-silent.mp4"
     subprocess.run([ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(intro),
                     "-map", "0:v:0", "-c", "copy", "-movflags", "+faststart",
-                    str(MEDIA / "dirk-intro-silent.mp4")], check=True)
+                    str(silent)], check=True)
+    for path in (intro, silent):
+        path.with_suffix(".sha256").write_text(hashlib.sha256(path.read_bytes()).hexdigest() + "\n", encoding="ascii")
     shutil.copyfile(intro, WORK / "NovaMediaCenter-3.1.0-Dirk-Intro.mp4")
 
 

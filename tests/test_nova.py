@@ -201,6 +201,14 @@ class IntroTests(unittest.TestCase):
             self.assertFalse(intro.play())
             player.return_value.play.assert_not_called()
             player.return_value.stop.assert_not_called()
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "intro.mp4"
+            self.assertFalse(intro.valid_intro(path))
+            path.write_bytes(b"video")
+            path.with_suffix(".sha256").write_text(hashlib.sha256(b"video").hexdigest())
+            self.assertTrue(intro.valid_intro(path))
+            path.write_bytes(b"corrupt")
+            self.assertFalse(intro.valid_intro(path))
 
 
 class BundleTests(unittest.TestCase):
@@ -265,6 +273,11 @@ class ReleaseTests(unittest.TestCase):
                     platform = root.findtext("./extension[@point='xbmc.addon.metadata']/platform")
                     expected = {"windows", "android"} if package["id"] != build_release.REPO else {"all"}
                     self.assertEqual(set(platform.split()), expected)
+                    if package["id"] == build_release.SKIN:
+                        for stem in ("dirk-intro", "dirk-intro-silent"):
+                            entry = f"{package['id']}/media/nova/{stem}"
+                            digest = hashlib.sha256(archive.read(entry + ".mp4")).hexdigest()
+                            self.assertEqual(digest, archive.read(entry + ".sha256").decode().strip())
             installer = first / next(
                 item["path"] for item in manifest["packages"] if item["id"] == build_release.INSTALLER
             )
