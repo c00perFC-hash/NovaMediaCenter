@@ -82,7 +82,15 @@ class InstallerTests(unittest.TestCase):
                 return addon_id != "plugin.ard"
 
             installer.ensure_addon = install
-            installer.apply_build(["ard", "radio"], False, "test")
+            def settings(method, setting):
+                self.assertEqual(method, "Settings.GetSettingValue")
+                return {"value": "skin.estuary" if setting == "lookandfeel.skin"
+                        else "resource.language.en_gb"}
+
+            with patch.object(app, "rpc", side_effect=settings), patch.object(
+                app.xbmcvfs, "translatePath", return_value=folder, create=True
+            ):
+                installer.apply_build(["ard", "radio"], False, "test")
             self.assertEqual(attempts, ["plugin.ard", "plugin.radio"])
             self.assertIn("Offen: ARD", messages[0])
             self.assertEqual(len(list(installer.profile.backups.glob("*.json"))), 1)
@@ -128,6 +136,38 @@ class InstallerTests(unittest.TestCase):
             command.assert_not_called()
 
 
+class BundleTests(unittest.TestCase):
+    def test_platform_uses_kodi_process_bitness(self):
+        from resources.nova.edition import architecture
+        self.assertEqual(architecture("Android / Fire OS", "aarch64", 32), "android-armv7")
+        self.assertEqual(architecture("Android / Fire OS", "aarch64", 64), "android-arm64")
+        self.assertEqual(architecture("Windows", "AMD64", 64), "windows-x64")
+        self.assertIsNone(architecture("Windows", "AMD64", 32))
+
+    def test_zip_path_traversal_and_rollback(self):
+        from resources.nova.bundle import Placement, package_members
+        for path in ("skin.novamedia/../escaped", "skin.novamedia/C:/escape",
+                     "skin.novamedia/NUL.txt", "foreign/addon.xml"):
+            with self.subTest(path=path):
+                data = io.BytesIO()
+                with ZipFile(data, "w") as archive:
+                    archive.writestr(path, b"x")
+                with ZipFile(data) as archive, self.assertRaises(ValueError):
+                    package_members(archive, "skin.novamedia")
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            addons, stage = root / "addons", root / "stage"
+            for parent, value in ((addons, "old"), (stage, "new")):
+                target = parent / "skin.novamedia"
+                target.mkdir(parents=True)
+                (target / "NOVA-ORIGIN.txt").write_text(value)
+            transaction = Placement(addons, stage)
+            self.assertTrue(transaction.put("skin.novamedia", repair=True))
+            transaction.rollback()
+            self.assertEqual((addons / "skin.novamedia/NOVA-ORIGIN.txt").read_text(), "old")
+
+
 class ReleaseTests(unittest.TestCase):
     def test_release_structure_hashes_and_reproducibility(self):
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
@@ -156,15 +196,19 @@ class ReleaseTests(unittest.TestCase):
                     self.assertIn(package["id"] + "/addon.xml", archive.namelist())
                     root = ET.fromstring(archive.read(package["id"] + "/addon.xml"))
                     platform = root.findtext("./extension[@point='xbmc.addon.metadata']/platform")
-                    expected = {"windows", "android"} if package["id"] == build_release.INSTALLER else {"all"}
+                    expected = {"windows", "android"} if package["id"] != build_release.REPO else {"all"}
                     self.assertEqual(set(platform.split()), expected)
             installer = first / next(
                 item["path"] for item in manifest["packages"] if item["id"] == build_release.INSTALLER
             )
             with ZipFile(installer) as archive:
                 files = archive.namelist()
-                self.assertTrue(any(name.endswith("/1080i/NovaHome.xml") for name in files))
                 self.assertTrue(any(name.endswith("/nova/app.py") for name in files))
+                packaged = json.loads(archive.read(build_release.INSTALLER + "/resources/build/bundle.lock.json"))
+                self.assertTrue(any(item["id"] == "skin.novamedia" for item in packaged["packages"]))
+                self.assertGreaterEqual(len(packaged["packages"]), 10)
+            bundle = manifest["bundle"]
+            self.assertEqual((first / bundle["path"]).read_bytes(), installer.read_bytes())
             feed = (first / "addons/addons.xml").read_bytes()
             self.assertEqual(hashlib.md5(feed, usedforsecurity=False).hexdigest(),
                              (first / "addons/addons.xml.md5").read_text().strip())

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.novamedia" version="2.0.0" name="Nova" provider-name="NovaMediaCenter, Team Kodi">
+  <requires><import addon="xbmc.gui" version="5.17.0"/></requires>
+  <extension point="xbmc.gui.skin" debugging="false">
+    <res width="1920" height="1080" aspect="16:9" default="true" folder="xml"/>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="de_DE">Native Oberfläche von NovaMediaCenter für Kodi 21</summary>
+    <summary lang="en_GB">Native NovaMediaCenter skin for Kodi 21</summary>
+    <description lang="de_DE">Dunkler Kodi-Skin mit Bibliothek, Mediatheken, Live-TV und Nova-Einrichtung.</description>
+    <platform>windows android</platform>
+    <license>GPL-2.0-only AND CC-BY-SA-4.0</license>
+    <source>https://github.com/c00perfc-hash/NovaMediaCenter/tree/main/skins/skin.novamedia</source>
+    <assets><icon>media/nova/mark.png</icon><fanart>media/nova/horizon.png</fanart></assets>
+  </extension>
+</addon>

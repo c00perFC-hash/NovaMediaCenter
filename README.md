@@ -1,37 +1,23 @@
-# NovaMediaCenter 1.0.2
+# NovaMediaCenter 2.0.0 Complete Edition
 
-Deutsches Build für Kodi 21 Omega unter Windows, Android und Fire OS. Der Fire TV Stick 4K bleibt das primäre Zielgerät. Windows dient als Entwicklungs- und Testumgebung. Der Nova Installer kombiniert ein eigenes, dunkles Startmenü mit einer geführten Einrichtung und nativer Kodi-Navigation.
+Deutschsprachiges Kodi-Build mit nativem Nova-Skin, vorkonfigurierten Film-, Serien-, Live-TV- und Mediathekbereichen sowie ressourcenschonenden Startseiten-Widgets. Primär für Fire TV Stick 4K mit Kodi 21 Omega, zusätzlich für Android ARMv7/ARM64 und Windows 10/11 mit Kodi x64.
 
-- [Repository-ZIP 1.0.2](builds/1.0.2/repository.novamedia-1.0.2.zip)
-- [Installer-ZIP 1.0.2](builds/1.0.2/addons/script.novamedia.installer/script.novamedia.installer-1.0.2.zip)
-- [Installation auf Fire TV und Windows](INSTALL.md)
-- [Add-on-Kompatibilität und Quellen](ADDON_COMPATIBILITY.md)
-- [Versionen und SHA-256](builds/1.0.2/SHA256SUMS.txt)
-- [Vorgesehene Downloadseite](https://c00perfc-hash.github.io/NovaMediaCenter/)
+- [Downloadseite und Kodi-Dateimanager-Quelle](https://c00perfc-hash.github.io/NovaMediaCenter/)
+- [Installationsanleitung](INSTALL.md)
+- [Add-on-Katalog und Entscheidungen](ADDON_COMPATIBILITY.md)
+- [Versionen mit SHA-256 für gebündelte Add-ons](addons/bundle.lock.json)
+- [Geprüfte Originalquellen und Versionen](addons/catalog-reviewed.json)
+- [Abschlussbericht](codex-tasks/auftrag-abgeschlossen.txt)
 
-Die Komplettinstallation richtet Deutsch und die empfohlene Auswahl aus dem offiziellen Kodi-Repository ein. Jede Installation kann in Kodis eigenem Bestätigungsdialog angenommen oder übersprungen werden. Bei der benutzerdefinierten Installation lassen sich Sprache und Add-ons auswählen. Das Menü läuft auf dem mit Kodi ausgelieferten Estuary und ist über das Programm-Add-on sowie über einen selbst gesetzten Kodi-Favoriten erreichbar. Das Repository-ZIP ist direkt über die Pages-Adresse im Kodi-Dateimanager auswählbar. **Video-Add-ons** öffnet Kodis Liste aktiver Video-Add-ons, **Entdecken** startet den optionalen TMDb Helper. Eine NAS-Freigabe, ein PVR-Anbieter und persönliche Konten werden in Kodi separat eingerichtet.
+Das Universal-ZIP ist das installierbare Nova-Programm-Add-on. Nach dem Start des Installers aktiviert die Komplettinstallation den nativen Skin. Bibliothek, PVR, Favoriten, Video-Add-ons und Einstellungen verwenden die Kodi-eigenen Fenster.
 
-## Entwickler
-
-| Pfad | Inhalt |
-| --- | --- |
-| `addons/` | Kuratierter Katalog mit Original-IDs |
-| `installer/` | Kodi-Programm-Add-on und Backup-Logik |
-| `repository/` | Repository-Add-on |
-| `configs/` | Omega-Profil und Menüzuordnung |
-| `skins/` | Eigenes Estuary-Fenster |
-| `builds/` | Veröffentlichungsdateien und ZIPs |
-| `scripts/`, `tests/` | Paketgenerator und technische Prüfungen |
-| `docs/` | Downloadseite und Fire-TV-Abnahme |
-| `.github/workflows/` | Erstellung und GitHub-Pages-Deployment |
+## Entwicklung
 
 ```sh
+python scripts/create_home.py
+python scripts/nova_art.py
 python scripts/build_release.py
 python -m unittest discover -s tests -v
 ```
 
-Der Generator benötigt Python 3.9 oder neuer und verwendet die Standardbibliothek. Er validiert XML-Struktur, die XML- und Python-Syntax, die Menü-Zuordnung, die ZIP-Inhalte und die Downloadpfade. Der Workflow baut mit Python 3.11 und veröffentlicht nur von `main`. Aktiviere im GitHub-Repository **Settings → Pages → Build and deployment → Source → GitHub Actions**. [GitHub-Dokumentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-
-Der Repository-Feed enthält ausschließlich die beiden Nova-Pakete. Kodi verwendet `addons.xml.md5` zur Erkennung von Änderungen am Index. `SHA256SUMS.txt` und `version.json` enthalten separat überprüfbare SHA-256-Werte. Die Kodi-Option für Paketprüfsummen über HTTP-Header setzt einen vom Host bereitgestellten Header voraus. [Kodi-Repository-Spezifikation](https://kodi.wiki/view/Add-on_repositories)
-
-Code und Gestaltung von NovaMediaCenter stehen unter [MIT](LICENSE).
+Der Paketgenerator benötigt Python 3.9 oder neuer. GitHub Actions veröffentlicht die Build-Ausgabe aus dem vorhandenen Pages-Workflow. Das Verzeichnis `builds/2.0.0/` ist lokale Ausgabe. Die Original-ZIPs unter `addons/vendor/` und deren Lizenztexte sind fest an den Lock gebunden. Nova-Installer und Repository stehen unter [MIT](LICENSE). Für den Skin gelten die [Skin-Lizenzhinweise](skins/skin.novamedia/NOVA-ORIGIN.txt).

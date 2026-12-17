@@ -6,16 +6,16 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path, PurePosixPath
 import re
-import struct
 import xml.etree.ElementTree as ET
 import zipfile
-import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://c00perfc-hash.github.io/NovaMediaCenter/"
 INSTALLER = "script.novamedia.installer"
 REPO = "repository.novamedia"
-SOURCES = {INSTALLER: ROOT / "installer" / INSTALLER, REPO: ROOT / "repository" / REPO}
+SKIN = "skin.novamedia"
+SOURCES = {SKIN: ROOT / "skins" / SKIN, INSTALLER: ROOT / "installer" / INSTALLER,
+           REPO: ROOT / "repository" / REPO}
 FIXED_DATE = (2026, 12, 17, 0, 0, 0)
 
 
@@ -30,28 +30,18 @@ def digest(data, algorithm="sha256"):
     return hashlib.sha256(data).hexdigest()
 
 
-def pixel_png():
-    def chunk(name, data):
-        payload = name + data
-        return struct.pack(">I", len(data)) + payload + struct.pack(">I", zlib.crc32(payload))
-
-    return (b"\x89PNG\r\n\x1a\n"
-            + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0))
-            + chunk(b"IDAT", zlib.compress(b"\x00\xff\xff\xff"))
-            + chunk(b"IEND", b""))
-
-
 def package_files(source):
     return {path.relative_to(source).as_posix(): path.read_bytes()
             for path in source.rglob("*")
             if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"}
 
 
-def validate_sources(version, documents, layout, catalog, config):
+def validate_sources(version, documents, catalog, config):
     for addon_id, root in documents.items():
         require(root.tag == "addon" and root.get("id") == addon_id and root.get("version") == version,
                 f"ID oder Version stimmt nicht: {addon_id}")
-        require(root.find("./extension[@point='xbmc.addon.metadata']/license").text == "MIT",
+        require(root.find("./extension[@point='xbmc.addon.metadata']/license").text
+                == ("GPL-2.0-only AND CC-BY-SA-4.0" if addon_id == SKIN else "MIT"),
                 f"Lizenz fehlt: {addon_id}")
     program = documents[INSTALLER].find("./extension[@point='xbmc.python.script']")
     require(program.get("library") == "default.py" and (SOURCES[INSTALLER] / "default.py").is_file(),
@@ -59,17 +49,17 @@ def validate_sources(version, documents, layout, catalog, config):
     directory = documents[REPO].find("./extension[@point='xbmc.addon.repository']/dir")
     for tag, suffix in (("info", "addons.xml"), ("checksum", "addons.xml.md5"), ("datadir", "")):
         require(directory.findtext(tag) == BASE + "addons/" + suffix, f"Falscher Repository-Link: {tag}")
-    require(layout.tag == "window" and config["kodi_major"] == 21, "Ungültiges Omega-Layout")
-    buttons = layout.findall("./controls/control[@type='button']")
-    require(len(buttons) == len(config["menu"]) == 12, "Nova benötigt zwölf Menüpunkte")
-    valid_ids = {str(i) for i in range(100, 100 + len(buttons))}
-    require({button.get("id") for button in buttons} == valid_ids, "Ungültige Menü-IDs")
-    require(layout.findtext("defaultcontrol") in valid_ids, "Ungültiger Startfokus")
-    for index, (button, item) in enumerate(zip(buttons, config["menu"])):
-        require(button.get("id") == str(100 + index) and button.findtext("label") == item["label"],
-                "Menütexte oder Reihenfolge weichen vom Profil ab")
-        for direction in ("onup", "ondown", "onleft", "onright"):
-            require(button.findtext(direction) in valid_ids, "Fokus verweist außerhalb des Menüs")
+    require(config["kodi_major"] == 21, "Ungültiges Omega-Profil")
+    native_home = documents[SKIN].find("./extension[@point='xbmc.gui.skin']/res").get("folder")
+    home = ET.parse(SOURCES[SKIN] / native_home / "Home.xml").getroot()
+    navigation = home.find("./controls/control[@id='9000']/content")
+    require(home.findtext("defaultcontrol") == "9000" and len(navigation) == 12,
+            "Das native Kodi-Hauptmenü ist unvollständig")
+    require(all(item.findtext("onclick") for item in navigation), "Native Menüaktion fehlt")
+    definitions = json.loads((ROOT / "configs" / "native-menu.json").read_bytes())
+    require([item.findtext("label") for item in navigation] == [panel[0] for panel in definitions],
+            "Home.xml stimmt nicht mit der Menüdefinition überein")
+    require(len(home.findall(".//content[@target='videos']")) >= 3, "Native Poster-Widgets fehlen")
     for field in ("id", "key"):
         require(len(catalog) == len({item[field] for item in catalog}), f"Doppelter Katalogwert: {field}")
     for item in catalog:
@@ -119,24 +109,51 @@ class PageLinks(HTMLParser):
 def build(output):
     version = (ROOT / "VERSION.txt").read_text(encoding="ascii").strip()
     require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version), "Ungültige Release-Version")
-    layout_path = ROOT / "skins" / "estuary" / "NovaHome.xml"
     config_path = ROOT / "configs" / "omega.json"
     catalog_path = ROOT / "addons" / "catalog.json"
     documents = {key: ET.parse(path / "addon.xml").getroot() for key, path in SOURCES.items()}
-    validate_sources(version, documents, ET.parse(layout_path).getroot(),
-                     json.loads(catalog_path.read_bytes()), json.loads(config_path.read_bytes()))
+    validate_sources(version, documents, json.loads(catalog_path.read_bytes()),
+                     json.loads(config_path.read_bytes()))
     output.mkdir(parents=True, exist_ok=True)
     packages = []
+    locked = json.loads((ROOT / "addons" / "bundle.lock.json").read_bytes())["packages"]
+    bundled_files = {}
+    seen = {"xbmc.gui", "xbmc.python", "kodi.resource", "script.module.pil"}
+    for record in locked:
+        name = f"{record['id']}-{record['version']}.zip"
+        require(record["filename"] == name and "/" not in name and "\\" not in name,
+                f"Ungültiger Paketname: {name}")
+        blob = (ROOT / "addons" / "vendor" / name).read_bytes()
+        require(len(blob) == record["bytes"] and digest(blob) == record["sha256"],
+                f"Originalpaket stimmt nicht mit Lock überein: {name}")
+        require(record["license_files"] and record["platform"] == "all",
+                f"Lizenztext oder Architekturfreigabe fehlt: {name}")
+        with zipfile.ZipFile(ROOT / "addons" / "vendor" / name) as archive:
+            require(set(record["license_files"]) <= set(archive.namelist()), f"Lizenz fehlt: {name}")
+        require(all(dep["optional"] or dep["id"] in seen for dep in record["dependencies"]),
+                f"Fehlende oder falsch sortierte Abhängigkeit: {name}")
+        seen.add(record["id"])
+        bundled_files[f"resources/build/{name}"] = blob
     for addon_id, location in SOURCES.items():
         files = package_files(location)
-        files["LICENSE"] = (ROOT / "LICENSE").read_text(encoding="utf-8").encode("utf-8")
+        if addon_id != SKIN:
+            files["LICENSE"] = (ROOT / "LICENSE").read_text(encoding="utf-8").encode("utf-8")
         if addon_id == INSTALLER:
             files.update({
                 "resources/omega.json": config_path.read_bytes(),
                 "resources/catalog.json": catalog_path.read_bytes(),
-                "resources/skins/default/1080i/NovaHome.xml": layout_path.read_bytes(),
-                "resources/skins/default/media/nova-pixel.png": pixel_png(),
             })
+            files.update(bundled_files)
+            skin = next(package for package in packages if package["id"] == SKIN)
+            skin_path = output / skin["path"]
+            files[f"resources/build/{skin_path.name}"] = skin_path.read_bytes()
+            skin_record = {**skin, "filename": skin_path.name, "platform": "all",
+                           "name": "Nova Skin", "category": "skin", "stable": version,
+                           "license": "GPL-2.0-only AND CC-BY-SA-4.0",
+                           "dependencies": [{"id": "xbmc.gui", "minimum": "5.17.0", "optional": False}]}
+            files["resources/build/bundle.lock.json"] = (
+                json.dumps({"schema": 1, "packages": locked + [skin_record]},
+                           ensure_ascii=False, indent=2) + "\n").encode()
         packages.append(pack(output, addon_id, version, files))
 
     feed = ET.Element("addons")
@@ -149,9 +166,19 @@ def build(output):
     repo_zip_name = Path(repo_zip["path"]).name
     (output / repo_zip_name).write_bytes((output / repo_zip["path"]).read_bytes())
     repo_zip["bootstrap_url"] = BASE + repo_zip_name
-    manifest = {"schema": 1, "version": version, "kodi_major": 21, "packages": packages}
+    installer_zip = next(item for item in packages if item["id"] == INSTALLER)
+    build_name = f"NovaMediaCenter-Build-{version}-Universal.zip"
+    (output / build_name).write_bytes((output / installer_zip["path"]).read_bytes())
+    manifest = {"schema": 1, "version": version, "released": "2026-12-17", "kodi_major": 21,
+                "platforms": ["windows-x64", "android-armv7", "android-arm64"],
+                "packages": packages, "bundle": {"path": build_name, "url": BASE + build_name,
+                  "bytes": installer_zip["bytes"], "sha256": installer_zip["sha256"],
+                  "bundled_components": len(locked) + 1}}
     (output / "version.json").write_bytes((json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
-    checksum_paths = ["addons/addons.xml", "addons/addons.xml.md5", "version.json", repo_zip_name]
+    for name in ("bundle.lock.json", "catalog-reviewed.json"):
+        (output / name).write_bytes((ROOT / "addons" / name).read_bytes())
+    checksum_paths = ["addons/addons.xml", "addons/addons.xml.md5", "version.json",
+                      "bundle.lock.json", "catalog-reviewed.json", repo_zip_name, build_name]
     checksum_paths.extend(item["path"] for item in packages)
     (output / "SHA256SUMS.txt").write_bytes(
         "".join(f"{digest((output / name).read_bytes())}  {name}\n"
@@ -161,6 +188,10 @@ def build(output):
     paths = {item["id"]: item["path"] for item in packages}
     page = (template.replace("@VERSION@", version)
             .replace("@REPO_ZIP@", repo_zip_name).replace("@INSTALLER_ZIP@", paths[INSTALLER]))
+    page = (page.replace("@BUILD_ZIP@", build_name)
+            .replace("@BUILD_SIZE@", f"{installer_zip['bytes'] / (1024 * 1024):.1f} MiB"))
+    for name in ("CHANGELOG.md", "ADDON_COMPATIBILITY.md"):
+        (output / name).write_bytes((ROOT / name).read_bytes())
     (output / "index.html").write_bytes(page.encode("utf-8"))
     (output / "install.txt").write_bytes((ROOT / "INSTALL.md").read_bytes())
     (output / ".nojekyll").touch()

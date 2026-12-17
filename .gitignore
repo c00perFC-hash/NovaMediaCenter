@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Complete Edition release binaries are built by GitHub Actions.
+/builds/2.0.0/

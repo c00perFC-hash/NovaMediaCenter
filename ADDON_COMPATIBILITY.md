@@ -1,58 +1,38 @@
-# Add-on-Kompatibilität für Kodi 21 Omega
+# Add-on-Katalog für NovaMediaCenter 2.0.0
 
-Quellenstand: 17. Dezember 2026. **Standard** bezeichnet die vorausgewählten Add-ons, **optional** die übrigen Auswahleinträge. Die Prüfung umfasst Herkunft, deklarierte Kodi-Version bzw. Android-Pakete, Lizenzangaben und den vorgesehenen Zugriff. Eine Quellprüfung kann die Sicherheit künftiger Updates oder die Funktion eines Streaming-Backends auf Fire OS nicht garantieren. Die Softwarelizenz eines Add-ons und die Zugriffsrechte auf Medien sind getrennt zu beurteilen.
+Stand: 17. Dezember 2026. **Gebündelt** bedeutet, dass das Original-ZIP im Universalpaket liegt. **Originalrepository** bezeichnet ein kompatibles Angebot, auf das Nova bei Bedarf über Kodi zugreift. Der [geprüfte Katalog](addons/catalog-reviewed.json) enthält Omega-Versionen, Plattformangaben und Abhängigkeiten. Der [Bundle-Lock](addons/bundle.lock.json) enthält die tatsächlich ausgelieferten Versionen, Original-URLs, Lizenzen und SHA-256-Werte. Stände beziehen sich auf Kodi 21 und können von neueren Releases für andere Kodi-Versionen abweichen. Die Lizenzen erlauben die Weitergabe der Software unter ihren jeweiligen Bedingungen. Sie gewähren keinen Zugriff auf fremde Medien.
 
-Nova bezieht Add-ons bei der Einrichtung über Kodis Installationsdialog. Sind neben dem offiziellen Kodi- und dem Nova-Repository weitere Repositories aktiv oder fehlt das Kodi-Repository, überlässt Nova die Auswahl der konkreten Quelle dem Nutzer im Kodi-Browser. Nova veröffentlicht ausschließlich eigene Pakete. [Offizielles Kodi-Repository](https://kodi.wiki/view/Official_repository) · [Omega-Paketindex](https://mirrors.kodi.tv/addons/omega/)
+## P0 – xStream und xShip
 
-Kodi 21 unter Windows verwendet denselben Katalog wie Android und Fire OS. Kodi
-löst binäre Add-ons und Abhängigkeiten anhand des Betriebssystems und der
-Architektur auf. Die automatisierte Windows-Prüfung deckt die Installer-Freigabe
-ab; Wiedergabe und externe Dienste gehören zur Geräteabnahme.
-
-## Im Nova Installer verfügbar
-
-| Add-on | Auswahl und Softwarelizenz | Einsatz und Grenzen |
+| | xStream | xShip |
 | --- | --- | --- |
-| [ARD Mediathek](https://kodi.tv/addons/omega/plugin.video.ardmediathek_de/) | Standard · GPL-2.0-only | Öffentlich bereitgestellte ARD-Inhalte; Titel und Regionen nach ARD-Angebot. |
-| [ZDF Mediathek Lite](https://kodi.tv/addons/omega/plugin.video.zdf_de_lite/) | Standard · GPL-2.0-only | Öffentlich bereitgestellte ZDF-Inhalte; ZDF-Beschränkungen gelten. |
-| [Radio Browser](https://kodi.tv/addons/omega/plugin.audio.radiobrowser/) | Standard · GPL-3.0-or-later | DACH-Sender über die Länderauswahl; Verzeichnis mit externen Stream-URLs. Öffentlich freigegebene Sender wählen. |
-| [Global Search](https://kodi.tv/addons/omega/script.globalsearch/) | Standard · GPL-2.0-only | Lokale Kodi-Bibliothek durchsuchen. |
-| [Radio (radio.de)](https://github.com/XBMC-Addons/plugin.audio.radio_de) | Optional · GPL-2.0 laut Projekt | Spiegel enthält das Omega-Paket; Dienstverfügbarkeit am Gerät prüfen. |
-| [Pluto TV PVR](https://kodi.tv/addons/omega/pvr.plutotv/) | Optional · GPL-2.0-or-later | Offizielles Kodi-Verzeichnis führt Windows und Android (armv7/aarch64). Regionale Pluto-Live-Kanäle im Kodi-TV-Menü; tatsächliches Angebot am Gerät prüfen. |
-| [YouTube](https://kodi.tv/addons/omega/plugin.video.youtube/) | Optional · GPL-2.0-only | Öffentlich zugängliche Videos und autorisierte Kontonutzung nach YouTube-Regeln. API-Schlüssel oder Anmeldung können nötig sein; mögliche Service-Komponente des Add-ons. |
-| [Plex](https://kodi.tv/addons/omega/script.plex/) | Optional · GPL-2.0-only | Originalentwickler Plex; ältere Omega-Veröffentlichung, Vermittlung und Login offen. Eigener oder freigegebener Plex-Server. |
-| [PM4K for Plex](https://kodi.tv/addons/omega/script.plexmod/) | Optional · GPL-2.0-only | Im offiziellen Kodi-Verzeichnis gelistete Plex-Alternative mit eigenem Upstream und optionalen Dienstfunktionen. |
-| [IPTV Simple Client](https://kodi.tv/addons/omega/pvr.iptvsimple/) | Optional · GPL-2.0-or-later | Windows und Android armv7/aarch64. Erfordert eine eigene zulässige M3U-Quelle, EPG optional; Nova enthält keine Liste. |
-| [Trakt](https://kodi.tv/addons/omega/script.trakt/) | Optional · GPL-2.0-only | Hintergrunddienst. Bei Kopplung werden Wiedergabedaten und gewählte Bibliotheksdaten mit Trakt synchronisiert. |
-| [Backup](https://kodi.tv/addons/omega/script.xbmcbackup/) | Optional · MIT | Kodi-Profil sichern; Zielordner und Schutz des Backups selbst konfigurieren. |
-| [ARTE Mediathek](https://kodi.tv/addons/omega/plugin.video.artemediathek/) und [ARTE +7](https://kodi.tv/addons/omega/plugin.video.arteplussept/) | Optional · jeweils GPL-2.0-only | Deutsch-französisches öffentliches Angebot; ARTE +7 hat aktuellere Veröffentlichungen. |
-| [ARD Aktuell](https://kodi.tv/addons/omega/plugin.video.ardaktuell/) | Optional · MIT | Aktuell gepflegte Nachrichten-Ergänzung für das deutschsprachige Angebot. |
-| [TMDb Helper](https://kodi.tv/addons/omega/plugin.video.themoviedb.helper/) | Optional · GPL-3.0-or-later laut Kodi-Paket | jurialmunkeys im Omega-Katalog gelistetes Paket. **Entdecken** öffnet die Metadaten-Oberfläche. Optionale Dienstfunktionen sind ein Grund für die freie Auswahl. Nova liefert keine Player-Definitionen oder API-Schlüssel. |
-| [Sportschau](https://kodi.tv/addons/omega/plugin.video.sportschau/) | Optional · GPL-2.0-only | Frei bereitgestellte ARD-Sportvideos und Livestreams; Rechtefenster des Senders gelten. |
-| [ORF ON](https://kodi.tv/addons/omega/plugin.video.orftvthek/) | Optional · GPL-2.0-only | Öffentlich bereitgestelltes Programm des ORF; geografische und zeitliche Verfügbarkeit des Dienstes gilt. |
-| [SRF Play TV](https://kodi.tv/addons/omega/plugin.video.srfplaytv/) | Optional · GPL-3.0-or-later | SRF-Mediathek; Titel sind je nach Region und Rechtefenster verfügbar. |
-| [ORF Radiothek](https://kodi.tv/addons/omega/plugin.audio.radiothek/) | Optional · GPL-2.0-only | Öffentliche Radiostreams und Podcasts aus Österreich. Älteres offizielles Omega-Paket; Backend am Gerät prüfen. |
-| [3sat Mediathek](https://kodi.tv/addons/omega/plugin.video.3satmediathek/) | Optional · GPL-2.0-only | Deutschsprachige Kultur und Dokumentation; älterer Omega-Stand, Backend am Gerät prüfen. |
+| Original | xStream/StreamxStream-Projektportal mit eigener Repository-Version 1.2.4. | Michaz, Originalprojekt `michaz1988.github.io`. |
+| Versionsnachweis | Die öffentliche Weitergabe von 4.3.0.5 ist sekundär dokumentiert. Im aktuellen Originalportal sind weder ein entsprechend datiertes Stable-Release noch ein aktiver Quelltag überprüfbar. Die Repository-Version 1.2.4 ist nicht die Add-on-Version. | Das Originalprojekt belegt das Basispaket 2026.01.18 im Issue vom 23. Februar 2026. Das dort angebotene ZIP ist ein externer Patch. 2026.03.01 findet sich in einem Fremdmanifest; der aktuelle Originalfeed führt `plugin.video.xship` nicht. |
+| Kodi und Abhängigkeiten | Das Portal nennt Python 3 ab Kodi 19. Der konkrete Omega-Build und dessen vollständige Deps sind ohne nachvollziehbaren Originalstand nicht verifiziert. | Die auffindbare Python-3-Variante verwendet unter anderem ResolveURL, requests, six, kodi-six und weitere Module. Der Fremdstand deklariert einen Startdienst. Der Originalstand ist nicht auf Kodi 21 abgenommen. |
+| Lizenz und Quellcode | Für den beanspruchten aktuellen Paketstand fehlen belastbare Lizenz- und Source-Provenance-Nachweise. Die Einbindung externer Webseiten macht die Streamherkunft variabel. | Keine belastbare Paketlizenz oder Integritätskette für ein aktuelles Stable-Original bestätigt. Resolver, Fremdpatches und Startdienst erhöhen die Vertrauensanforderungen. |
+| Medien und Entscheidung | Suche über fremde Stream-Websites; keine belastbare Beschränkung auf vom Rechteinhaber freigegebene Quellen. Ausgeschlossen. | Drittanbieter-Scraper und Hoster; Autorisierung der Quellen nicht belastbar. Ausgeschlossen. |
 
-Mediatheken und Radio zeigen die aktiven Einträge des jeweiligen Katalogbereichs. **Video-Add-ons** öffnet direkt Kodis Liste der aktivierten Video-Add-ons. **Entdecken** öffnet TMDb Helper nach der Installation aus dem offiziellen Kodi-Repository; das separate jurialmunkey-Repository ist dafür entbehrlich.
+[xStream Originalportal](https://streamxstream.github.io/xStreamRepoWeb/) · [Sekundärer Versionshinweis](https://www.digital-eliteboard.com/threads/xstream-letzte-oeffentliche-version-installieren.540464/page-3?amp=1) · [xShip Originalprojekt](https://github.com/michaz1988/michaz1988.github.io) · [Original-Issue zum Basispaket](https://github.com/michaz1988/michaz1988.github.io/issues/61)
 
-## Außerhalb des Nova-Katalogs
+## Gebündelt und offiziell verfügbar
 
-| Add-on | Recherche und Entscheidung |
-| --- | --- |
-| xStream | Das Originalportal veröffentlicht ein Python-3-Add-on für Kodi ab 19. Es durchsucht mehrere fremde Streaming-Websites. Verfügbare Provider lassen sich anhand der Originaldokumentation nicht auf nachweislich freigegebene Angebote begrenzen. Ausgeschlossen. [Originalportal](https://streamxstream.github.io/xStreamRepoWeb/) |
-| xShip | Originalprojekt von Michaz auffindbar. Die Kodi-Python-3-Pakete ziehen Resolver-Abhängigkeiten für Drittanbieter-Streams nach. Eine überprüfbare Freigabe der erreichbaren Quellen und die Fire-OS-Laufzeitfreigabe fehlen. Ausgeschlossen. [Originalprojekt](https://github.com/michaz1988/michaz1988.github.io) |
-| xVAULT | Originalquellcode vorhanden, GPL-3.0-only, Python 3, mit vom Entwickler beschriebenen Omega-/Fire-OS-Builds. Quellenverwaltung enthält externe Scraper, deren Medienfreigabe nicht belastbar belegt ist. Ausgeschlossen. [Originalprojekt](https://github.com/mojomedia1812/xVAULT) |
-| MovieScout | Originalrepository und die als „MovieScout Legal“ beschriebene Variante gefunden. Das Projekt führt einen aktualisierbaren Scraper-Manager und im gleichen Repository ein separates Freischalt-Modul. Die Herstellerbeschreibung allein belegt keine dauerhaft begrenzte Quellenliste oder eine Freigabe der Inhalte. Ausgeschlossen. [Originalrepository](https://github.com/mr-evil1/kodi-media-repo) |
-| Joyn | Original des Community-Clients bei Maven/knaerzche gefunden, GPL-2.0 laut Projekt. Kodinerds führt ein Python-3-Paket. Die Kodi-Plattformkompatibilität allein bestätigt weder einen vom Anbieter autorisierten Client noch die reguläre DRM-Wiedergabe auf Fire OS. Für gebundene Inhalte bleibt die Joyn-App der verifizierbare Anbieterweg. [Originalprojekt](https://github.com/Maven85/plugin.video.joyn) · [Kodinerds-Katalog](https://repo.kodinerds.net/repo/) · [Joyn](https://www.joyn.de/) |
-| RTL+ | Aktuelles Community-Add-on `plugin.video.rtlplus` von mr-evil1 gefunden. Es verwendet die Bedrock-API; der Kodinerds-Katalog führt das Python-3-Paket. Berechtigung für diesen Client und regulärer Konto-/DRM-Pfad auf Fire OS sind ungeprüft. Ausgeschlossen; für Abos steht die RTL+-App bereit. [Originalprojekt](https://github.com/mr-evil1/kodi-media-repo/tree/main/plugin.video.rtlplus) · [Kodinerds-Katalog](https://repo.kodinerds.net/) · [RTL+](https://plus.rtl.de/) |
-| Kodinerds Repository | Originalindex mit Omega-Zweig verifiziert. Über **Download Repo Addon** im Originalindex separat installierbar. Wenn es in Kodi aktiv ist, öffnet **Nova → Einstellungen → Kodinerds-Repository öffnen** seinen Katalog. Auswahl, Lizenz, Herkunft und Freigabe müssen je Paket geprüft werden. Der Nova-Workflow spiegelt keine Kodinerds-Pakete und Nova ändert keine Kodi-Updatequellen-Einstellung. [Originalindex](https://repo.kodinerds.net/) |
-| ARDundZDF (rols1) | Kombiniertes Community-Add-on mit Radio und Podcasts. Quelle und Veröffentlichungen nachvollziehbar; Nova verwendet die beiden Pakete des offiziellen Kodi-Repositorys. [Originalprojekt](https://github.com/rols1/Kodi-Addon-ARDundZDF) |
+| Bereich | Gebündelt | Offizielle Erweiterungen oder Status |
+| --- | --- | --- |
+| Mediatheken | ARD Mediathek, ZDF Mediathek Lite, 3sat, WDR Maus, ZDFtivi | ARTE Mediathek, ARTE +7, ARD Aktuell, Sportschau, Phoenix, ORF ON und SRF Play TV über Kodi. KiKA plus ist ein Kodinerds-Paket außerhalb des Bundles; ZDFtivi und WDR Maus decken einen Teil des Kinderangebots ab. Kein eindeutiger Deutsche-Welle-Client im geprüften Omega-Index; nutzbar über offizielle Senderangebote und die installierten Video-Add-ons. |
+| Filme und Serien | media.ccc.de als Originalzugriff auf öffentlich angebotene Veranstaltungsaufzeichnungen | TMDb Helper liefert Metadaten; Trakt wird optional nach autorisierter Anmeldung aktiv. filmfriend.de setzt ein teilnehmendes Bibliothekskonto voraus. YouTube-Trailer verwenden den offiziellen Kodi-Client mit seinen üblichen Kontoeinstellungen. Keine aus nicht überprüfbaren Quellen importierten TMDb-Player. |
+| Eigene Server | Native SMB-/NFS-/Dateiverwaltung von Kodi | Plex und PM4K aus dem Kodi-Repository; Jellyfin/JellyCon und Emby aus den Originalprojekten. Nova zeigt die im Profil aktivierten Video-Add-ons. [Jellyfin](https://jellyfin.org/docs/general/clients/kodi/) · [Emby](https://emby.media/emby-for-kodi.html) |
+| Live-TV | Native Kodi-TV- und Programmführer-Ziele, Konfigurations-Einstieg | IPTV Simple und Pluto TV PVR als ABI-spezifische Originalpakete. M3U und XMLTV kommen vom Nutzer. Keine allgemeine Senderliste mit ungeklärten Weiterverteilungsrechten. Öffentliche Nachrichtensender und Sportangebote sind über die jeweiligen Mediatheken erreichbar. |
+| Radio und Musik | Native Kodi-Bibliothek und NAS-Einstieg | Radio Browser, radio.de, ORF Radiothek und Podcasts aus dem Kodi-Repository. |
+| System | Global Search, Nova-Skin und zehn gelockte Python-Abhängigkeiten | Deutsch, Backup, InputStream Adaptive, OpenSubtitles.com und die jeweils nötigen Kodi-Module über das Originalrepository. Kodinerds kann separat aus seinem Originalindex hinzugefügt und im Nova Installer geöffnet werden. [Kodinerds](https://repo.kodinerds.net/) |
 
-## Skin-Auswahl
+[Offizieller Kodi-Omega-Katalog](https://kodi.tv/addons/omega/) · [Offizieller Kodi-Paketindex](https://mirrors.kodi.tv/addons/omega/) · [Filmfriend](https://kodi.tv/addons/omega/plugin.video.filmfriend/)
 
-| Skin | Bewertung |
-| --- | --- |
-| Estuary | Mit Kodi 21 geliefert; dient als Basis für das Nova-Startfenster. Das eigene Layout verwendet einen Farb-Hintergrund, zwei Spalten, lokale Schriften und eine sichtbare Fokusmarkierung. Es gibt keine zusätzlichen Widgets und keinen Nova-Dienst. [Kodi-Dokumentation](https://kodi.wiki/view/Add-on:Estuary) |
-| Estuary MOD V2 | Originalzweig **Omega** vorhanden. Kodinerds meldet rund 94 MB für das Omega-Paket; der Autor nennt zusätzliche Abhängigkeiten. Nova setzt für die erste Fire-TV-Version auf Estuary. [Originalzweig](https://github.com/b-jesch/skin.estuary.modv2/tree/Omega) · [Omega-Katalog](https://repo.kodinerds.net/index.php?action=list&scope=all&version=omega/) |
-| Amber / Confluence | Beide im offiziellen Omega-Verzeichnis. Amber bietet eine moderne Bibliotheksansicht; Confluence eine kompakte klassische Oberfläche. Menü, Schrift und Fokus wurden für Estuary ausgelegt. [Amber](https://kodi.tv/addons/omega/skin.amber/) · [Confluence](https://kodi.tv/addons/omega/skin.confluence/) |
+## Weitere Ausschlüsse und Grenzen
+
+- **xVAULT:** GPL-3.0-only laut Original. Die Softwarelizenz deckt keine externen Streamangebote ab. Der Kodi- und Fire-TV-Support im Projekt ersetzt keinen Rechtsnachweis für die eingebundenen Scraper. [Original](https://github.com/mojomedia1812/xVAULT)
+- **MovieScout:** Das Originalprojekt beschreibt eine als legal bezeichnete Variante. Die veränderbaren Scraper und das im selben Repository geführte Freischalt-Modul verhindern eine belastbare Abgrenzung anhand des öffentlich bereitgestellten Pakets. [Original](https://github.com/mr-evil1/kodi-media-repo)
+- **Joyn:** Der Community-Client von Maven/knaerzche ist als GPL-2.0 ausgewiesen. Für sein Kodi-Paket ist der vom Anbieter autorisierte Konto-/DRM-Pfad auf Fire OS nicht bestätigt. Die Joyn-App bleibt der Anbieterweg. [Original](https://github.com/Maven85/plugin.video.joyn)
+- **RTL+:** Der Kodinerds-Client nutzt Bedrock. Autorisierung und regulärer Konto-/DRM-Pfad sind für diesen Kodi-Client nicht verifiziert. Die RTL+-App bleibt der Anbieterweg. [Community-Original](https://github.com/mr-evil1/kodi-media-repo/tree/main/plugin.video.rtlplus)
+- **Filmarchive:** Die Erreichbarkeit eines Archivstreams beweist keine Rechtefreigabe. Nova enthält keinen allgemeinen Scraper für gemischte Filmarchive. Die eingebundene CCC-Bibliothek folgt dem offiziellen Veranstaltungsarchiv und den dortigen Lizenzangaben.
+
+Die gebündelten ZIPs bleiben bytegleich mit den geprüften Kodi-Spiegelpaketen. Sie enthalten ihren Python- bzw. Skriptquellcode und Original-Lizenzdateien. Der Bundle-Lock nennt die Quellprojekte. Nova prüft Hash, Paketgrenzen, Metadaten, Pfade und native Binärfreiheit; eine Quellcode-Vollprüfung sämtlicher Fremdpakete ist kein zugesagter Lieferumfang.

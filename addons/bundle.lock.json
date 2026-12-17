@@ -1,0 +1,588 @@
+{
+  "schema": 1,
+  "packages": [
+    {
+      "id": "script.module.libmediathek4",
+      "name": "libmediathek4",
+      "stable": "1.0.0",
+      "version": "1.0.0",
+      "filename": "script.module.libmediathek4-1.0.0.zip",
+      "source": "https://github.com/sarbes/plugin.video.libmediathek4",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.libmediathek4/script.module.libmediathek4-1.0.0.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "script.module.libmediathek4/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "e0f75bdad4e7bc4db82306995a90385e4c83fad5126a6d11e6425e2fdb66ea8b",
+      "bytes": 22143,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.certifi",
+      "name": "certifi",
+      "stable": "2023.5.7",
+      "version": "2023.5.7",
+      "filename": "script.module.certifi-2023.5.7.zip",
+      "source": "https://github.com/certifi/python-certifi",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.certifi/script.module.certifi-2023.5.7.zip",
+      "license": "MPL-2.0",
+      "license_files": [
+        "script.module.certifi/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "c16d4cd2efe6e57dbb5e8d71a9beb3af213b1e3d717e8b0b24f0cbdc4c645070",
+      "bytes": 162689,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.chardet",
+      "name": "chardet",
+      "stable": "5.1.0",
+      "version": "5.1.0",
+      "filename": "script.module.chardet-5.1.0.zip",
+      "source": "https://github.com/chardet/chardet",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.chardet/script.module.chardet-5.1.0.zip",
+      "license": "LGPL-2.1",
+      "license_files": [
+        "script.module.chardet/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "d5010fc55a9523d86a306ae9e6a8dea0e3248fe079b9ed37280fe86110cd766a",
+      "bytes": 204491,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.idna",
+      "name": "idna",
+      "stable": "3.10.0",
+      "version": "3.10.0",
+      "filename": "script.module.idna-3.10.0.zip",
+      "source": "https://github.com/kjd/idna",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.idna/script.module.idna-3.10.0.zip",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "script.module.idna/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "c4ff34dbfab2736e9214a374d331bd6f558d8b3fea8eb7902e210749509242b3",
+      "bytes": 73349,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.urllib3",
+      "name": "urllib3",
+      "stable": "2.2.3",
+      "version": "2.2.3",
+      "filename": "script.module.urllib3-2.2.3.zip",
+      "source": "https://github.com/urllib3/urllib3",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.urllib3/script.module.urllib3-2.2.3.zip",
+      "license": "MIT",
+      "license_files": [
+        "script.module.urllib3/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "740b2d63bb50eee9fb35f01c567ec8d3588c5bbd548e2b8d280932be30d82f53",
+      "bytes": 130842,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.requests",
+      "name": "requests",
+      "stable": "2.31.0",
+      "version": "2.31.0",
+      "filename": "script.module.requests-2.31.0.zip",
+      "source": "https://github.com/psf/requests",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.requests/script.module.requests-2.31.0.zip",
+      "license": "Apache-2.0",
+      "license_files": [
+        "script.module.requests/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "a5704f0fd7afb4154e1beea9b5f05a002bcd75fa581a1e5fd15ece39bf2bd38a",
+      "bytes": 67576,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.certifi",
+          "minimum": "2023.5.7",
+          "optional": false
+        },
+        {
+          "id": "script.module.chardet",
+          "minimum": "5.1.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.idna",
+          "minimum": "3.4.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.urllib3",
+          "minimum": "1.26.16+matrix.1",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.libzdf",
+      "name": "libzdf",
+      "stable": "5.0.2",
+      "version": "5.0.2",
+      "filename": "script.module.libzdf-5.0.2.zip",
+      "source": "https://github.com/sarbes/script.module.libzdf",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.libzdf/script.module.libzdf-5.0.2.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "script.module.libzdf/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "f16f36eaef93cec655c602a0a529728561d1bf18a40ae9fd15d13cccf0f8996e",
+      "bytes": 20534,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libmediathek4",
+          "minimum": "1.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.19.1",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "plugin.video.3satmediathek",
+      "name": "3sat Mediathek",
+      "stable": "5.0.2",
+      "version": "5.0.2",
+      "filename": "plugin.video.3satmediathek-5.0.2.zip",
+      "source": "https://github.com/sarbes/plugin.video.3satmediathek",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/plugin.video.3satmediathek/plugin.video.3satmediathek-5.0.2.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "plugin.video.3satmediathek/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "0b51f112f3940df31cfa0a1e2f794938965574f42cac5c96ed1adb8707015ddc",
+      "bytes": 215304,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libzdf",
+          "minimum": "5.0.2",
+          "optional": false
+        }
+      ],
+      "category": "mediathek",
+      "priority": "P1",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.libard",
+      "name": "libard",
+      "stable": "6.0.3",
+      "version": "6.0.3",
+      "filename": "script.module.libard-6.0.3.zip",
+      "source": "https://github.com/sarbes/script.module.libard",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.libard/script.module.libard-6.0.3.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "script.module.libard/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "d76a1c6e841a999c1d2cd2d046a35edd6b54df06f862a6f493c73bf14cb68832",
+      "bytes": 19575,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libmediathek4",
+          "minimum": "1.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.19.1",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "plugin.video.ardmediathek_de",
+      "name": "ARD Mediathek",
+      "stable": "6.0.0",
+      "version": "6.0.0",
+      "filename": "plugin.video.ardmediathek_de-6.0.0.zip",
+      "source": "https://github.com/sarbes/plugin.video.ardmediathek_de",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/plugin.video.ardmediathek_de/plugin.video.ardmediathek_de-6.0.0.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "plugin.video.ardmediathek_de/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "0ef74c3c4366cd3ab74ce6333d82e31676db680ced535605d44a67a1d7bdfef0",
+      "bytes": 281597,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libard",
+          "minimum": "6.0.0",
+          "optional": false
+        }
+      ],
+      "category": "mediathek",
+      "priority": "P1",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.routing",
+      "name": "Plugin routing",
+      "stable": "0.2.3+matrix.1",
+      "version": "0.2.3+matrix.1",
+      "filename": "script.module.routing-0.2.3+matrix.1.zip",
+      "source": "https://github.com/tamland/kodi-plugin-routing",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.routing/script.module.routing-0.2.3+matrix.1.zip",
+      "license": "GPL-3.0",
+      "license_files": [
+        "script.module.routing/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "dc9110ffd2a5022feffafb22a710cd95aabe5722c52004f347d3a274f67d00f9",
+      "bytes": 25369,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "plugin.video.media-ccc-de",
+      "name": "media.ccc.de",
+      "stable": "0.3.0+matrix.1",
+      "version": "0.3.0+matrix.1",
+      "filename": "plugin.video.media-ccc-de-0.3.0+matrix.1.zip",
+      "source": "https://github.com/voc/plugin.video.media-ccc-de",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/plugin.video.media-ccc-de/plugin.video.media-ccc-de-0.3.0+matrix.1.zip",
+      "license": "MIT",
+      "license_files": [
+        "plugin.video.media-ccc-de/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "b4cbed973cf769c52bace83fe2baadd55c230059a9828e2e3e83ed2fbaceb23e",
+      "bytes": 259321,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.22.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.routing",
+          "minimum": "0.2.3",
+          "optional": false
+        }
+      ],
+      "category": "mediathek",
+      "priority": "P1",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.libwdr",
+      "name": "libwdr",
+      "stable": "2.0.0",
+      "version": "2.0.0",
+      "filename": "script.module.libwdr-2.0.0.zip",
+      "source": "https://github.com/sarbes/script.module.libwdr",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.libwdr/script.module.libwdr-2.0.0.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "script.module.libwdr/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "5decf9f13228c276ecd0f543ae9e89665d9ad2b783f42e23337c730df33604cb",
+      "bytes": 19775,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libmediathek4",
+          "minimum": "1.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.19.1",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "plugin.video.wdrmaus",
+      "name": "WDR Maus",
+      "stable": "2.0.0",
+      "version": "2.0.0",
+      "filename": "plugin.video.wdrmaus-2.0.0.zip",
+      "source": "https://github.com/sarbes/plugin.video.wdrmaus",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/plugin.video.wdrmaus/plugin.video.wdrmaus-2.0.0.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "plugin.video.wdrmaus/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "7bb7dcfeffd90cc44eaceed9ac4d8e9bfb75d7ccd7d9971206f6a9bafd04a7c3",
+      "bytes": 219049,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.19.1",
+          "optional": false
+        },
+        {
+          "id": "script.module.libwdr",
+          "minimum": "2.0.0",
+          "optional": false
+        }
+      ],
+      "category": "mediathek",
+      "priority": "P1",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "plugin.video.zdf_de_lite",
+      "name": "ZDF Mediathek",
+      "stable": "5.0.2",
+      "version": "5.0.2",
+      "filename": "plugin.video.zdf_de_lite-5.0.2.zip",
+      "source": "https://github.com/sarbes/plugin.video.zdfmediathek",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/plugin.video.zdf_de_lite/plugin.video.zdf_de_lite-5.0.2.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "plugin.video.zdf_de_lite/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "565723ad1e09ebe85309a2a7a23aacbf12981760d71f09684ecba9d53cb59b6c",
+      "bytes": 133813,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libzdf",
+          "minimum": "5.0.2",
+          "optional": false
+        }
+      ],
+      "category": "mediathek",
+      "priority": "P1",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "plugin.video.zdftivi",
+      "name": "ZDF Tivi",
+      "stable": "5.0.2",
+      "version": "5.0.2",
+      "filename": "plugin.video.zdftivi-5.0.2.zip",
+      "source": "https://github.com/sarbes/plugin.video.zdftivi",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/plugin.video.zdftivi/plugin.video.zdftivi-5.0.2.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "plugin.video.zdftivi/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "c8cde32c4dd8418240e93a5f3978c83db6be4ca6d4dfcd26f025eaca0af12ee1",
+      "bytes": 34438,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libzdf",
+          "minimum": "5.0.2",
+          "optional": false
+        }
+      ],
+      "category": "mediathek",
+      "priority": "P1",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.globalsearch",
+      "name": "Global Search",
+      "stable": "9.0.7",
+      "version": "9.0.7",
+      "filename": "script.globalsearch-9.0.7.zip",
+      "source": "https://gitlab.com/ronie/script.globalsearch/",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.globalsearch/script.globalsearch-9.0.7.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "script.globalsearch/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "b1b099c3ac48f12c475c13c177420578a38b2beb1446dda0e73150e7469563a1",
+      "bytes": 1207532,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "category": "program",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    }
+  ]
+}

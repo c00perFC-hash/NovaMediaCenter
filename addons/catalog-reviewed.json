@@ -1,0 +1,1598 @@
+{
+  "schema": 1,
+  "checked": "2026-12-17",
+  "packages": [
+    {
+      "id": "plugin.video.ardmediathek_de",
+      "name": "ARD Mediathek",
+      "stable": "6.0.0",
+      "version": "6.0.0",
+      "filename": "plugin.video.ardmediathek_de-6.0.0.zip",
+      "source": "https://github.com/sarbes/plugin.video.ardmediathek_de",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/plugin.video.ardmediathek_de/plugin.video.ardmediathek_de-6.0.0.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "plugin.video.ardmediathek_de/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "0ef74c3c4366cd3ab74ce6333d82e31676db680ced535605d44a67a1d7bdfef0",
+      "bytes": 281597,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libard",
+          "minimum": "6.0.0",
+          "optional": false
+        }
+      ],
+      "category": "mediathek",
+      "priority": "P1",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "plugin.video.zdf_de_lite",
+      "name": "ZDF Mediathek",
+      "stable": "5.0.2",
+      "version": "5.0.2",
+      "filename": "plugin.video.zdf_de_lite-5.0.2.zip",
+      "source": "https://github.com/sarbes/plugin.video.zdfmediathek",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/plugin.video.zdf_de_lite/plugin.video.zdf_de_lite-5.0.2.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "plugin.video.zdf_de_lite/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "565723ad1e09ebe85309a2a7a23aacbf12981760d71f09684ecba9d53cb59b6c",
+      "bytes": 133813,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libzdf",
+          "minimum": "5.0.2",
+          "optional": false
+        }
+      ],
+      "category": "mediathek",
+      "priority": "P1",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "plugin.video.artemediathek",
+      "name": "ARTE Mediathek",
+      "category": "mediathek",
+      "priority": "P1",
+      "stable": "2.0.1",
+      "version": null,
+      "source": "https://github.com/sarbes/plugin.video.artemediathek",
+      "license": "GPL-2.0-only",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libarte",
+          "minimum": "2.0.1",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "plugin.video.arteplussept",
+      "name": "ARTE +7",
+      "category": "mediathek",
+      "priority": "P1",
+      "stable": "2.1.1",
+      "version": null,
+      "source": "https://github.com/thomas-ernest/plugin.video.arteplussept",
+      "license": "GPL-2.0-only",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.1",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.31.0",
+          "optional": false
+        },
+        {
+          "id": "inputstream.adaptive",
+          "minimum": "21.5.9",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "plugin.video.ardaktuell",
+      "name": "ARD Aktuell",
+      "category": "mediathek",
+      "priority": "P1",
+      "stable": "1.1.1",
+      "version": null,
+      "source": "https://github.com/Heckie75/kodi-addon-ard-aktuell/tree/main/plugin.video.ardaktuell",
+      "license": "MIT",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.25.1",
+          "optional": false
+        },
+        {
+          "id": "script.module.xmltodict",
+          "minimum": "0.12.0+matrix.2",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "plugin.video.3satmediathek",
+      "name": "3sat Mediathek",
+      "stable": "5.0.2",
+      "version": "5.0.2",
+      "filename": "plugin.video.3satmediathek-5.0.2.zip",
+      "source": "https://github.com/sarbes/plugin.video.3satmediathek",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/plugin.video.3satmediathek/plugin.video.3satmediathek-5.0.2.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "plugin.video.3satmediathek/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "0b51f112f3940df31cfa0a1e2f794938965574f42cac5c96ed1adb8707015ddc",
+      "bytes": 215304,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libzdf",
+          "minimum": "5.0.2",
+          "optional": false
+        }
+      ],
+      "category": "mediathek",
+      "priority": "P1",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "plugin.video.sportschau",
+      "name": "Sportschau",
+      "category": "mediathek",
+      "priority": "P1",
+      "stable": "6.0.0",
+      "version": null,
+      "source": "https://github.com/sarbes/plugin.video.sportschau",
+      "license": "GPL-2.0-only",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libmediathek4",
+          "minimum": "1.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libard",
+          "minimum": "6.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.19.1",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "plugin.video.orftvthek",
+      "name": "ORF ON",
+      "category": "mediathek",
+      "priority": "P1",
+      "stable": "1.0.4",
+      "version": null,
+      "source": "https://github.com/s0faking/plugin.video.orftvthek",
+      "license": "GPL-2.0-only",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.routing",
+          "minimum": "0.2.3",
+          "optional": false
+        },
+        {
+          "id": "script.module.inputstreamhelper",
+          "minimum": "0.5.0",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "plugin.video.srfplaytv",
+      "name": "SRF Play TV",
+      "category": "mediathek",
+      "priority": "P1",
+      "stable": "3.1.0",
+      "version": null,
+      "source": "https://github.com/goggle/plugin.video.srfplaytv",
+      "license": "GPL-3.0-or-later",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.srgssr",
+          "minimum": "3.1.0",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "plugin.audio.radiothek",
+      "name": "ORF Radiothek",
+      "category": "radio",
+      "priority": "P2",
+      "stable": "0.1.3+matrix.1",
+      "version": null,
+      "source": "https://github.com/s0faking/plugin.audio.radiothek",
+      "license": "GPL-2.0-only",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "plugin.video.themoviedb.helper",
+      "name": "TMDb Helper (Entdecken)",
+      "category": "tool",
+      "priority": "P2",
+      "stable": "5.4.16",
+      "version": null,
+      "source": "https://kodi.tv/addons/omega/plugin.video.themoviedb.helper/",
+      "license": "GPL-3.0-or-later",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "see Kodi origin",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.1",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.9.1",
+          "optional": false
+        },
+        {
+          "id": "script.module.pil",
+          "minimum": "1.1.7",
+          "optional": false
+        },
+        {
+          "id": "script.module.addon.signals",
+          "minimum": "0.0.6",
+          "optional": false
+        },
+        {
+          "id": "script.module.jurialmunkey",
+          "minimum": "0.2.2",
+          "optional": false
+        },
+        {
+          "id": "script.module.infotagger",
+          "minimum": "0.0.5",
+          "optional": false
+        },
+        {
+          "id": "script.module.beautifulsoup4",
+          "minimum": "4.9.3",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "plugin.audio.radio_de",
+      "name": "Radio (radio.de)",
+      "category": "radio",
+      "priority": "P2",
+      "stable": "3.0.9+matrix.2",
+      "version": null,
+      "source": "https://github.com/XBMC-Addons/plugin.audio.radio_de",
+      "license": "GPL-2.0-only",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.xbmcswift2",
+          "minimum": "19.0.6",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "plugin.audio.radiobrowser",
+      "name": "Radio Browser",
+      "category": "radio",
+      "priority": "P2",
+      "stable": "2.0.0",
+      "version": null,
+      "source": "https://github.com/lookslikematrix/plugin.audio.radiobrowser",
+      "license": "GPL-3.0-or-later",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.31.0",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "script.globalsearch",
+      "name": "Global Search",
+      "stable": "9.0.7",
+      "version": "9.0.7",
+      "filename": "script.globalsearch-9.0.7.zip",
+      "source": "https://gitlab.com/ronie/script.globalsearch/",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.globalsearch/script.globalsearch-9.0.7.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "script.globalsearch/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "b1b099c3ac48f12c475c13c177420578a38b2beb1446dda0e73150e7469563a1",
+      "bytes": 1207532,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "category": "program",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "pvr.plutotv",
+      "name": "Pluto TV (PVR)",
+      "category": "tool",
+      "priority": "P2",
+      "stable": "21.3.3",
+      "version": null,
+      "source": "https://github.com/kodi-pvr/pvr.plutotv",
+      "license": "GPL-2.0-or-later",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "osx-arm64",
+      "dependencies": [
+        {
+          "id": "kodi.binary.global.main",
+          "minimum": "2.0.2",
+          "optional": false
+        },
+        {
+          "id": "kodi.binary.global.filesystem",
+          "minimum": "1.1.8",
+          "optional": false
+        },
+        {
+          "id": "kodi.binary.global.tools",
+          "minimum": "1.0.4",
+          "optional": false
+        },
+        {
+          "id": "kodi.binary.instance.pvr",
+          "minimum": "8.3.0",
+          "optional": false
+        },
+        {
+          "id": "inputstream.adaptive",
+          "minimum": "0",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "plugin.video.youtube",
+      "name": "YouTube",
+      "category": "mediathek",
+      "priority": "P1",
+      "stable": "7.4.4",
+      "version": null,
+      "source": "https://github.com/anxdpanic/plugin.video.youtube",
+      "license": "GPL-2.0-only",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.27.1",
+          "optional": false
+        },
+        {
+          "id": "inputstream.adaptive",
+          "minimum": "19.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.inputstreamhelper",
+          "minimum": "0.2.2",
+          "optional": true
+        },
+        {
+          "id": "script.module.pysocks",
+          "minimum": "0",
+          "optional": true
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "script.plex",
+      "name": "Plex",
+      "category": "tool",
+      "priority": "P2",
+      "stable": "0.3.5",
+      "version": null,
+      "source": "https://github.com/plexinc/plex-for-kodi",
+      "license": "GPL-2.0-only",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.22.0+matrix.1",
+          "optional": false
+        },
+        {
+          "id": "script.module.six",
+          "minimum": "1.14.0+matrix.1",
+          "optional": false
+        },
+        {
+          "id": "script.module.kodi-six",
+          "minimum": "0.1.3.1",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "script.plexmod",
+      "name": "PlexMod",
+      "category": "tool",
+      "priority": "P2",
+      "stable": "1.0.6",
+      "version": null,
+      "source": "https://github.com/pannal/plex-for-kodi",
+      "license": "GPL-2.0-only",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.27.1+matrix.1",
+          "optional": false
+        },
+        {
+          "id": "script.module.six",
+          "minimum": "1.15.0+matrix.1",
+          "optional": false
+        },
+        {
+          "id": "script.module.kodi-six",
+          "minimum": "0.1.3.1",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "pvr.iptvsimple",
+      "name": "IPTV Simple Client",
+      "category": "tool",
+      "priority": "P2",
+      "stable": "21.11.0",
+      "version": null,
+      "source": "https://github.com/kodi-pvr/pvr.iptvsimple",
+      "license": "GPL-2.0-or-later",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "android-armv7",
+      "dependencies": [
+        {
+          "id": "kodi.binary.global.main",
+          "minimum": "2.0.2",
+          "optional": false
+        },
+        {
+          "id": "kodi.binary.global.general",
+          "minimum": "1.0.5",
+          "optional": false
+        },
+        {
+          "id": "kodi.binary.global.filesystem",
+          "minimum": "1.1.8",
+          "optional": false
+        },
+        {
+          "id": "kodi.binary.global.network",
+          "minimum": "1.0.4",
+          "optional": false
+        },
+        {
+          "id": "kodi.binary.global.tools",
+          "minimum": "1.0.4",
+          "optional": false
+        },
+        {
+          "id": "kodi.binary.instance.pvr",
+          "minimum": "8.3.0",
+          "optional": false
+        },
+        {
+          "id": "inputstream.ffmpegdirect",
+          "minimum": "0",
+          "optional": false
+        },
+        {
+          "id": "inputstream.adaptive",
+          "minimum": "0",
+          "optional": false
+        },
+        {
+          "id": "inputstream.rtmp",
+          "minimum": "0",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "script.trakt",
+      "name": "Trakt (Hintergrunddienst, Konto erforderlich)",
+      "category": "tool",
+      "priority": "P2",
+      "stable": "3.9.0",
+      "version": null,
+      "source": "https://github.com/trakt/script.trakt",
+      "license": " GPL-2.0-only",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.dateutil",
+          "minimum": "2.8.1",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "script.xbmcbackup",
+      "name": "Backup (Kodi-Profile)",
+      "category": "tool",
+      "priority": "P2",
+      "stable": "1.7.3",
+      "version": null,
+      "source": "https://github.com/robweber/xbmcbackup",
+      "license": "MIT",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.dateutil",
+          "minimum": "2.8.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.future",
+          "minimum": "0.18.2+matrix.1",
+          "optional": false
+        },
+        {
+          "id": "script.module.dropbox",
+          "minimum": "10.3.1",
+          "optional": false
+        },
+        {
+          "id": "script.module.pyqrcode",
+          "minimum": "1.2.1+matrix.1",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "plugin.video.phoenixmediathek",
+      "name": "Phoenix Mediathek",
+      "category": "mediathek",
+      "priority": "P1",
+      "stable": "3.0.0",
+      "version": null,
+      "source": "https://github.com/sarbes/plugin.video.phoenixmediathek",
+      "license": "GPL-2.0-only",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libmediathek4",
+          "minimum": "1.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.19.1",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "plugin.video.wdrmaus",
+      "name": "WDR Maus",
+      "stable": "2.0.0",
+      "version": "2.0.0",
+      "filename": "plugin.video.wdrmaus-2.0.0.zip",
+      "source": "https://github.com/sarbes/plugin.video.wdrmaus",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/plugin.video.wdrmaus/plugin.video.wdrmaus-2.0.0.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "plugin.video.wdrmaus/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "7bb7dcfeffd90cc44eaceed9ac4d8e9bfb75d7ccd7d9971206f6a9bafd04a7c3",
+      "bytes": 219049,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.19.1",
+          "optional": false
+        },
+        {
+          "id": "script.module.libwdr",
+          "minimum": "2.0.0",
+          "optional": false
+        }
+      ],
+      "category": "mediathek",
+      "priority": "P1",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "plugin.video.zdftivi",
+      "name": "ZDF Tivi",
+      "stable": "5.0.2",
+      "version": "5.0.2",
+      "filename": "plugin.video.zdftivi-5.0.2.zip",
+      "source": "https://github.com/sarbes/plugin.video.zdftivi",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/plugin.video.zdftivi/plugin.video.zdftivi-5.0.2.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "plugin.video.zdftivi/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "c8cde32c4dd8418240e93a5f3978c83db6be4ca6d4dfcd26f025eaca0af12ee1",
+      "bytes": 34438,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libzdf",
+          "minimum": "5.0.2",
+          "optional": false
+        }
+      ],
+      "category": "mediathek",
+      "priority": "P1",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "plugin.video.media-ccc-de",
+      "name": "media.ccc.de",
+      "stable": "0.3.0+matrix.1",
+      "version": "0.3.0+matrix.1",
+      "filename": "plugin.video.media-ccc-de-0.3.0+matrix.1.zip",
+      "source": "https://github.com/voc/plugin.video.media-ccc-de",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/plugin.video.media-ccc-de/plugin.video.media-ccc-de-0.3.0+matrix.1.zip",
+      "license": "MIT",
+      "license_files": [
+        "plugin.video.media-ccc-de/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "b4cbed973cf769c52bace83fe2baadd55c230059a9828e2e3e83ed2fbaceb23e",
+      "bytes": 259321,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.22.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.routing",
+          "minimum": "0.2.3",
+          "optional": false
+        }
+      ],
+      "category": "mediathek",
+      "priority": "P1",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "plugin.audio.podcasts",
+      "name": "Podcasts",
+      "category": "radio",
+      "priority": "P2",
+      "stable": "2.3.3",
+      "version": null,
+      "source": "https://github.com/Heckie75/kodi-addon-podcast",
+      "license": "MIT",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.25.1",
+          "optional": false
+        },
+        {
+          "id": "script.module.xmltodict",
+          "minimum": "0.12.0+matrix.2",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "inputstream.adaptive",
+      "name": "InputStream Adaptive",
+      "category": "tool",
+      "priority": "P2",
+      "stable": "21.5.25",
+      "version": null,
+      "source": "https://github.com/xbmc/inputstream.adaptive",
+      "license": "GPL-2.0-or-later",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "android-armv7",
+      "dependencies": [
+        {
+          "id": "kodi.binary.global.main",
+          "minimum": "2.0.2",
+          "optional": false
+        },
+        {
+          "id": "kodi.binary.global.general",
+          "minimum": "1.0.5",
+          "optional": false
+        },
+        {
+          "id": "kodi.binary.global.gui",
+          "minimum": "5.15.0",
+          "optional": false
+        },
+        {
+          "id": "kodi.binary.global.filesystem",
+          "minimum": "1.1.9",
+          "optional": false
+        },
+        {
+          "id": "kodi.binary.global.tools",
+          "minimum": "1.0.4",
+          "optional": false
+        },
+        {
+          "id": "kodi.binary.instance.inputstream",
+          "minimum": "3.3.0",
+          "optional": false
+        },
+        {
+          "id": "kodi.binary.instance.videocodec",
+          "minimum": "2.1.0",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "plugin.video.filmfriend",
+      "name": "filmfriend (Bibliothekskonto)",
+      "category": "mediathek",
+      "priority": "P1",
+      "stable": "1.0.0",
+      "version": null,
+      "source": "https://github.com/sarbes/plugin.video.filmfriend",
+      "license": "GPL-2.0-only",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libmediathek4",
+          "minimum": "1.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.19.1",
+          "optional": false
+        },
+        {
+          "id": "inputstream.adaptive",
+          "minimum": "2.5.4",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "service.subtitles.opensubtitles-com",
+      "name": "OpenSubtitles.com",
+      "category": "tool",
+      "priority": "P2",
+      "stable": "1.0.90",
+      "version": null,
+      "source": "https://github.com/opensubtitles-dev/service.subtitles.opensubtitles-com",
+      "license": "GPL-2.0-only",
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "all",
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.25.1+matrix.1",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "resource.language.de_de",
+      "name": "Deutsch",
+      "category": "tool",
+      "priority": "P2",
+      "stable": "11.0.114",
+      "version": null,
+      "source": "https://kodi.tv/addons/omega/resource.language.de_de/",
+      "license": null,
+      "sha256": null,
+      "kodi": "21 Omega",
+      "platform": "see Kodi origin",
+      "dependencies": [
+        {
+          "id": "kodi.resource",
+          "minimum": "1.0.0",
+          "optional": false
+        }
+      ],
+      "status": "original-repository",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "script.module.libmediathek4",
+      "name": "libmediathek4",
+      "stable": "1.0.0",
+      "version": "1.0.0",
+      "filename": "script.module.libmediathek4-1.0.0.zip",
+      "source": "https://github.com/sarbes/plugin.video.libmediathek4",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.libmediathek4/script.module.libmediathek4-1.0.0.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "script.module.libmediathek4/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "e0f75bdad4e7bc4db82306995a90385e4c83fad5126a6d11e6425e2fdb66ea8b",
+      "bytes": 22143,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.certifi",
+      "name": "certifi",
+      "stable": "2023.5.7",
+      "version": "2023.5.7",
+      "filename": "script.module.certifi-2023.5.7.zip",
+      "source": "https://github.com/certifi/python-certifi",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.certifi/script.module.certifi-2023.5.7.zip",
+      "license": "MPL-2.0",
+      "license_files": [
+        "script.module.certifi/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "c16d4cd2efe6e57dbb5e8d71a9beb3af213b1e3d717e8b0b24f0cbdc4c645070",
+      "bytes": 162689,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.chardet",
+      "name": "chardet",
+      "stable": "5.1.0",
+      "version": "5.1.0",
+      "filename": "script.module.chardet-5.1.0.zip",
+      "source": "https://github.com/chardet/chardet",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.chardet/script.module.chardet-5.1.0.zip",
+      "license": "LGPL-2.1",
+      "license_files": [
+        "script.module.chardet/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "d5010fc55a9523d86a306ae9e6a8dea0e3248fe079b9ed37280fe86110cd766a",
+      "bytes": 204491,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.idna",
+      "name": "idna",
+      "stable": "3.10.0",
+      "version": "3.10.0",
+      "filename": "script.module.idna-3.10.0.zip",
+      "source": "https://github.com/kjd/idna",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.idna/script.module.idna-3.10.0.zip",
+      "license": "BSD-3-Clause",
+      "license_files": [
+        "script.module.idna/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "c4ff34dbfab2736e9214a374d331bd6f558d8b3fea8eb7902e210749509242b3",
+      "bytes": 73349,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.urllib3",
+      "name": "urllib3",
+      "stable": "2.2.3",
+      "version": "2.2.3",
+      "filename": "script.module.urllib3-2.2.3.zip",
+      "source": "https://github.com/urllib3/urllib3",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.urllib3/script.module.urllib3-2.2.3.zip",
+      "license": "MIT",
+      "license_files": [
+        "script.module.urllib3/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "740b2d63bb50eee9fb35f01c567ec8d3588c5bbd548e2b8d280932be30d82f53",
+      "bytes": 130842,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.requests",
+      "name": "requests",
+      "stable": "2.31.0",
+      "version": "2.31.0",
+      "filename": "script.module.requests-2.31.0.zip",
+      "source": "https://github.com/psf/requests",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.requests/script.module.requests-2.31.0.zip",
+      "license": "Apache-2.0",
+      "license_files": [
+        "script.module.requests/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "a5704f0fd7afb4154e1beea9b5f05a002bcd75fa581a1e5fd15ece39bf2bd38a",
+      "bytes": 67576,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.certifi",
+          "minimum": "2023.5.7",
+          "optional": false
+        },
+        {
+          "id": "script.module.chardet",
+          "minimum": "5.1.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.idna",
+          "minimum": "3.4.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.urllib3",
+          "minimum": "1.26.16+matrix.1",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.libzdf",
+      "name": "libzdf",
+      "stable": "5.0.2",
+      "version": "5.0.2",
+      "filename": "script.module.libzdf-5.0.2.zip",
+      "source": "https://github.com/sarbes/script.module.libzdf",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.libzdf/script.module.libzdf-5.0.2.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "script.module.libzdf/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "f16f36eaef93cec655c602a0a529728561d1bf18a40ae9fd15d13cccf0f8996e",
+      "bytes": 20534,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libmediathek4",
+          "minimum": "1.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.19.1",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.libard",
+      "name": "libard",
+      "stable": "6.0.3",
+      "version": "6.0.3",
+      "filename": "script.module.libard-6.0.3.zip",
+      "source": "https://github.com/sarbes/script.module.libard",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.libard/script.module.libard-6.0.3.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "script.module.libard/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "d76a1c6e841a999c1d2cd2d046a35edd6b54df06f862a6f493c73bf14cb68832",
+      "bytes": 19575,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libmediathek4",
+          "minimum": "1.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.19.1",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.routing",
+      "name": "Plugin routing",
+      "stable": "0.2.3+matrix.1",
+      "version": "0.2.3+matrix.1",
+      "filename": "script.module.routing-0.2.3+matrix.1.zip",
+      "source": "https://github.com/tamland/kodi-plugin-routing",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.routing/script.module.routing-0.2.3+matrix.1.zip",
+      "license": "GPL-3.0",
+      "license_files": [
+        "script.module.routing/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "dc9110ffd2a5022feffafb22a710cd95aabe5722c52004f347d3a274f67d00f9",
+      "bytes": 25369,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "script.module.libwdr",
+      "name": "libwdr",
+      "stable": "2.0.0",
+      "version": "2.0.0",
+      "filename": "script.module.libwdr-2.0.0.zip",
+      "source": "https://github.com/sarbes/script.module.libwdr",
+      "package_url": "https://mirrors.mit.edu/kodi/addons/omega/script.module.libwdr/script.module.libwdr-2.0.0.zip",
+      "license": "GPL-2.0-only",
+      "license_files": [
+        "script.module.libwdr/LICENSE.txt"
+      ],
+      "platform": "all",
+      "kodi": "21 Omega",
+      "checked": "2026-12-17",
+      "sha256": "5decf9f13228c276ecd0f543ae9e89665d9ad2b783f42e23337c730df33604cb",
+      "bytes": 19775,
+      "dependencies": [
+        {
+          "id": "xbmc.python",
+          "minimum": "3.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.libmediathek4",
+          "minimum": "1.0.0",
+          "optional": false
+        },
+        {
+          "id": "script.module.requests",
+          "minimum": "2.19.1",
+          "optional": false
+        }
+      ],
+      "category": "dependency",
+      "priority": "P2",
+      "status": "bundled",
+      "redistribution": "Redistributable per original license; package and source notices preserved"
+    },
+    {
+      "id": "plugin.video.xstream",
+      "name": "xStream",
+      "category": "video",
+      "priority": "P0",
+      "stable": null,
+      "version": null,
+      "source": "https://streamxstream.github.io/xStreamRepoWeb/",
+      "license": null,
+      "sha256": null,
+      "kodi": "see origin",
+      "platform": "see origin",
+      "dependencies": [],
+      "status": "excluded",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17",
+      "reason": "Stable-Original nicht überprüfbar; externe Quellen ohne belastbare Rechtefreigabe."
+    },
+    {
+      "id": "plugin.video.xship",
+      "name": "xShip",
+      "category": "video",
+      "priority": "P0",
+      "stable": null,
+      "version": null,
+      "source": "https://github.com/michaz1988/michaz1988.github.io/issues/61",
+      "license": null,
+      "sha256": null,
+      "kodi": "see origin",
+      "platform": "see origin",
+      "dependencies": [],
+      "status": "excluded",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17",
+      "reason": "2026.01.18 im Original-Issue; Fremdmanifest 2026.03.01; Quellenautorisierung fehlt."
+    },
+    {
+      "id": "plugin.video.xvault",
+      "name": "xVAULT",
+      "category": "video",
+      "priority": "P1",
+      "stable": null,
+      "version": null,
+      "source": "https://github.com/mojomedia1812/xVAULT",
+      "license": "GPL-3.0-only",
+      "sha256": null,
+      "kodi": "see origin",
+      "platform": "see origin",
+      "dependencies": [],
+      "status": "excluded",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17",
+      "reason": "Nicht nachgewiesene Medienfreigabe für externe Scraper."
+    },
+    {
+      "id": "plugin.video.moviescout",
+      "name": "MovieScout",
+      "category": "video",
+      "priority": "P1",
+      "stable": null,
+      "version": null,
+      "source": "https://github.com/mr-evil1/kodi-media-repo/tree/main/plugin.video.moviescout",
+      "license": null,
+      "sha256": null,
+      "kodi": "see origin",
+      "platform": "see origin",
+      "dependencies": [],
+      "status": "excluded",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17",
+      "reason": "Veränderbare Scraper; Rechteabgrenzung des Pakets ungeklärt."
+    },
+    {
+      "id": "plugin.video.joyn",
+      "name": "Joyn",
+      "category": "video",
+      "priority": "P1",
+      "stable": "2.5.47+matrix.1",
+      "version": null,
+      "source": "https://github.com/Maven85/plugin.video.joyn",
+      "license": "GPL-2.0",
+      "sha256": null,
+      "kodi": "see origin",
+      "platform": "see origin",
+      "dependencies": [],
+      "status": "excluded",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17",
+      "reason": "Vom Anbieter autorisierter Konto- und DRM-Pfad ungeprüft."
+    },
+    {
+      "id": "plugin.video.rtlplus",
+      "name": "RTL+",
+      "category": "video",
+      "priority": "P1",
+      "stable": "2026.12.16",
+      "version": null,
+      "source": "https://github.com/mr-evil1/kodi-media-repo/tree/main/plugin.video.rtlplus",
+      "license": null,
+      "sha256": null,
+      "kodi": "see origin",
+      "platform": "see origin",
+      "dependencies": [],
+      "status": "excluded",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17",
+      "reason": "Autorisierung und DRM-Pfad des Bedrock-Clients ungeprüft."
+    },
+    {
+      "id": "plugin.video.kika_de",
+      "name": "KiKA plus",
+      "category": "video",
+      "priority": "P1",
+      "stable": "3.5.0+matrix.1",
+      "version": null,
+      "source": "https://repo.kodinerds.net/repo/",
+      "license": null,
+      "sha256": null,
+      "kodi": "see origin",
+      "platform": "see origin",
+      "dependencies": [],
+      "status": "external",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17",
+      "reason": "Aus Kodinerds; Lizenz des konkreten Pakets nicht als Nova-Weitergabe bestätigt."
+    },
+    {
+      "id": "plugin.video.jellyfin",
+      "name": "Jellyfin for Kodi",
+      "category": "video",
+      "priority": "P1",
+      "stable": null,
+      "version": null,
+      "source": "https://jellyfin.org/docs/general/clients/kodi/",
+      "license": "GPL-2.0",
+      "sha256": null,
+      "kodi": "see origin",
+      "platform": "see origin",
+      "dependencies": [],
+      "status": "external",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17",
+      "reason": "Separates Originalrepo und eigener Server."
+    },
+    {
+      "id": "plugin.video.emby-next-gen",
+      "name": "Emby for Kodi",
+      "category": "video",
+      "priority": "P1",
+      "stable": null,
+      "version": null,
+      "source": "https://emby.media/emby-for-kodi.html",
+      "license": null,
+      "sha256": null,
+      "kodi": "see origin",
+      "platform": "see origin",
+      "dependencies": [],
+      "status": "external",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17",
+      "reason": "Separates Originalrepo und eigener Server."
+    },
+    {
+      "id": "repository.kodinerds",
+      "name": "Kodinerds",
+      "category": "system",
+      "priority": "P2",
+      "stable": "7.0.1.10",
+      "version": null,
+      "source": "https://repo.kodinerds.net/",
+      "license": null,
+      "sha256": null,
+      "kodi": "see origin",
+      "platform": "see origin",
+      "dependencies": [],
+      "status": "external",
+      "redistribution": "not redistributed by Nova",
+      "checked": "2026-12-17",
+      "reason": "Separates Originalrepo, Paketlizenzen einzeln prüfen."
+    }
+  ]
+}

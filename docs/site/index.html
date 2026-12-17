@@ -4,36 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>NovaMediaCenter · Kodi Omega</title>
+  <title>NovaMediaCenter · Complete Edition</title>
   <style>
-    * { box-sizing: border-box }
-    body { margin: 0; background: #10151d; color: #eef4fa; font: 1rem/1.65 system-ui, sans-serif }
-    main { max-width: 53rem; margin: auto; padding: 5rem 1.5rem }
-    h1 { font-size: clamp(2.1rem, 8vw, 4rem); line-height: 1.1; margin: .25em 0 }
-    h2 { margin-top: 2rem }
-    p, li { color: #c8d7e3 }
-    a { color: #94e3fc; text-underline-offset: .2em }
-    .download { display: inline-block; padding: .7rem 1rem; background: #126381; color: white; border-radius: .4rem; font-weight: 700 }
-    a:focus-visible { outline: 3px solid #fff; outline-offset: 4px }
-    code { overflow-wrap: anywhere }
-    footer { border-top: 1px solid #294253; margin-top: 2.5rem; padding-top: 1rem }
+    *{box-sizing:border-box} body{margin:0;background:#0b131e;color:#eef6ff;font:1rem/1.65 system-ui,sans-serif}
+    main{max-width:62rem;margin:auto;padding:5rem 1.6rem}
+    header{padding:2rem 0 3rem;border-bottom:1px solid #2c4257}
+    h1{font-size:clamp(2rem,8vw,5rem);line-height:1;margin:.2em 0;letter-spacing:-.05em}
+    h2{margin-top:2rem} p,li{color:#c3d6e5} a{color:#a7e4ff;text-underline-offset:.2em}
+    a:focus-visible{outline:3px solid #fff;outline-offset:4px} code{overflow-wrap:anywhere}
+    .primary{display:inline-block;margin:.5rem 0;padding:.75rem 1.1rem;background:#176081;color:white;border-radius:.45rem;font-weight:650}
+    footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #2c4257}
   </style>
 </head>
 <body>
   <main>
-    <p>Version @VERSION@ · Kodi 21 Omega · Windows · Android / Fire OS</p>
-    <h1>NovaMediaCenter</h1>
-    <p>Deutsches Startmenü für den Fire TV Stick 4K und Kodi unter Windows. Installiere den Nova Installer in Kodi, um Mediatheken, Radio und deine eigene Bibliothek schnell zu öffnen.</p>
-    <h2>Direkt in Kodi installieren</h2>
+    <header>
+      <p>Complete Edition @VERSION@ · 17. Dezember 2026</p>
+      <h1>NovaMediaCenter</h1>
+      <p>Ein nativer Kodi-Skin für deine Bibliothek, Mediatheken, Live-TV und Musik.</p>
+      <p>Kodi 21 Omega · Windows x64 · Android ARMv7 und ARM64 · Fire TV Stick 4K</p>
+      <p><a href="@BUILD_ZIP@" class="primary" download>@BUILD_ZIP@</a> · @BUILD_SIZE@</p>
+      <p><a href="@REPO_ZIP@" download>@REPO_ZIP@</a></p>
+    </header>
+    <h2>Direkt aus Kodi installieren</h2>
     <ol>
-      <li>Öffne in Kodi <strong>Einstellungen → Dateimanager → Quelle hinzufügen</strong>.</li>
-      <li>Wähle <strong>&lt;Keine&gt;</strong>, gib <code>https://c00perfc-hash.github.io/NovaMediaCenter/</code> ein und nenne die Quelle <strong>NovaMediaCenter</strong>.</li>
-      <li>Öffne <strong>Add-ons → Aus ZIP-Datei installieren → NovaMediaCenter</strong> und wähle <strong>@REPO_ZIP@</strong>.</li>
-      <li>Öffne <strong>Aus Repository installieren → NovaMediaCenter Repository → Programm-Add-ons → NovaMediaCenter</strong>.</li>
+      <li><strong>Einstellungen → Dateimanager → Quelle hinzufügen</strong> öffnen.</li>
+      <li><code>https://c00perfc-hash.github.io/NovaMediaCenter/</code> als Quelle NovaMediaCenter speichern.</li>
+      <li>Unter <strong>Add-ons → Aus ZIP-Datei installieren → NovaMediaCenter</strong> das Repository oder das Universalpaket wählen.</li>
+      <li>Beim Repository-Weg zuerst den Installer aus <strong>NovaMediaCenter Repository → Programm-Add-ons</strong> installieren. Anschließend Nova öffnen und <strong>Komplettinstallation</strong> starten.</li>
     </ol>
-    <p><a href="@REPO_ZIP@" class="download" download>@REPO_ZIP@</a></p>
-    <p><a href="install.txt">Anleitung für Fire TV und Windows</a> · <a href="@INSTALLER_ZIP@" download>Installer-ZIP für Direktinstallation</a></p>
-    <footer><a href="SHA256SUMS.txt">SHA-256-Prüfsummen</a> · <a href="version.json">Versionsmanifest</a> · <a href="https://github.com/c00perFC-hash/NovaMediaCenter">Quellcode</a></footer>
+    <p>Nova installiert den Skin und die enthaltenen Add-ons aus dem Universalpaket. Kodi lädt gewählte Zusatzpakete und die deutsche Oberflächensprache aus seiner Originalquelle nach. Bestätige den Skin-Wechsel in Kodi.</p>
+    <p><a href="install.txt">Vollständige Installationsanleitung</a> · <a href="@INSTALLER_ZIP@" download>Installer-ZIP im Repository</a></p>
+    <footer><a href="ADDON_COMPATIBILITY.md">Add-on-Übersicht</a> · <a href="bundle.lock.json">Festgeschriebene Versionen</a> · <a href="CHANGELOG.md">Änderungen</a> · <a href="SHA256SUMS.txt">SHA-256</a> · <a href="version.json">Versionsmanifest</a></footer>
   </main>
 </body>
 </html>

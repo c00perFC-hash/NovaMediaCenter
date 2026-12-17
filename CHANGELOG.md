@@ -1,5 +1,13 @@
 # Änderungen
 
+## 2.0.0 Complete Edition – 2026-12-17
+
+- Native Kodi-Oberfläche Nova mit zwölf Hauptbereichen, deutscher Navigation, lokalen Poster-Reihen und optionalen TMDb-Reihen.
+- Universal-ZIP mit Nova-Skin, sieben Medien- und Programm-Add-ons aus Kodi Omega sowie zehn gelockten Python-Abhängigkeiten.
+- Gemeinsames Paket für Windows x64, Android ARMv7 und ARM64. Kodi installiert ABI-abhängige Erweiterungen aus dem offiziellen Repository.
+- Geprüfte Paketentpackung, Speicherprüfung, lokale Sicherung und Wiederherstellung, Diagnose, Build-Zurücksetzung und überprüfbare Versionsupdates.
+- Dokumentierte Originalrecherche zu xStream, xShip und weiteren Veröffentlichungsentscheidungen.
+
 ## 1.0.2 – 2026-12-17
 
 - Der Installer unterstützt Kodi 21 Omega auf Windows sowie Android und Fire OS. Die Kompatibilitätsanzeige unterscheidet Betriebssystem und Kodi-Version.

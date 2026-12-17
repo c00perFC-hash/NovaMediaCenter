@@ -1,6 +1,9 @@
 """Kodi-facing installer and Estuary dashboard."""
 import json
 import logging
+import shutil
+import sys
+import zipfile
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 import time
@@ -10,7 +13,11 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
+from .bundle import SKIN
+from .edition import (SKIN_SETTING, acquire_skin, architecture, install_complete,
+                      kodi_snapshot, setting)
 from .state import Profile, read_json
+from .updates import release, verify_release
 
 TITLE = "NovaMediaCenter"
 REPOSITORY = "repository.novamedia"
@@ -42,21 +49,6 @@ def installed(addon_id):
 
 def repository_window(addon_id):
     xbmc.executebuiltin(f"ActivateWindow(AddonBrowser,addons://{addon_id}/,return)")
-
-
-class Dashboard(xbmcgui.WindowXMLDialog):
-    def onInit(self):
-        self.target = None
-        self.setFocusId(100)
-
-    def onClick(self, control_id):
-        if 100 <= control_id < 100 + self.menu_size:
-            self.target = control_id - 100
-            self.close()
-
-    def onAction(self, action):
-        if action.getId() in (9, 10, 92):
-            self.close()
 
 
 class Installer:
@@ -135,9 +127,18 @@ class Installer:
                 raise RuntimeError("Kodi meldet weiterhin die vorherige Sprache")
 
     def snapshot(self):
-        path = self.profile.backup(self.language())
+        path = kodi_snapshot(
+            self.profile, rpc, Path(xbmcvfs.translatePath("special://profile/")),
+            [entry["id"] for entry in self.catalog],
+        )
         self.log.info("Sicherung erstellt: %s", path.name)
         return path
+
+    def complete(self, keys, german, operation):
+        _, os_name = self.platform()
+        if not architecture(os_name):
+            raise RuntimeError("Das Universalbuild unterstützt Windows x64, Android ARMv7 und ARM64.")
+        install_complete(self, rpc, xbmc, xbmcvfs, Path(self.root), keys, german, operation)
 
     def select_entries(self, defaults):
         labels = [entry["label"] + (" ✓" if installed(entry["id"]) else "")
@@ -230,19 +231,37 @@ class Installer:
                 german = choice == 0
             elif mode == "addons":
                 german = bool(current and current["german"])
-        if self.dialog.yesno(TITLE, "Nova-Profil sichern und gewählte Konfiguration anwenden?"):
-            self.apply_build(keys, german, mode)
+        if mode == "addons":
+            if self.dialog.yesno(TITLE, "Nova-Profil sichern und die gewählten Add-ons ergänzen?"):
+                if current is None or xbmc.getSkinDir() != SKIN:
+                    self.apply_build(keys, german, mode)
+                else:
+                    self.complete(keys, german, mode)
+            return
+        if self.dialog.yesno(TITLE, "Nova sichert dein Profil, installiert die gewählten Pakete und "
+                             "aktiviert den nativen Nova-Skin. Kodi kann einen Skin-Wechsel bestätigen lassen. Fortfahren?"):
+            self.complete(keys, german, mode)
+            xbmc.executebuiltin("ActivateWindow(Home)")
+            return True
 
     def update(self):
         if not self.compatible():
             return
+        update = release(xbmcvfs, self.version)
+        if update is None:
+            self.message(f"Nova {self.version} ist aktuell.")
+            return
+        version, item = update
         if not installed(REPOSITORY):
             self.message("Bitte zuerst das NovaMediaCenter Repository installieren.")
             return
-        self.log.info("Kodi-Prüfung auf Repository-Updates angestoßen")
+        if not self.dialog.yesno(TITLE, f"Nova {version} ist verfügbar. Paket jetzt prüfen und den Kodi-Update-Dialog öffnen?"):
+            return
+        verify_release(xbmcvfs, item)
+        self.log.info("Release %s per SHA-256 verifiziert", version)
         xbmc.executebuiltin("UpdateAddonRepos", True)
-        self.message("Im Nova-Repository NovaMediaCenter öffnen und bei verfügbarer Version "
-                     "Aktualisieren wählen. Nova erneut öffnen und das Profil aktualisieren.")
+        self.message("Im Nova-Repository NovaMediaCenter öffnen und Aktualisieren wählen. "
+                     "Danach im Installer Komplettinstallation oder Reparatur starten.")
         repository_window(REPOSITORY)
 
     def restore(self):
@@ -263,15 +282,20 @@ class Installer:
             return
         self.snapshot()
         previous_language = self.language()
+        previous_skin = setting(rpc, SKIN_SETTING)
         try:
             if language != previous_language:
                 if not self.ensure_addon(language):
                     raise RuntimeError("Gesichertes Sprachpaket nicht aktiv")
                 self.set_language(language)
+            saved_skin = read_json(path).get("skin")
+            if saved_skin:
+                acquire_skin(rpc, saved_skin, xbmc)
             self.profile.apply(build)
         except (OSError, RuntimeError, ValueError):
             if self.language() != previous_language:
                 self.set_language(previous_language)
+            acquire_skin(rpc, previous_skin)
             raise
         self.log.info("Sicherung wiederhergestellt")
         self.message("Nova-Profil und Kodi-Sprache wiederhergestellt.")
@@ -300,6 +324,37 @@ class Installer:
         build = current["version"] if current else "noch nicht eingerichtet"
         self.message(f"Installer: {self.version}\nNova-Profil: {build}")
 
+    def diagnostics(self):
+        self.compatible(explain=True)
+        version, os_name = self.platform()
+        home = Path(xbmcvfs.translatePath("special://home/"))
+        free = shutil.disk_usage(home).free // (1024 * 1024)
+        self.message(f"Kodi {version['major']}.{version['minor']} · {architecture(os_name) or os_name or 'unbekannt'}"
+                     f"\nSkin: {xbmc.getSkinDir()}\nFreier Speicher: {free} MiB"
+                     f"\nProtokoll: {self.profile.path / 'installer.log'}")
+
+    def reset(self):
+        original = self.profile.path / "original.json"
+        if not original.is_file():
+            self.message("Es ist keine Ausgangssicherung vorhanden.")
+            return
+        language, build = self.profile.load_backup(original)
+        skin = read_json(original)["skin"]
+        if not self.dialog.yesno(TITLE, "Ursprünglichen Skin und Kodi-Sprache wieder aktivieren?"):
+            return
+        self.snapshot()
+        before_skin = setting(rpc, SKIN_SETTING)
+        before_language = self.language()
+        try:
+            self.set_language(language)
+            acquire_skin(rpc, skin, xbmc)
+            self.profile.apply(build)
+        except (OSError, RuntimeError, ValueError):
+            self.set_language(before_language)
+            acquire_skin(rpc, before_skin, xbmc)
+            raise
+        self.message("Ursprünglicher Skin und Sprache wiederhergestellt.")
+
     def actions(self):
         actions = [
             ("Komplettinstallation", lambda: self.install("full")),
@@ -311,11 +366,14 @@ class Installer:
             ("Backup wiederherstellen", self.restore),
             ("Cache bereinigen", self.clean_cache),
             ("Installierte Version anzeigen", self.version_info),
-            ("Kompatibilität prüfen", lambda: self.compatible(explain=True)),
+            ("Systemdiagnose und Kompatibilität prüfen", self.diagnostics),
+            ("Skin und Menü wiederherstellen", lambda: self.install("repair")),
+            ("Build zurücksetzen", self.reset),
+            ("Add-ons aktualisieren", lambda: xbmc.executebuiltin("ActivateWindow(AddonBrowser,addons://outdated/,return)")),
             ("Kodi-Einstellungen", lambda: xbmc.executebuiltin("ActivateWindow(Settings)")),
             ("Offizielles Kodi-Repository", lambda: repository_window(OFFICIAL)),
         ]
-        kodi_windows = {3, 10, 11}
+        kodi_windows = {3, 12, 13, 14}
         if installed(KODINERDS):
             kodi_windows.add(len(actions))
             actions.append(("Kodinerds-Repository öffnen", lambda: repository_window(KODINERDS)))
@@ -324,8 +382,9 @@ class Installer:
             if selected < 0:
                 return
             try:
-                actions[selected][1]()
-            except (OSError, ValueError, RuntimeError) as error:
+                if actions[selected][1]() is True:
+                    return
+            except (OSError, ValueError, RuntimeError, zipfile.BadZipFile) as error:
                 self.log.exception("Aktion fehlgeschlagen: %s", actions[selected][0])
                 self.message(f"Aktion fehlgeschlagen.\n{error}\nDetails in installer.log.")
             if selected in kodi_windows:
@@ -384,27 +443,82 @@ class Installer:
             elif self.dialog.yesno(TITLE, "Global Search fehlt. Add-on-Auswahl öffnen?"):
                 self.install("addons")
 
-    def run(self):
-        try:
-            build = self.profile.current()
-        except ValueError:
-            self.message("Das Nova-Profil ist beschädigt. Bitte Installation reparieren.")
-            self.actions()
+    def open_entry(self, key):
+        entry = next((item for item in self.catalog if item["key"] == key), None)
+        if entry is None:
             return
-        if build is None:
-            if self.dialog.yesno(TITLE, "Nova Installer für die Ersteinrichtung öffnen?"):
-                self.actions()
-        elif build["version"] != self.version and self.compatible():
-            if self.dialog.yesno(TITLE, f"Nova-Profil auf Installer-Version {self.version} anwenden?"):
-                self.apply_build(build["addons"], build["german"], "update")
-        dashboard = Dashboard("NovaHome.xml", self.root, "default", "1080i")
-        dashboard.menu_size = len(self.config["menu"])
-        dashboard.target = None
-        dashboard.doModal()
-        target = dashboard.target
-        del dashboard
-        if target is not None:
-            self.navigate(self.config["menu"][target]["action"])
+        addon_id = entry["id"]
+        if not installed(addon_id):
+            if not self.dialog.yesno(TITLE, f"{entry['label']} aus dem Kodi-Repository installieren?"):
+                return
+            if not self.ensure_addon(addon_id):
+                self.message("Das Add-on konnte nicht aktiviert werden. Bitte im Kodi-Repository prüfen.")
+                return
+        if addon_id.startswith("plugin.video."):
+            xbmc.executebuiltin(f"ActivateWindow(Videos,plugin://{addon_id}/,return)")
+        elif addon_id.startswith("plugin.audio."):
+            xbmc.executebuiltin(f"ActivateWindow(Music,plugin://{addon_id}/,return)")
+        else:
+            xbmc.executebuiltin(f"RunScript({addon_id})")
+
+    def route(self, key):
+        discover = {
+            "discover": "",
+            "popular_movies": "?info=popular&tmdb_type=movie",
+            "new_movies": "?info=upcoming&tmdb_type=movie",
+            "popular_series": "?info=popular&tmdb_type=tv",
+            "new_series": "?info=on_the_air&tmdb_type=tv",
+            "search_movies": "?info=search&tmdb_type=movie",
+            "search_series": "?info=search&tmdb_type=tv",
+        }
+        if key == "presentation":
+            premium = xbmc.getCondVisibility("Skin.HasSetting(nova_premium)")
+            target = "Performance" if premium else "Premium"
+            if self.dialog.yesno(TITLE, f"Darstellung auf {target} stellen? Premium ruft TMDb-Poster auf, wenn TMDb Helper aktiv ist."):
+                xbmc.executebuiltin("Skin.ToggleSetting(nova_premium)")
+                xbmc.executebuiltin("ReloadSkin()")
+            return
+        if key in discover:
+            if installed(TMDB):
+                xbmc.executebuiltin(f"ActivateWindow(Videos,plugin://{TMDB}/{discover[key]},return)")
+            else:
+                self.open_entry("tmdb")
+        elif key == "iptv":
+            if not installed("pvr.iptvsimple") and not self.ensure_addon("pvr.iptvsimple"):
+                self.message("Bitte IPTV Simple aus dem offiziellen Kodi-Repository installieren.")
+                return
+            self.message("In der PVR-Instanz eigene M3U- und XMLTV-Adressen hinterlegen.")
+            xbmcaddon.Addon("pvr.iptvsimple").openSettings()
+        elif key == "catalogs":
+            self.section("mediathek")
+        elif key == "trailers":
+            self.open_entry("youtube")
+        elif key in ("servers", "television"):
+            choices = (("Plex", "plex"), ("PM4K for Plex", "plexmod"),
+                       ("Jellyfin / Emby und weitere aktive Video-Add-ons", "video_addons")) if key == "servers" else (
+                           ("Pluto TV im Kodi-Add-on-Browser", "official"),
+                           ("Live-TV-Sender", "live"), ("Eigene IPTV-Quellen", "iptv"))
+            selected = self.dialog.select(TITLE, [label for label, _ in choices])
+            if selected >= 0:
+                target = choices[selected][1]
+                if target == "official":
+                    repository_window(OFFICIAL)
+                elif target in {"plex", "plexmod"}:
+                    self.open_entry(target)
+                else:
+                    self.route(target)
+        elif key in {"home", "movies", "tvshows", "video_addons", "live", "media",
+                     "files", "music", "favourites", "search", "settings"}:
+            self.navigate(key)
+        else:
+            self.open_entry(key)
+
+    def run(self):
+        route = sys.argv[1] if len(sys.argv) > 1 else ""
+        if route:
+            self.route(route)
+            return
+        self.actions()
 
 
 def main():
@@ -413,7 +527,7 @@ def main():
     try:
         handler = installer.start_log()
         installer.run()
-    except (OSError, ValueError, RuntimeError) as error:
+    except (OSError, ValueError, RuntimeError, zipfile.BadZipFile) as error:
         installer.log.exception("Nova konnte nicht fortfahren")
         installer.message(f"Nova konnte nicht fortfahren.\n{error}")
     finally:

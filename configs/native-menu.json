@@ -1,0 +1,294 @@
+[
+  [
+    "Startseite",
+    "Deine Bibliothek",
+    "Filme, Serien und Mediatheken an einem Ort.",
+    [
+      [
+        "Weiterschauen",
+        "ActivateWindow(Videos,special://skin/playlists/nova-progress.xsp,return)"
+      ],
+      [
+        "Empfehlungen",
+        "RunScript(script.novamedia.installer,discover)"
+      ],
+      [
+        "Favoriten",
+        "ActivateWindow(FavouritesBrowser)"
+      ],
+      [
+        "Video-Add-ons",
+        "ActivateWindow(Videos,addons://sources/video/,return)"
+      ]
+    ]
+  ],
+  [
+    "Filme",
+    "Filme",
+    "Deine Sammlung und Filmkataloge.",
+    [
+      [
+        "Filmbibliothek",
+        "ActivateWindow(Videos,videodb://movies/titles/,return)"
+      ],
+      [
+        "Beliebte Filme",
+        "RunScript(script.novamedia.installer,popular_movies)"
+      ],
+      [
+        "Neuerscheinungen",
+        "RunScript(script.novamedia.installer,new_movies)"
+      ],
+      [
+        "Genres",
+        "ActivateWindow(Videos,videodb://movies/genres/,return)"
+      ],
+      [
+        "Kataloge und Archive",
+        "RunScript(script.novamedia.installer,catalogs)"
+      ],
+      [
+        "Filmsuche",
+        "RunScript(script.novamedia.installer,search_movies)"
+      ],
+      [
+        "Trailer und Videoquellen",
+        "RunScript(script.novamedia.installer,trailers)"
+      ]
+    ]
+  ],
+  [
+    "Serien",
+    "Serien",
+    "Staffeln, Episoden und Empfehlungen.",
+    [
+      [
+        "Serienbibliothek",
+        "ActivateWindow(Videos,videodb://tvshows/titles/,return)"
+      ],
+      [
+        "Beliebte Serien",
+        "RunScript(script.novamedia.installer,popular_series)"
+      ],
+      [
+        "Neue Serien",
+        "RunScript(script.novamedia.installer,new_series)"
+      ],
+      [
+        "Genres",
+        "ActivateWindow(Videos,videodb://tvshows/genres/,return)"
+      ],
+      [
+        "Weiterschauen",
+        "ActivateWindow(Videos,videodb://inprogresstvshows/,return)"
+      ],
+      [
+        "Seriensuche",
+        "RunScript(script.novamedia.installer,search_series)"
+      ]
+    ]
+  ],
+  [
+    "Live-TV",
+    "Live-TV",
+    "Sender, Programmführer und eigene autorisierte Quellen.",
+    [
+      [
+        "Senderübersicht",
+        "ActivateWindow(TVChannels)"
+      ],
+      [
+        "Programmführer",
+        "ActivateWindow(TVGuide)"
+      ],
+      [
+        "Eigene M3U- und XMLTV-Quellen",
+        "RunScript(script.novamedia.installer,iptv)"
+      ],
+      [
+        "Pluto TV und TV-Clients",
+        "RunScript(script.novamedia.installer,television)"
+      ],
+      [
+        "Nachrichten und regionale Sender",
+        "RunScript(script.novamedia.installer,media)"
+      ]
+    ]
+  ],
+  [
+    "Mediatheken",
+    "Mediatheken",
+    "Deutschsprachige Programme aus Deutschland, Österreich und der Schweiz.",
+    [
+      [
+        "Installierte Mediatheken",
+        "RunScript(script.novamedia.installer,media)"
+      ],
+      [
+        "ARD Mediathek",
+        "RunScript(script.novamedia.installer,ard)"
+      ],
+      [
+        "ZDF Mediathek",
+        "RunScript(script.novamedia.installer,zdf)"
+      ],
+      [
+        "ARTE",
+        "RunScript(script.novamedia.installer,arte)"
+      ],
+      [
+        "3sat",
+        "RunScript(script.novamedia.installer,3sat)"
+      ]
+    ]
+  ],
+  [
+    "Video-Add-ons",
+    "Video-Add-ons",
+    "Kodi zeigt auch später installierte Video-Add-ons automatisch.",
+    [
+      [
+        "Alle aktiven Video-Add-ons",
+        "ActivateWindow(Videos,addons://sources/video/,return)"
+      ],
+      [
+        "Add-on-Verwaltung",
+        "ActivateWindow(AddonBrowser)"
+      ]
+    ]
+  ],
+  [
+    "Sport",
+    "Sport",
+    "Sportberichte und Übertragungen der verfügbaren Anbieter.",
+    [
+      [
+        "Sportschau",
+        "RunScript(script.novamedia.installer,sportschau)"
+      ],
+      [
+        "Weitere Sportmediatheken",
+        "RunScript(script.novamedia.installer,media)"
+      ],
+      [
+        "Live-TV-Sender",
+        "ActivateWindow(TVChannels)"
+      ]
+    ]
+  ],
+  [
+    "Musik und Radio",
+    "Musik und Radio",
+    "Deine Musik, Internetradio und Podcasts.",
+    [
+      [
+        "Musikbibliothek",
+        "ActivateWindow(Music,musicdb://albums/,return)"
+      ],
+      [
+        "Musikdateien und NAS",
+        "ActivateWindow(Music,sources://music/,return)"
+      ],
+      [
+        "Internetradio und Podcasts",
+        "RunScript(script.novamedia.installer,music)"
+      ],
+      [
+        "Alle Musik-Add-ons",
+        "ActivateWindow(Music,addons://sources/audio/,return)"
+      ]
+    ]
+  ],
+  [
+    "Meine Medien",
+    "Meine Medien",
+    "Lokale Dateien, SMB-Freigaben und eigene Medienserver.",
+    [
+      [
+        "Dateien / SMB / NAS",
+        "ActivateWindow(Videos,sources://video/,return)"
+      ],
+      [
+        "Filme",
+        "ActivateWindow(Videos,videodb://movies/titles/,return)"
+      ],
+      [
+        "Serien",
+        "ActivateWindow(Videos,videodb://tvshows/titles/,return)"
+      ],
+      [
+        "Plex, Jellyfin und Emby",
+        "RunScript(script.novamedia.installer,servers)"
+      ]
+    ]
+  ],
+  [
+    "Favoriten",
+    "Favoriten",
+    "Deine gespeicherten Kodi-Schnellzugriffe.",
+    [
+      [
+        "Kodi-Favoriten",
+        "ActivateWindow(FavouritesBrowser)"
+      ],
+      [
+        "Video-Add-ons",
+        "ActivateWindow(Videos,addons://sources/video/,return)"
+      ]
+    ]
+  ],
+  [
+    "Suche",
+    "Suche",
+    "Lokale Bibliothek und verfügbare Online-Kataloge.",
+    [
+      [
+        "Lokale globale Suche",
+        "RunScript(script.novamedia.installer,search)"
+      ],
+      [
+        "Filmsuche",
+        "RunScript(script.novamedia.installer,search_movies)"
+      ],
+      [
+        "Seriensuche",
+        "RunScript(script.novamedia.installer,search_series)"
+      ],
+      [
+        "Installierte Add-ons",
+        "ActivateWindow(AddonBrowser,addons://user/,return)"
+      ]
+    ]
+  ],
+  [
+    "System",
+    "System",
+    "Einrichtung, Pflege und Diagnose.",
+    [
+      [
+        "Nova Installer · Update · Backup",
+        "RunScript(script.novamedia.installer,settings)"
+      ],
+      [
+        "Kodi-Einstellungen",
+        "ActivateWindow(Settings)"
+      ],
+      [
+        "Add-on-Verwaltung",
+        "ActivateWindow(AddonBrowser)"
+      ],
+      [
+        "Systeminformationen",
+        "ActivateWindow(SystemInfo)"
+      ],
+      [
+        "Performance / Premium umschalten",
+        "RunScript(script.novamedia.installer,presentation)"
+      ],
+      [
+        "Neustart / Kodi beenden",
+        "ActivateWindow(ShutdownMenu)"
+      ]
+    ]
+  ]
+]

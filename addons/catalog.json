@@ -145,5 +145,61 @@
     "id": "script.xbmcbackup",
     "recommended": false,
     "section": "tool"
+  },
+  {
+    "key": "phoenix",
+    "label": "Phoenix Mediathek",
+    "id": "plugin.video.phoenixmediathek",
+    "recommended": false,
+    "section": "mediathek"
+  },
+  {
+    "key": "wdrmaus",
+    "label": "Die Sendung mit der Maus",
+    "id": "plugin.video.wdrmaus",
+    "recommended": false,
+    "section": "mediathek"
+  },
+  {
+    "key": "zdftivi",
+    "label": "ZDFtivi",
+    "id": "plugin.video.zdftivi",
+    "recommended": false,
+    "section": "mediathek"
+  },
+  {
+    "key": "ccc",
+    "label": "media.ccc.de",
+    "id": "plugin.video.media-ccc-de",
+    "recommended": false,
+    "section": "mediathek"
+  },
+  {
+    "key": "podcasts",
+    "label": "Podcasts",
+    "id": "plugin.audio.podcasts",
+    "recommended": false,
+    "section": "radio"
+  },
+  {
+    "key": "adaptive",
+    "label": "InputStream Adaptive",
+    "id": "inputstream.adaptive",
+    "recommended": false,
+    "section": "tool"
+  },
+  {
+    "key": "filmfriend",
+    "label": "filmfriend (Bibliothekskonto)",
+    "id": "plugin.video.filmfriend",
+    "recommended": false,
+    "section": "mediathek"
+  },
+  {
+    "key": "subtitles",
+    "label": "OpenSubtitles.com",
+    "id": "service.subtitles.opensubtitles-com",
+    "recommended": false,
+    "section": "tool"
   }
 ]
