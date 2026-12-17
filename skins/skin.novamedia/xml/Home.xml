@@ -4,7 +4,7 @@
 <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="AE08090A">nova/pixel.png</texture></control>
 <control type="image"><left>84</left><top>46</top><width>89</width><height>89</height><texture colordiffuse="FFFFFFFF">nova/mark.png</texture></control>
 <control type="label"><left>202</left><top>47</top><width>1200</width><height>86</height><aligny>center</aligny><font>font60</font><textcolor>FFFFE6A6</textcolor><label>NovaMediaCenter</label></control>
-<control type="label"><left>1585</left><top>60</top><width>220</width><height>58</height><aligny>center</aligny><font>font27</font><textcolor>FFE4BD72</textcolor><label>3.0.0</label></control>
+<control type="label"><left>1585</left><top>60</top><width>220</width><height>58</height><aligny>center</aligny><font>font27</font><textcolor>FFE4BD72</textcolor><label>3.0.1</label></control>
 <control type="image"><left>84</left><top>149</top><width>1752</width><height>2</height><texture colordiffuse="FFB88C43">nova/pixel.png</texture></control>
 
     <control type="group">

@@ -481,8 +481,8 @@ class Installer:
         options = [
             ("Build aktualisieren", self.update),
             ("Add-ons verwalten", lambda: settings_window("ActivateWindow(AddonBrowser,addons://user/,return)")),
-            ("Filmquelle konfigurieren", lambda: sources.configure("movies", self.dialog, installed, video_entries(rpc))),
-            ("Serienquelle konfigurieren", lambda: sources.configure("series", self.dialog, installed, video_entries(rpc))),
+            ("Filmquelle konfigurieren", lambda: sources.configure("movies", self.dialog, video_entries(rpc))),
+            ("Serienquelle konfigurieren", lambda: sources.configure("series", self.dialog, video_entries(rpc))),
             ("Repositories anzeigen", lambda: settings_window("ActivateWindow(AddonBrowser,addons://repos/,return)")),
             ("Repository-Status prüfen", self.repository_status),
             ("Add-ons aktualisieren", lambda: settings_window("ActivateWindow(AddonBrowser,addons://outdated/,return)")),
@@ -519,7 +519,7 @@ class Installer:
             return
         if key in {"personal_movies", "personal_series"}:
             sources = PersonalSources(self.profile.path / "personal-sources.json")
-            sources.open(key.split("_")[1], xbmc, self.dialog, installed, video_entries(rpc))
+            sources.open(key.split("_")[1], xbmc, self.dialog, video_entries(rpc))
             return
         discover = {
             "discover": "",

@@ -202,6 +202,8 @@ def build(output):
     for name in ("CHANGELOG.md", "ADDON_COMPATIBILITY.md", "INSTALL.md"):
         (output / name).write_bytes((ROOT / name).read_bytes())
     screenshots = ROOT / "screenshots" / version
+    if not screenshots.is_dir():
+        screenshots = screenshots.parent
     cards = []
     for name in ("home", "movies", "series", "favorites", "system"):
         source = screenshots / f"{name}.png"

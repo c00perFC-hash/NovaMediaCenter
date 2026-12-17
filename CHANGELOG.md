@@ -1,5 +1,9 @@
 # Änderungen
 
+## 3.0.1 Personal Edition – 2026-12-17
+
+- Nova fragt Kodi nach allen installierten, aktivierten Video-Add-ons. Film- und Serienquellen bleiben getrennt gespeichert und öffnen das gewählte Add-on direkt.
+
 ## 3.0.0 Personal Edition – 2026-12-17
 
 - Neue schwarze und goldene Startseite mit fünf nativen Kodi-Kacheln und eigenen Landschaftsbildern.

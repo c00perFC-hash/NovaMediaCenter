@@ -1,4 +1,4 @@
-# NovaMediaCenter 3.0.0 Personal Edition
+# NovaMediaCenter 3.0.1 Personal Edition
 
 Nativer Kodi-Skin für Kodi 21 auf Fire TV / Android und Windows x64. Zwei dominante Bildkacheln für Filme und Serien, darunter Favoriten, System und Beenden.
 

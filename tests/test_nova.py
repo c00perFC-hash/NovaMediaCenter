@@ -137,33 +137,42 @@ class InstallerTests(unittest.TestCase):
 
 
 class PersonalSourcesTests(unittest.TestCase):
-    def test_routes_without_dialog_and_falls_back_to_native_library(self):
+    def test_independent_persisted_choices_direct_launch_and_missing_fallback(self):
         from resources.nova.personal import PersonalSources
-        from resources.nova.state import write_json
         with tempfile.TemporaryDirectory() as folder:
             source = PersonalSources(Path(folder) / "sources.json")
             calls, notices = [], []
             kodi = SimpleNamespace(executebuiltin=lambda command, wait: calls.append(command))
-            dialog = SimpleNamespace(notification=lambda title, message: notices.append(message))
-            write_json(source.path, {"movies": "tmdb", "series": "tmdb"})
-            source.open("movies", kodi, dialog, lambda addon: True)
-            self.assertIn("tmdb_type=movie", calls[-1])
+            indexes = iter([1, 2])
+            dialog = SimpleNamespace(select=lambda *args, **kwargs: next(indexes),
+                                     notification=lambda title, message: notices.append(message))
+            entries = {"plugin.video.Alpha": ("Alpha", "xbmc.python.pluginsource"),
+                       "script.video.beta": ("Beta", "xbmc.python.script")}
+            source.configure("movies", dialog, entries)
+            source.configure("series", dialog, entries)
+            source = PersonalSources(source.path)
+            self.assertEqual(source.current(), {"movies": "plugin.video.Alpha", "series": "script.video.beta"})
+            source.open("movies", kodi, dialog, entries)
+            source.open("series", kodi, dialog, entries)
+            self.assertEqual(calls, ["ActivateWindow(Videos,plugin://plugin.video.Alpha/,return)",
+                                     "RunAddon(script.video.beta)"])
             self.assertEqual(notices, [])
-            source.open("series", kodi, dialog, lambda addon: False)
+            source.open("series", kodi, dialog, {})
             self.assertIn("videodb://tvshows/titles/", calls[-2])
             self.assertEqual(calls[-1], "Container.SetViewMode(51)")
             self.assertEqual(len(notices), 1)
 
-
-class PublicBoundaryTests(unittest.TestCase):
     def test_video_discovery_uses_enabled_video_extensions(self):
         from resources.nova.personal import video_entries
         def rpc(method, **params):
-            self.assertTrue(params["enabled"])
-            self.assertEqual(params["content"], "video")
-            return {"addons": [{"addonid":"plugin.video.example", "name":"Test"},
-                               {"addonid":"plugin.video.xship", "name":"Excluded"}]}
-        self.assertEqual(video_entries(rpc), {"plugin.video.example":"Test"})
+            self.assertEqual(method, "Addons.GetAddons")
+            self.assertEqual(params, {"installed": True, "enabled": True,
+                                      "content": "video", "properties": ["name"]})
+            return {"addons": [{"addonid": "plugin.video.Alpha", "name": "Test",
+                                "type": "xbmc.python.pluginsource"},
+                               {"addonid": "script.other", "type": "xbmc.python.script"}]}
+        self.assertEqual(video_entries(rpc), {"plugin.video.Alpha": ("Test", "xbmc.python.pluginsource"),
+                                              "script.other": ("script.other", "xbmc.python.script")})
 
 
 class BundleTests(unittest.TestCase):

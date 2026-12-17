@@ -1,0 +1,27 @@
+Auftrag 010 · NovaMediaCenter 3.0.1
+
+Ursache
+Die Kodi-Abfrage war auf den Plugin-Erweiterungstyp festgelegt. Eine zweite,
+fest kodierte Ausschlussliste blendete weitere von Kodi gemeldete Add-ons aus.
+TMDb Helper hatte außerdem eine eigene Route statt des Add-on-Startpunkts.
+
+Umsetzung
+Kodi JSON-RPC liefert die installierten und aktivierten Add-ons mit Inhalt
+„video“. Die Auswahl enthält dynamisch auch Video-Skripte. Filme und Serien
+speichern ihre Add-on-IDs getrennt in der bestehenden personal-sources.json.
+Plugins öffnen ihr eigenes Stammverzeichnis, Video-Skripte startet Kodi direkt.
+Fehlt die gewählte Quelle, öffnet Nova die Kodi-Bibliothek und behält die
+Auswahl. Eine gespeicherte TMDb-Kurzkennung wird weiterhin aufgelöst.
+
+Umfang
+Keine neuen Drittanbieterpakete. Das vorhandene Profil, Add-ons und Repositories
+werden durch die Suche nicht geändert. Die Startseite und die Quit()-Aktion
+verwenden dasselbe Layout und dieselben Aktionen wie zuvor; nur die sichtbare
+Versionsnummer wurde aktualisiert. Der frühere lokale ZIP-Import bleibt eine
+separate Arbeitskopie-Änderung und gehört nicht zu diesem öffentlichen Hotfix.
+
+Abnahme und Veröffentlichung
+Der gezielte Regressionstest prüft die Kodi-Abfrage, getrennte dauerhafte
+Auswahl, direkten Start und den Rückfall zur Kodi-Bibliothek. Der Build erzeugt
+Repository-, Installer- und Skin-ZIP sowie Feed, Manifest und Prüfsummen.
+https://c00perfc-hash.github.io/NovaMediaCenter/
