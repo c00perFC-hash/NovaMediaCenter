@@ -46,7 +46,9 @@ sowie belegter Medienautorisierung war nicht verifizierbar. Deshalb keine
 Integration oder Installation durch Nova. Details und Nachweise: ADDON_COMPATIBILITY.md.
 
 SICHTBARER PRAXISTEST
-Separates portables Kodi 21.3 x64 unter Windows. Der Skin wurde im sichtbaren
+Separates portables Kodi 21.3 x64 unter Windows. Im Testprofil wurden der Nova-
+Skin 2.1.0, ARD Mediathek 6.0.0, ZDF Mediathek Lite 5.0.2 und Global Search
+9.0.7 samt benötigten Modulabhängigkeiten erkannt. Der Skin wurde im sichtbaren
 Kodi-Bestätigungsdialog angenommen und zeigte alle vier Kacheln mit Motiven.
 Mausklicks öffneten Filme und Serien direkt in deren lokaler Titelübersicht.
 Getestet wurden ebenfalls Links-Fokus von Serien auf Filme, Eingabetaste,
@@ -79,4 +81,9 @@ https://c00perfc-hash.github.io/NovaMediaCenter/version.json
 https://c00perfc-hash.github.io/NovaMediaCenter/SHA256SUMS.txt
 
 VERÖFFENTLICHUNG
-Pages-Prüfung ausstehend.
+Release-Commit: b5d4f77 auf main.
+GitHub Actions und Pages erfolgreich: https://github.com/c00perFC-hash/NovaMediaCenter/actions/runs/50062464865
+Elf automatisierte Tests bestanden. Alle veröffentlichten ZIPs, der Feed
+mit XML/MD5, Manifest und SHA-256 sowie die vier öffentlichen Screenshots
+wurden abgerufen und geprüft. Universal-ZIP: 7419799 Bytes.
+
