@@ -15,12 +15,13 @@ from .state import Profile, read_json
 TITLE = "NovaMediaCenter"
 REPOSITORY = "repository.novamedia"
 OFFICIAL = "repository.xbmc.org"
+KODINERDS = "repository.kodinerds"
+TMDB = "plugin.video.themoviedb.helper"
 LANGUAGE = "locale.language"
 RESOURCES = Path(__file__).resolve().parents[1]
 WINDOWS = {
     "home": "ActivateWindow(Home)",
-    "movies": "ActivateWindow(Videos,videodb://movies/titles/,return)",
-    "tvshows": "ActivateWindow(Videos,videodb://tvshows/titles/,return)",
+    "video_addons": "ActivateWindow(Videos,addons://sources/video/,return)",
     "files": "ActivateWindow(Videos,sources://video/,return)",
     "favourites": "ActivateWindow(FavouritesBrowser)",
 }
@@ -49,7 +50,7 @@ class Dashboard(xbmcgui.WindowXMLDialog):
         self.setFocusId(100)
 
     def onClick(self, control_id):
-        if 100 <= control_id < 110:
+        if 100 <= control_id < 100 + self.menu_size:
             self.target = control_id - 100
             self.close()
 
@@ -301,6 +302,10 @@ class Installer:
             ("Kodi-Einstellungen", lambda: xbmc.executebuiltin("ActivateWindow(Settings)")),
             ("Offizielles Kodi-Repository", lambda: repository_window(OFFICIAL)),
         ]
+        kodi_windows = {3, 10, 11}
+        if installed(KODINERDS):
+            kodi_windows.add(len(actions))
+            actions.append(("Kodinerds-Repository öffnen", lambda: repository_window(KODINERDS)))
         while True:
             selected = self.dialog.select("Nova Installer", [label for label, _ in actions])
             if selected < 0:
@@ -310,7 +315,7 @@ class Installer:
             except (OSError, ValueError, RuntimeError) as error:
                 self.log.exception("Aktion fehlgeschlagen: %s", actions[selected][0])
                 self.message(f"Aktion fehlgeschlagen.\n{error}\nDetails in installer.log.")
-            if selected in (3, 10, 11):
+            if selected in kodi_windows:
                 return
 
     def section(self, name):
@@ -333,9 +338,27 @@ class Installer:
             else:
                 xbmc.executebuiltin("ActivateWindow(Music)")
 
+    def library(self, action):
+        movies = action == "movies"
+        content = "Movies" if movies else "TVShows"
+        if xbmc.getCondVisibility(f"Library.HasContent({content})"):
+            xbmc.executebuiltin(f"ActivateWindow(Videos,videodb://{action}/titles/,return)")
+            return
+
+        label = "Film-" if movies else "Serien"
+        if self.dialog.yesno(TITLE, f"Deine {label}bibliothek ist leer. Videoquellen öffnen?"):
+            xbmc.executebuiltin(WINDOWS["files"])
+
     def navigate(self, action):
         if action in WINDOWS:
             xbmc.executebuiltin(WINDOWS[action])
+        elif action in ("movies", "tvshows"):
+            self.library(action)
+        elif action == "discover":
+            if installed(TMDB):
+                xbmc.executebuiltin(f"ActivateWindow(Videos,plugin://{TMDB}/,return)")
+            elif self.dialog.yesno(TITLE, "TMDb Helper fehlt. Add-on-Auswahl öffnen?"):
+                self.install("addons")
         elif action == "settings":
             self.actions()
         elif action in ("media", "music"):
@@ -362,6 +385,8 @@ class Installer:
             if self.dialog.yesno(TITLE, f"Nova-Profil auf Installer-Version {self.version} anwenden?"):
                 self.apply_build(build["addons"], build["german"], "update")
         dashboard = Dashboard("NovaHome.xml", self.root, "default", "1080i")
+        dashboard.menu_size = len(self.config["menu"])
+        dashboard.target = None
         dashboard.doModal()
         target = dashboard.target
         del dashboard

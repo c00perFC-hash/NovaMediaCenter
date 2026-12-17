@@ -1,65 +1,56 @@
-Entwicklungsauftrag 001 – NovaMediaCenter v1.0.0
+Entwicklungsauftrag 002 – NovaMediaCenter v1.0.1
 Stand: 17. Dezember 2026
 
-UMGESETZTE FUNKTIONEN
-Deutsches Nova-Startfenster für den Kodi-Standardskin Estuary mit zehn
-Fernbedienungszielen. Start über das Programm-Add-on oder einen Kodi-Favoriten.
-Der Nova Installer bietet Komplettinstallation, benutzerdefinierte Einrichtung,
-Add-on-Auswahl, Repository-Abgleich für Updates, Reparatur der Auswahl, Nova-Backup
-und Wiederherstellung, Paketcache-Bereinigung, Versions- und Kompatibilitätsanzeige.
-Vor Änderungen sichert er das Nova-Profil und die Kodi-Oberflächensprache. Ein
-rotierendes Protokoll erfasst einzelne Paketfehler und den Installationsabschluss.
-Kodi-Aktualisierung und Paketdialoge laufen über Kodis Add-on-Manager.
+UMGESETZT
+Dunkles Nova-Menü mit zwölf Fernbedienungszielen, drei Spalten und deutlichem
+Fokus. Video-Add-ons öffnet die native Liste aktiver Video-Add-ons. Filme und
+Serien öffnen getrennte Titelübersichten; bei leerer Bibliothek bietet Nova
+einen Wechsel zu den Videoquellen an. Entdecken startet den optionalen
+TMDb Helper. Nova verwendet lokale UI-Ressourcen und keinen eigenen Dienst.
 
-VERFÜGBARE ADD-ONS
-Standard: ARD Mediathek, ZDF Mediathek Lite, Radio Browser und Global Search.
-Optional: ARTE Mediathek, ARTE +7, ARD Aktuell, 3sat Mediathek, Radio (radio.de),
-Pluto TV PVR, YouTube, Plex, PM4K for Plex, IPTV Simple Client, Trakt und Backup.
-Die Paketquelle ist das offizielle Kodi-Repository; Dienste und Gerätefunktionen
-unterliegen der jeweiligen Verfügbarkeit. Persönliche Konten und IPTV-Quellen
-werden im betreffenden Original-Add-on konfiguriert.
+TATSÄCHLICH INTEGRIERTE ADD-ONS
+Neu und optional über das Kodi-Omega-Repository: TMDb Helper, Sportschau,
+ORF ON, ORF Radiothek und SRF Play TV. Sie sind im Installer auswählbar.
+Bestehender Standard: ARD Mediathek, ZDF Mediathek Lite, Radio Browser und Global
+Search. Bestehende Optionen: ARTE Mediathek, ARTE +7, ARD Aktuell, 3sat Mediathek,
+Radio (radio.de), Pluto TV PVR, YouTube, Plex, PM4K for Plex, IPTV Simple Client,
+Trakt und Backup. Kodi lädt die Originalpakete; Nova veröffentlicht nur seine
+eigenen zwei Add-ons. Das separat installierbare Kodinerds-Repository ist
+nach Aktivierung über Nova → Einstellungen direkt erreichbar.
 
-AUSSERHALB DES KATALOGS
-xStream, xShip und xVAULT: externe Streams ohne belastbar geprüfte Freigabe.
-MovieScout: Originalquelle, Lizenz und Betrieb nicht belastbar verifiziert.
-Joyn und RTL+: autorisierter Login- und DRM-Wiedergabepfad auf Fire OS offen.
-TMDb Helper und Kodinerds: separate Original-Repositories mit eigener
-Update- und Vertrauensentscheidung. Siehe ADDON_COMPATIBILITY.md.
+QUELLENPRÜFUNG
+xStream, xShip, xVAULT und MovieScout sind wegen externer Streamquellen ohne
+belastbar belegte Inhaltsfreigabe nicht Teil des Nova-Katalogs. Für MovieScout
+wurde das Original inklusive der als Legal beschriebenen Variante gefunden;
+die veränderbare Scraper-Auswahl verhindert eine belastbare Abgrenzung.
+Joyn und RTL+ haben auffindbare Community-Originale. Die Autorisierung des
+Clients und die reguläre Konto-/DRM-Wiedergabe auf Fire OS bleiben ungeprüft.
+Quellen, Lizenzen und Details stehen in ADDON_COMPATIBILITY.md.
 
-INSTALLATIONSPAKETE
-builds/1.0.0/addons/repository.novamedia/repository.novamedia-1.0.0.zip
-builds/1.0.0/addons/script.novamedia.installer/script.novamedia.installer-1.0.0.zip
-Dazu addons.xml, addons.xml.md5, Paketprüfsummen, SHA256SUMS.txt und version.json.
+INSTALLATION ÜBER DEN KODI-DATEIMANAGER
+1. Offizielles Kodi 21 Omega für den Fire TV installieren und starten.
+2. Kodi → Einstellungen (Zahnrad) → Dateimanager → Quelle hinzufügen.
+3. <Keine> wählen und diese Adresse einschließlich abschließendem / eingeben:
+   https://c00perfc-hash.github.io/NovaMediaCenter/
+4. Quelle NovaMediaCenter nennen und mit OK speichern.
+5. Einstellungen → System → Add-ons → Unbekannte Quellen aktivieren.
+6. Add-ons → Aus ZIP-Datei installieren → NovaMediaCenter öffnen und
+   repository.novamedia-1.0.1.zip wählen. Kodi lädt die Datei direkt per HTTPS.
+7. Add-ons → Aus Repository installieren → NovaMediaCenter Repository →
+   Programm-Add-ons → NovaMediaCenter → Installieren wählen.
+8. NovaMediaCenter unter Programm-Add-ons starten und Einrichtung wählen.
+   Unbekannte Quellen nach der ZIP-Installation wieder deaktivieren.
 
-REPOSITORY UND VERÖFFENTLICHUNGSSTATUS
-Quellcode: https://github.com/c00perfc-hash/NovaMediaCenter
-Downloadseite: https://c00perfc-hash.github.io/NovaMediaCenter/
-Kodi-Feed: https://c00perfc-hash.github.io/NovaMediaCenter/addons/addons.xml
-Die Website und der Pages-Workflow sind vorbereitet. Der GitHub-Schreibtest
-endete ohne nutzbare HTTPS-Anmeldung. Push und Pages-Deployment stehen aus.
-Für Pages muss als Veröffentlichungsquelle GitHub Actions aktiv sein.
+INSTALLATIONSPAKETE UND FEED
+https://c00perfc-hash.github.io/NovaMediaCenter/repository.novamedia-1.0.1.zip
+https://c00perfc-hash.github.io/NovaMediaCenter/addons/script.novamedia.installer/script.novamedia.installer-1.0.1.zip
+https://c00perfc-hash.github.io/NovaMediaCenter/addons/addons.xml
+https://c00perfc-hash.github.io/NovaMediaCenter/addons/addons.xml.md5
+https://c00perfc-hash.github.io/NovaMediaCenter/version.json
+https://c00perfc-hash.github.io/NovaMediaCenter/SHA256SUMS.txt
 
-TESTERGEBNISSE
-Lokaler Paketbau erfolgreich. Beide ZIPs, XML-Struktur, Python-Syntax,
-Downloadpfade und die erzeugten Prüfsummen geprüft. Sechs automatisierte Tests
-bestanden, einschließlich reproduzierbarer Paketierung, Backup-Rundlauf,
-fehlerhafter Sicherungen und Fortsetzung bei optionalen Paketfehlern.
-
-OFFENE PUNKTE
-Geräteabnahme auf Fire TV / Kodi 21 für D-Pad, Sprachwechsel, Add-on-Dialoge,
-Wiederherstellung, Playback, MediaCodec, PVR, Ressourcen und Repository-Update.
-Siehe docs/FIRE_TV_TEST.md. End-to-End-Abruf des Feeds nach Pages-Deployment prüfen.
-
-KONKRETE INSTALLATIONSSCHRITTE
-1. Offizielles Kodi 21 Omega für die ABI des Fire TV installieren und starten.
-2. Repository-ZIP in den Fire-TV-Downloadordner kopieren.
-3. In Kodi unbekannte Quellen aktivieren und Add-ons > Aus ZIP-Datei installieren
-   wählen. Repository-ZIP öffnen.
-4. Über Aus Repository installieren > NovaMediaCenter Repository >
-   Programm-Add-ons > NovaMediaCenter installieren. Solange Pages aussteht, das
-   separat erzeugte Installer-ZIP direkt über Kodis ZIP-Dialog installieren.
-5. NovaMediaCenter aus den Programm-Add-ons öffnen. Komplettinstallation oder
-   benutzerdefinierte Installation wählen und Kodis Paketdialoge bestätigen.
-6. NovaMediaCenter im Kontextmenü zu Favoriten hinzufügen. Eigene Freigaben
-   unter Meine Medien / NAS und IPTV im PVR-Client einrichten.
-Ausführliche Anleitung: INSTALL.md.
+VERÖFFENTLICHUNG UND ABNAHME
+Lokaler Paketbau erfolgreich, sieben automatisierte Tests bestanden.
+Die Online-Prüfung folgt nach dem GitHub-Pages-Deployment.
+Fire-TV-Gerätetest für D-Pad, Kodi-HTTPS-Quellenauswahl und Wiedergabe offen.
+Siehe docs/FIRE_TV_TEST.md.

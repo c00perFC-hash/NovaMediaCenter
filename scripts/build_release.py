@@ -61,8 +61,8 @@ def validate_sources(version, documents, layout, catalog, config):
         require(directory.findtext(tag) == BASE + "addons/" + suffix, f"Falscher Repository-Link: {tag}")
     require(layout.tag == "window" and config["kodi_major"] == 21, "Ungültiges Omega-Layout")
     buttons = layout.findall("./controls/control[@type='button']")
-    require(len(buttons) == len(config["menu"]) == 10, "Nova benötigt zehn Menüpunkte")
-    valid_ids = {str(i) for i in range(100, 110)}
+    require(len(buttons) == len(config["menu"]) == 12, "Nova benötigt zwölf Menüpunkte")
+    valid_ids = {str(i) for i in range(100, 100 + len(buttons))}
     require({button.get("id") for button in buttons} == valid_ids, "Ungültige Menü-IDs")
     require(layout.findtext("defaultcontrol") in valid_ids, "Ungültiger Startfokus")
     for index, (button, item) in enumerate(zip(buttons, config["menu"])):
@@ -145,9 +145,13 @@ def build(output):
     feed_bytes = ET.tostring(feed, encoding="utf-8", xml_declaration=True) + b"\n"
     (output / "addons/addons.xml").write_bytes(feed_bytes)
     (output / "addons/addons.xml.md5").write_bytes((digest(feed_bytes, "md5") + "\n").encode("ascii"))
+    repo_zip = next(item for item in packages if item["id"] == REPO)
+    repo_zip_name = Path(repo_zip["path"]).name
+    (output / repo_zip_name).write_bytes((output / repo_zip["path"]).read_bytes())
+    repo_zip["bootstrap_url"] = BASE + repo_zip_name
     manifest = {"schema": 1, "version": version, "kodi_major": 21, "packages": packages}
     (output / "version.json").write_bytes((json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
-    checksum_paths = ["addons/addons.xml", "addons/addons.xml.md5", "version.json"]
+    checksum_paths = ["addons/addons.xml", "addons/addons.xml.md5", "version.json", repo_zip_name]
     checksum_paths.extend(item["path"] for item in packages)
     (output / "SHA256SUMS.txt").write_bytes(
         "".join(f"{digest((output / name).read_bytes())}  {name}\n"
@@ -156,7 +160,7 @@ def build(output):
     template = (ROOT / "docs/site/index.html").read_text(encoding="utf-8")
     paths = {item["id"]: item["path"] for item in packages}
     page = (template.replace("@VERSION@", version)
-            .replace("@REPO_ZIP@", paths[REPO]).replace("@INSTALLER_ZIP@", paths[INSTALLER]))
+            .replace("@REPO_ZIP@", repo_zip_name).replace("@INSTALLER_ZIP@", paths[INSTALLER]))
     (output / "index.html").write_bytes(page.encode("utf-8"))
     (output / "install.txt").write_bytes((ROOT / "INSTALL.md").read_bytes())
     (output / ".nojekyll").touch()

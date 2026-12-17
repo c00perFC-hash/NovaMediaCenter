@@ -15,6 +15,7 @@
     a { color: #94e3fc; text-underline-offset: .2em }
     .download { display: inline-block; padding: .7rem 1rem; background: #126381; color: white; border-radius: .4rem; font-weight: 700 }
     a:focus-visible { outline: 3px solid #fff; outline-offset: 4px }
+    code { overflow-wrap: anywhere }
     footer { border-top: 1px solid #294253; margin-top: 2.5rem; padding-top: 1rem }
   </style>
 </head>
@@ -23,15 +24,14 @@
     <p>Version @VERSION@ · Kodi 21 Omega · Android / Fire OS</p>
     <h1>NovaMediaCenter</h1>
     <p>Deutsches Startmenü für den Fire TV Stick 4K. Installiere den Nova Installer in Kodi, um Mediatheken, Radio und deine eigene Bibliothek schnell zu öffnen.</p>
-    <p><a class="download" href="@REPO_ZIP@" download>Repository-ZIP herunterladen</a></p>
-    <h2>Installation</h2>
+    <h2>Direkt in Kodi installieren</h2>
     <ol>
-      <li>Installiere die offizielle Kodi-21-APK für die Architektur deines Fire TV.</li>
-      <li>Kopiere das Repository-ZIP in den Download-Ordner des Fire TV.</li>
-      <li>Wähle in Kodi <strong>Add-ons → Aus ZIP-Datei installieren</strong> und öffne das ZIP.</li>
+      <li>Öffne in Kodi <strong>Einstellungen → Dateimanager → Quelle hinzufügen</strong>.</li>
+      <li>Wähle <strong>&lt;Keine&gt;</strong>, gib <code>https://c00perfc-hash.github.io/NovaMediaCenter/</code> ein und nenne die Quelle <strong>NovaMediaCenter</strong>.</li>
+      <li>Öffne <strong>Add-ons → Aus ZIP-Datei installieren → NovaMediaCenter</strong> und wähle <strong>@REPO_ZIP@</strong>.</li>
       <li>Öffne <strong>Aus Repository installieren → NovaMediaCenter Repository → Programm-Add-ons → NovaMediaCenter</strong>.</li>
-      <li>Starte NovaMediaCenter und wähle <strong>Komplettinstallation</strong> oder <strong>Benutzerdefinierte Installation</strong>.</li>
     </ol>
+    <p><a href="@REPO_ZIP@" class="download" download>@REPO_ZIP@</a></p>
     <p><a href="install.txt">Ausführliche Fire-TV-Anleitung</a> · <a href="@INSTALLER_ZIP@" download>Installer-ZIP für Direktinstallation</a></p>
     <footer><a href="SHA256SUMS.txt">SHA-256-Prüfsummen</a> · <a href="version.json">Versionsmanifest</a> · <a href="https://github.com/c00perFC-hash/NovaMediaCenter">Quellcode</a></footer>
   </main>

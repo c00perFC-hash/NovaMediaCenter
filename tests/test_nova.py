@@ -2,6 +2,7 @@ import contextlib
 import hashlib
 import io
 import json
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -86,6 +87,13 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual(len(list(installer.profile.backups.glob("*.json"))), 1)
             self.assertEqual(installer.profile.current()["addons"], ["ard", "radio"])
 
+    def test_video_addons_opens_native_video_sources(self):
+        app = self.app
+        installer = object.__new__(app.Installer)
+        with patch.object(app.xbmc, "executebuiltin", create=True) as command:
+            installer.navigate("video_addons")
+        command.assert_called_once_with("ActivateWindow(Videos,addons://sources/video/,return)")
+
     def test_third_party_origin_blocks_automatic_install(self):
         app = self.app
         installer = object.__new__(app.Installer)
@@ -108,6 +116,16 @@ class ReleaseTests(unittest.TestCase):
                     self.assertEqual(path.read_bytes(), (second / path.relative_to(first)).read_bytes())
             manifest = json.loads((first / "version.json").read_bytes())
             self.assertEqual({package["id"] for package in manifest["packages"]}, set(build_release.SOURCES))
+            repository = next(item for item in manifest["packages"]
+                              if item["id"] == build_release.REPO)
+            root_zip = Path(repository["bootstrap_url"]).name
+            self.assertEqual((first / root_zip).read_bytes(), (first / repository["path"]).read_bytes())
+            # Kodi Omega's HTTP directory expects a quoted href and matching filename label.
+            page = (first / "index.html").read_text(encoding="utf-8")
+            links = [match for line in page.splitlines() for match in
+                     re.findall(r'<a href="([^"]*)"[^>]*>\s*(.*?)\s*</a>(.+?)(?=<a|</tr|$)', line)]
+            self.assertIn((root_zip, root_zip), [(link, label) for link, label, _ in links])
+
             for package in manifest["packages"]:
                 path = first / package["path"]
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), package["sha256"])

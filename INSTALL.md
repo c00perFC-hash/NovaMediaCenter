@@ -1,4 +1,4 @@
-# NovaMediaCenter 1.0.0 auf Fire TV installieren
+# NovaMediaCenter 1.0.1 auf Fire TV installieren
 
 ## 1. Offizielles Kodi installieren
 
@@ -16,22 +16,23 @@ Verwende Kodi **21.x Omega** aus der offiziellen Android-Quelle. Fire-TV-Modelle
 
 4. Kodi einmal starten. Erteile bei Bedarf Zugriff auf den verwendeten lokalen Medien- oder Downloadordner. Die Kodi-Menüs heißen vor dem Sprachwechsel möglicherweise **Settings**, **System** und **Add-ons**.
 
-## 2. Repository und Installer installieren
+## 2. Repository direkt über Kodis Dateimanager installieren
 
-1. Lade das Repository-ZIP von der [Nova-Downloadseite](https://c00perfc-hash.github.io/NovaMediaCenter/) oder aus den [Release-Dateien im Quellcode](https://github.com/c00perFC-hash/NovaMediaCenter/tree/main/builds/1.0.0) herunter. Lass es als ZIP-Datei bestehen.
-2. Kopiere die Datei in den lokalen Download-Ordner des Fire TV. Bei ADB lautet der Befehl `adb push repository.novamedia-1.0.0.zip /sdcard/Download/`. Alternativ kann Kodi das ZIP von einer bestehenden SMB-Quelle lesen.
-3. In Kodi **Einstellungen → System → Add-ons → Unbekannte Quellen** aktivieren. Dann unter **Add-ons → Aus ZIP-Datei installieren** die Datei aus **Externer Speicher → Download** oder der SMB-Quelle wählen.
-4. Über **Add-ons → Aus Repository installieren → NovaMediaCenter Repository → Programm-Add-ons → NovaMediaCenter → Installieren** fortfahren. Wird das Repository noch geladen, im Add-on-Browser die Repository-Aktualisierung auslösen und erneut öffnen.
-5. Wenn Pages noch nicht erreichbar ist, installiere das separat heruntergeladene `script.novamedia.installer-1.0.0.zip` über denselben ZIP-Dialog. Für spätere Updates das Nova-Repository aktiviert lassen. **Unbekannte Quellen** nach der ZIP-Installation wieder deaktivieren. Bei ADB-Nutzung Debugging nach der Übertragung ausschalten.
+1. Öffne in Kodi **Einstellungen** (Zahnrad) → **Dateimanager** → **Quelle hinzufügen**.
+2. Wähle **<Keine>** und gib die vollständige Adresse `https://c00perfc-hash.github.io/NovaMediaCenter/` ein. Vergib als Namen **NovaMediaCenter** und bestätige mit **OK**.
+3. Aktiviere unter **Einstellungen → System → Add-ons** vorübergehend **Unbekannte Quellen**.
+4. Öffne **Add-ons → Aus ZIP-Datei installieren → NovaMediaCenter** und wähle **repository.novamedia-1.0.1.zip**. Kodi lädt das ZIP von der eingetragenen HTTPS-Quelle.
+5. Öffne **Add-ons → Aus Repository installieren → NovaMediaCenter Repository → Programm-Add-ons → NovaMediaCenter → Installieren**. Ist das Repository gerade hinzugefügt worden, warte auf Kodis Aktualisierung und öffne es erneut.
+6. Deaktiviere **Unbekannte Quellen** nach der ZIP-Installation. Falls du ADB für die Kodi-APK verwendet hast, kannst du das Debugging am Fire TV wieder ausschalten.
 
-Vorher kannst du die heruntergeladene Datei auf dem Rechner mit der veröffentlichten SHA-256-Liste vergleichen. Unter PowerShell steht dafür `Get-FileHash .\repository.novamedia-1.0.0.zip -Algorithm SHA256` bereit. [Prüfsummen](https://c00perfc-hash.github.io/NovaMediaCenter/SHA256SUMS.txt)
+Für einen bestehenden Nova-Installer genügt im Add-on-Browser die Aktualisierung aus dem Nova-Repository. Prüfe bei Bedarf den Fingerabdruck eines manuell heruntergeladenen ZIPs unter PowerShell mit `Get-FileHash .\repository.novamedia-1.0.1.zip -Algorithm SHA256`. [Repository-ZIP](https://c00perfc-hash.github.io/NovaMediaCenter/repository.novamedia-1.0.1.zip) · [Prüfsummen](https://c00perfc-hash.github.io/NovaMediaCenter/SHA256SUMS.txt)
 
 ## 3. Einrichten und bedienen
 
 1. Unter **Add-ons → Programm-Add-ons → NovaMediaCenter** öffnen. Bei der ersten Abfrage den Installer starten. **Komplettinstallation** richtet das deutsche Sprachpaket sowie ARD, ZDF, Radio und Global Search ein. Kodi zeigt die Paketbestätigungen nacheinander an.
 2. Falls der Installer offene Einträge meldet, kannst du sie im **Kodi Add-on repository** installieren und **Installation reparieren** ausführen. Das ist auch der Weg, wenn weitere Dritt-Repositories aktiv sind. Deutsch lässt sich alternativ über **Einstellungen → Benutzeroberfläche → Regional → Sprache** auswählen.
 3. Verwende Estuary unter **Einstellungen → Benutzeroberfläche → Skin**. Halte auf dem Nova-Add-on die OK-Taste gedrückt und wähle **Zu Favoriten hinzufügen**. Danach ist der Start über Kodis Favoriten erreichbar. Im Nova-Menü navigierst du mit dem Steuerkreuz. OK öffnet den Eintrag. Zurück führt aus Kodi-Unterfenstern zur vorherigen Kodi-Ansicht. Das Nova-Menü lässt sich über den Favoriten erneut öffnen.
-4. **Meine Medien / NAS** öffnet die Kodi-Videoquellen. Füge dort deinen SMB- oder NFS-Pfad hinzu. **Filme**, **Serien** und **Suche** benötigen eine befüllte Bibliothek. Für **Live-TV** IPTV Simple auswählen und anschließend eine eigene autorisierte M3U-Quelle sowie bei Bedarf EPG konfigurieren. **Mediatheken** und **Musik und Radio** zeigen die aktiven Katalog-Add-ons.
+4. **Meine Medien / NAS** öffnet die Kodi-Videoquellen. Füge dort deinen SMB- oder NFS-Pfad hinzu. **Filme** und **Serien** öffnen die jeweilige Titelübersicht und bieten bei leerer Bibliothek den Wechsel zu den Videoquellen an. **Suche** durchsucht deine Kodi-Bibliothek. **Video-Add-ons** öffnet Kodis Liste der aktivierten Video-Add-ons. **Entdecken** öffnet TMDb Helper, sobald es optional installiert wurde. Für **Live-TV** IPTV Simple auswählen und anschließend eine eigene autorisierte M3U-Quelle sowie bei Bedarf EPG konfigurieren. **Mediatheken** und **Musik und Radio** zeigen die aktiven Katalog-Add-ons.
 
 ## Wartung
 
@@ -41,4 +42,4 @@ Vorher kannst du die heruntergeladene Datei auf dem Rechner mit der veröffentli
 - **Installation reparieren** wendet die letzte Auswahl erneut an und versucht fehlende Einträge zu installieren. Für beschädigte Programmdateien im Add-on-Browser das Original-ZIP erneut installieren. **Cache bereinigen** löscht heruntergeladene Kodi-Paket-ZIPs, die älter als 14 Tage sind.
 - Der Installer schreibt `installer.log` mit begrenzter Größe und zwei älteren Kopien in denselben Profilordner. Kodi behält seine eigenen Wiedergabe- und Hardwarebeschleunigungseinstellungen.
 
-Die Fernbedienung, Sprachumschaltung, Android-Dateiauswahl und Wiedergabe sind Teil der [Fire-TV-Geräteabnahme](docs/FIRE_TV_TEST.md).
+Die Fernbedienung, Sprachumschaltung, HTTPS-Quellenauswahl und Wiedergabe sind Teil der [Fire-TV-Geräteabnahme](docs/FIRE_TV_TEST.md).

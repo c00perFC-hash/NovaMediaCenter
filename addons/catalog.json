@@ -42,6 +42,41 @@
     "section": "mediathek"
   },
   {
+    "key": "sportschau",
+    "label": "Sportschau",
+    "id": "plugin.video.sportschau",
+    "recommended": false,
+    "section": "mediathek"
+  },
+  {
+    "key": "orf",
+    "label": "ORF ON",
+    "id": "plugin.video.orftvthek",
+    "recommended": false,
+    "section": "mediathek"
+  },
+  {
+    "key": "srf",
+    "label": "SRF Play TV",
+    "id": "plugin.video.srfplaytv",
+    "recommended": false,
+    "section": "mediathek"
+  },
+  {
+    "key": "orf_radio",
+    "label": "ORF Radiothek",
+    "id": "plugin.audio.radiothek",
+    "recommended": false,
+    "section": "radio"
+  },
+  {
+    "key": "tmdb",
+    "label": "TMDb Helper (Entdecken)",
+    "id": "plugin.video.themoviedb.helper",
+    "recommended": false,
+    "section": "tool"
+  },
+  {
     "key": "radio",
     "label": "Radio (radio.de)",
     "id": "plugin.audio.radio_de",

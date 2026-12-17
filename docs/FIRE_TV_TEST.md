@@ -1,13 +1,14 @@
 # Geräteabnahme für Kodi 21 Omega
 
-Status der folgenden Tests bei Version 1.0.0: **offen**. Die automatisierten Prüfungen laufen ohne Kodi und ersetzen diese Abnahme nicht.
+Status der folgenden Tests bei Version 1.0.1: **offen**. Die automatisierten Prüfungen laufen ohne Kodi und ersetzen diese Abnahme nicht.
 
 | Prüfung | Erwartung |
 | --- | --- |
-| Repository-ZIP über lokalen Downloadordner öffnen | NovaMediaCenter Repository erscheint; nach Pages-Deployment lädt der Feed. |
+| Pages-Adresse als Kodi-Quelle hinzufügen und ZIP auswählen | Das Root-ZIP ist sichtbar, Kodi installiert es direkt über HTTPS und lädt den Feed. |
 | Installer aus dem Repository und separat aus ZIP installieren | Beide Wege starten NovaMediaCenter in Kodi 21. |
 | Komplettinstallation mit einem abgebrochenen optionalen Installationsdialog | Kodi fragt nacheinander; folgende Einträge werden weiter verarbeitet; der Abschluss zeigt offene Einträge. |
-| D-Pad und Zurücktaste auf Estuary | Alle zehn Ziele sind erreichbar; OK und Zurück funktionieren. Schrift und Fokus bleiben in 1080p und 4K sichtbar. |
+| D-Pad und Zurücktaste auf Estuary | Alle zwölf Ziele sind erreichbar; OK und Zurück funktionieren. Schrift und Fokus bleiben in 1080p und 4K sichtbar. |
+| Video-Add-ons, Bibliothek und TMDb | Die native Liste zeigt aktivierte Video-Add-ons. Leere Film- oder Serienbibliotheken bieten die Videoquellen an. Entdecken öffnet den optionalen TMDb Helper. |
 | Sprachwechsel und Profilwiederherstellung | Deutsch lässt sich anwenden; die vorherige Sprache und gespeicherte Auswahl lassen sich aus einem Snapshot wiederherstellen. |
 | Add-on-Update aus dem Nova-Repository | Nach Bereitstellung einer höheren Testversion bietet Kodi die Aktualisierung an; Nova übernimmt die gespeicherte Auswahl. |
 | Legale Medienwiedergabe und NAS | ARD/ZDF, Webradio und eigene lokale/SMB-Medien öffnen sich, sofern die Quelle verfügbar ist. |

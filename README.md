@@ -1,15 +1,15 @@
-# NovaMediaCenter 1.0.0
+# NovaMediaCenter 1.0.1
 
 Deutsches Kodi-Build für Kodi 21 Omega auf Android und Fire OS. Zielgerät ist der Amazon Fire TV Stick 4K. Der Nova Installer kombiniert ein eigenes, dunkles Startmenü mit einer geführten Einrichtung und nativer Kodi-Navigation.
 
-- [Repository-ZIP 1.0.0](builds/1.0.0/addons/repository.novamedia/repository.novamedia-1.0.0.zip)
-- [Installer-ZIP 1.0.0](builds/1.0.0/addons/script.novamedia.installer/script.novamedia.installer-1.0.0.zip)
+- [Repository-ZIP 1.0.1](builds/1.0.1/repository.novamedia-1.0.1.zip)
+- [Installer-ZIP 1.0.1](builds/1.0.1/addons/script.novamedia.installer/script.novamedia.installer-1.0.1.zip)
 - [Fire-TV-Installation](INSTALL.md)
 - [Add-on-Kompatibilität und Quellen](ADDON_COMPATIBILITY.md)
-- [Versionen und SHA-256](builds/1.0.0/SHA256SUMS.txt)
+- [Versionen und SHA-256](builds/1.0.1/SHA256SUMS.txt)
 - [Vorgesehene Downloadseite](https://c00perfc-hash.github.io/NovaMediaCenter/)
 
-Die Komplettinstallation richtet Deutsch und die empfohlene Auswahl aus dem offiziellen Kodi-Repository ein. Jede Installation kann in Kodis eigenem Bestätigungsdialog angenommen oder übersprungen werden. Bei der benutzerdefinierten Installation lassen sich Sprache und Add-ons auswählen. Das Menü läuft auf dem mit Kodi ausgelieferten Estuary und ist über das Programm-Add-on sowie über einen selbst gesetzten Kodi-Favoriten erreichbar. Eine NAS-Freigabe, ein PVR-Anbieter und persönliche Konten werden in Kodi separat eingerichtet.
+Die Komplettinstallation richtet Deutsch und die empfohlene Auswahl aus dem offiziellen Kodi-Repository ein. Jede Installation kann in Kodis eigenem Bestätigungsdialog angenommen oder übersprungen werden. Bei der benutzerdefinierten Installation lassen sich Sprache und Add-ons auswählen. Das Menü läuft auf dem mit Kodi ausgelieferten Estuary und ist über das Programm-Add-on sowie über einen selbst gesetzten Kodi-Favoriten erreichbar. Das Repository-ZIP ist direkt über die Pages-Adresse im Kodi-Dateimanager auswählbar. **Video-Add-ons** öffnet Kodis Liste aktiver Video-Add-ons, **Entdecken** startet den optionalen TMDb Helper. Eine NAS-Freigabe, ein PVR-Anbieter und persönliche Konten werden in Kodi separat eingerichtet.
 
 ## Entwickler
 
