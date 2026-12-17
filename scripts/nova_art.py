@@ -159,3 +159,23 @@ if __name__=="__main__":
                 abs(abs(x-48)+abs(y-48)-37)<3 or (44<x<52 and 17<y<76) or
                 (32<x<64 and 59<y<65) else 0))
     (MEDIA/"pixel.png").write_bytes(png(1,1,b"\xff\xff\xff"))
+
+    for name,w,h in (("frame-tall.png",426,273),("frame-low.png",279,91)):
+        transparent(name,w,h,lambda x,y:(255,208,105,255 if min(x,y,w-1-x,h-1-y)<3 else 0))
+    transparent("shade.png",4,96,lambda x,y:(10,10,9,round(244*(y/95)**.65)))
+    for index,name in enumerate(("movies-emblem.png","series-emblem.png","power.png")):
+        if index < 2:
+            transparent(name,128,128,lambda x,y: (248,201,112,255 if
+                abs(abs(x-64)+abs(y-61)-51)<3 or
+                (index==0 and ((60<=x<=68 and 32<=y<=96) or (47<=x<=81 and 76<=y<=81))) or
+                (index==1 and 44<=y<=80 and any(a<=x<=a+9 for a in (43,59,75))) else 0))
+        else:
+            c=Canvas(480,195,77)
+            c.scene(4)
+            cx,cy=.78,.49
+            for y in range(c.h):
+                for x in range(c.w):
+                    u=(x/c.w-cx)*2.46; v=y/c.h-cy
+                    if (.15<math.hypot(u,v)<.19 and not (abs(u)<.06 and v<-.1)) or (abs(u)<.022 and -.22<v<-.025):
+                        c.pix(x,y,(250,200,103))
+            c.save(name)

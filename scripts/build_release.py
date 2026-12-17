@@ -53,8 +53,9 @@ def validate_sources(version, documents, catalog, config):
     native_home = documents[SKIN].find("./extension[@point='xbmc.gui.skin']/res").get("folder")
     home = ET.parse(SOURCES[SKIN] / native_home / "Home.xml").getroot()
     tiles = home.findall(".//control[@type='button']")
-    require([tile.findtext("label") for tile in tiles] == ["Filme", "Serien", "Favoriten", "System"],
-            "Personal Edition benötigt vier Hauptkacheln")
+    require([tile.findtext("label") for tile in tiles] == ["Filme", "Serien", "Favoriten", "System", "Beenden"],
+            "Personal Edition benötigt fünf Hauptkacheln")
+    require(tiles[-1].findtext("onclick") == "Quit()", "Beenden muss Kodi direkt schließen")
     ids = {tile.get("id") for tile in tiles}
     require(home.findtext("defaultcontrol") in ids, "Ungültiger Startfokus")
     for tile in tiles:
@@ -167,18 +168,17 @@ def build(output):
     (output / repo_zip_name).write_bytes((output / repo_zip["path"]).read_bytes())
     repo_zip["bootstrap_url"] = BASE + repo_zip_name
     installer_zip = next(item for item in packages if item["id"] == INSTALLER)
-    build_name = f"NovaMediaCenter-Build-{version}-Universal.zip"
-    (output / build_name).write_bytes((output / installer_zip["path"]).read_bytes())
+    build_name = installer_zip["path"]
     manifest = {"schema": 1, "version": version, "released": "2026-12-17", "kodi_major": 21,
                 "platforms": ["windows-x64", "android-armv7", "android-arm64"],
                 "packages": packages, "bundle": {"path": build_name, "url": BASE + build_name,
                   "bytes": installer_zip["bytes"], "sha256": installer_zip["sha256"],
                   "bundled_components": len(locked) + 1}}
     (output / "version.json").write_bytes((json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
-    for name in ("bundle.lock.json", "catalog-reviewed.json"):
+    for name in ("bundle.lock.json", "catalog-reviewed.json", "addon-catalog.json", "repository-catalog.json"):
         (output / name).write_bytes((ROOT / "addons" / name).read_bytes())
     checksum_paths = ["addons/addons.xml", "addons/addons.xml.md5", "version.json",
-                      "bundle.lock.json", "catalog-reviewed.json", repo_zip_name, build_name]
+                      "bundle.lock.json", "catalog-reviewed.json", "addon-catalog.json", "repository-catalog.json", repo_zip_name]
     checksum_paths.extend(item["path"] for item in packages)
     (output / "SHA256SUMS.txt").write_bytes(
         "".join(f"{digest((output / name).read_bytes())}  {name}\n"
@@ -190,11 +190,11 @@ def build(output):
             .replace("@REPO_ZIP@", repo_zip_name).replace("@INSTALLER_ZIP@", paths[INSTALLER]))
     page = (page.replace("@BUILD_ZIP@", build_name)
             .replace("@BUILD_SIZE@", f"{installer_zip['bytes'] / (1024 * 1024):.1f} MiB"))
-    for name in ("CHANGELOG.md", "ADDON_COMPATIBILITY.md"):
+    for name in ("CHANGELOG.md", "ADDON_COMPATIBILITY.md", "INSTALL.md"):
         (output / name).write_bytes((ROOT / name).read_bytes())
-    screenshots = ROOT / "screenshots"
+    screenshots = ROOT / "screenshots" / version
     cards = []
-    for name in ("home", "movies", "series", "system"):
+    for name in ("home", "movies", "series", "favorites", "system"):
         source = screenshots / f"{name}.png"
         if source.is_file():
             destination = output / "screenshots" / source.name

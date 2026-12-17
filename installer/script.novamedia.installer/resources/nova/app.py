@@ -16,7 +16,7 @@ import xbmcvfs
 from .bundle import SKIN
 from .edition import (SKIN_SETTING, acquire_skin, architecture, install_complete,
                       kodi_snapshot, setting)
-from .personal import PersonalSources
+from .personal import PersonalSources, video_entries
 from .state import Profile, read_json, write_json
 from .updates import release, verify_release
 
@@ -465,6 +465,13 @@ class Installer:
         else:
             xbmc.executebuiltin(f"RunScript({addon_id})")
 
+    def repository_status(self):
+        repos = rpc("Addons.GetAddons", type="xbmc.addon.repository", properties=["version", "enabled"])
+        lines = [f"{item['addonid']} {item.get('version', '?')} · "
+                 + ("aktiv" if item.get("enabled") else "deaktiviert")
+                 for item in repos.get("addons", [])]
+        self.dialog.textviewer("Kodi-Repositories", "\n".join(sorted(lines)) or "Keine Repositories gefunden.")
+
     def personal_system(self):
         sources = PersonalSources(self.profile.path / "personal-sources.json")
         def settings_window(command):
@@ -474,8 +481,14 @@ class Installer:
         options = [
             ("Build aktualisieren", self.update),
             ("Add-ons verwalten", lambda: settings_window("ActivateWindow(AddonBrowser,addons://user/,return)")),
-            ("Filmquelle konfigurieren", lambda: sources.configure("movies", self.dialog, installed)),
-            ("Serienquelle konfigurieren", lambda: sources.configure("series", self.dialog, installed)),
+            ("Filmquelle konfigurieren", lambda: sources.configure("movies", self.dialog, installed, video_entries(rpc))),
+            ("Serienquelle konfigurieren", lambda: sources.configure("series", self.dialog, installed, video_entries(rpc))),
+            ("Repositories anzeigen", lambda: settings_window("ActivateWindow(AddonBrowser,addons://repos/,return)")),
+            ("Repository-Status prüfen", self.repository_status),
+            ("Add-ons aktualisieren", lambda: settings_window("ActivateWindow(AddonBrowser,addons://outdated/,return)")),
+            ("Verfügbare Updates prüfen", self.update),
+            ("Build reparieren", lambda: self.install("repair")),
+            ("Cache bereinigen", self.clean_cache),
             ("Design-Einstellungen", lambda: settings_window("ActivateWindow(InterfaceSettings)")),
             ("Backup erstellen", lambda: self.message(f"Sicherung: {self.snapshot().name}")),
             ("Wiederherstellung", self.restore),
@@ -506,7 +519,7 @@ class Installer:
             return
         if key in {"personal_movies", "personal_series"}:
             sources = PersonalSources(self.profile.path / "personal-sources.json")
-            sources.open(key.split("_")[1], xbmc, self.dialog, installed)
+            sources.open(key.split("_")[1], xbmc, self.dialog, installed, video_entries(rpc))
             return
         discover = {
             "discover": "",

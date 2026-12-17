@@ -113,7 +113,8 @@ def install_complete(app, rpc, xbmc, vfs, root, keys, german, operation):
     edition = root / "resources/build"
     packages = read_bundle(edition)
     chosen = [entry["id"] for entry in app.catalog if entry["key"] in keys]
-    selected = ordered_selection(packages, [SKIN] + [item for item in chosen if item in packages])
+    repos = [item["id"] for item in packages.values() if item.get("category") == "repository"]
+    selected = ordered_selection(packages, repos + [SKIN] + [item for item in chosen if item in packages])
     home = Path(vfs.translatePath("special://home/"))
     addons = home / "addons"
     profile = Path(vfs.translatePath("special://profile/"))

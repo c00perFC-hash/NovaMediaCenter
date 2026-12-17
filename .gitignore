@@ -226,3 +226,8 @@ __marimo__/
 /builds/2.0.0/
 
 /builds/2.1.0/
+
+/private-addons/
+/private-repositories/
+/private-builds/
+/builds/3.0.0/

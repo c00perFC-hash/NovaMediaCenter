@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "repositories": [
+    {
+      "id": "repository.xbmc.org",
+      "name": "Kodi Add-on repository",
+      "installed": "3.4.0",
+      "developer": "Team Kodi",
+      "source": "https://kodi.tv/addons/",
+      "status": "platform-provided",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "repository.novamedia",
+      "name": "NovaMediaCenter Repository",
+      "installed": "2.1.0",
+      "developer": "NovaMediaCenter",
+      "source": "https://c00perfc-hash.github.io/NovaMediaCenter/",
+      "status": "included privately at 3.0.0",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "repository.kodinerds",
+      "name": "Kodinerds Addon Repo",
+      "installed": "7.0.1.8",
+      "developer": "Kodinerds",
+      "source": "https://repo.kodinerds.net/",
+      "status": "preserve if already installed",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "repository.michaz",
+      "name": "Michaz Repository",
+      "installed": "5.1",
+      "developer": "Michaz",
+      "source": "https://github.com/michaz1988/michaz1988.github.io",
+      "status": "preserve if already installed; no promotion",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "repository.kus.allinone",
+      "name": "K.U.S. AllInOne Repository",
+      "installed": "3.8",
+      "developer": "K.U.S Team",
+      "source": null,
+      "status": "preserve if already installed; not copied",
+      "checked": "2026-12-17"
+    }
+  ]
+}

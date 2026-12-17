@@ -155,6 +155,17 @@ class PersonalSourcesTests(unittest.TestCase):
             self.assertEqual(len(notices), 1)
 
 
+class PublicBoundaryTests(unittest.TestCase):
+    def test_video_discovery_uses_enabled_video_extensions(self):
+        from resources.nova.personal import video_entries
+        def rpc(method, **params):
+            self.assertTrue(params["enabled"])
+            self.assertEqual(params["content"], "video")
+            return {"addons": [{"addonid":"plugin.video.example", "name":"Test"},
+                               {"addonid":"plugin.video.xship", "name":"Excluded"}]}
+        self.assertEqual(video_entries(rpc), {"plugin.video.example":"Test"})
+
+
 class BundleTests(unittest.TestCase):
     def test_platform_uses_kodi_process_bitness(self):
         from resources.nova.edition import architecture
@@ -228,6 +239,7 @@ class ReleaseTests(unittest.TestCase):
                 self.assertGreaterEqual(len(packaged["packages"]), 10)
             bundle = manifest["bundle"]
             self.assertEqual((first / bundle["path"]).read_bytes(), installer.read_bytes())
+            self.assertFalse(any("private" in path.name.casefold() for path in first.rglob("*")))
             feed = (first / "addons/addons.xml").read_bytes()
             self.assertEqual(hashlib.md5(feed, usedforsecurity=False).hexdigest(),
                              (first / "addons/addons.xml.md5").read_text().strip())

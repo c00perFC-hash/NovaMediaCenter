@@ -1,4 +1,4 @@
-Nova 2.1.0 by NovaMediaCenter, derived from Estuary 4.0.0 by phil65 and Team Kodi.
+Nova 3.0.0 by NovaMediaCenter, derived from Estuary 4.0.0 by phil65 and Team Kodi.
 Kodi 21.3 Omega source: https://github.com/xbmc/xbmc/tree/a3a448d26b8d560a65655dab2cd122994dc4e146/addons/skin.estuary
 Code and Nova Home.xml are GPL-2.0-only. Estuary and Nova artwork are CC BY-SA 4.0.
 https://creativecommons.org/licenses/by-sa/4.0/
