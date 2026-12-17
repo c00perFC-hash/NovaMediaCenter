@@ -134,7 +134,7 @@
 				<height>716</height>
 				<fadetime>200</fadetime>
 				<aspectratio>scale</aspectratio>
-				<texture fallback="DefaultMovies.png" background="true">$VAR[PosterThumbVar]</texture>
+				<texture fallback="nova/poster.png" background="true">$VAR[PosterThumbVar]</texture>
 			</control>
 			<control type="group">
 				<visible>String.IsEqual(ListItem.DBtype,tvshow) | String.IsEqual(ListItem.DBType,season) | ListItem.IsRecording | ListItem.HasReminder | ListItem.HasTimer | ListItem.IsCollection | ListItem.HasVideoVersions | ListItem.IsPlaying | ListItem.IsResumable | ListItem.HasVideoExtras | ListItem.HasArchive | Integer.IsGreater(ListItem.Playcount,0)</visible>

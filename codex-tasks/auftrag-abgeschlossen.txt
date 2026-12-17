@@ -1,114 +1,82 @@
-Entwicklungsauftrag 004 – NovaMediaCenter v2.0.0 Complete Edition
+Entwicklungsauftrag 005 – NovaMediaCenter v2.1.0 Personal Edition
 Stand: 17. Dezember 2026
 
-UMSETZUNG UND SKIN
-Nova 2.0.0 (skin.novamedia) ist ein eigenständiger Kodi-Skin mit einer nativen
-Startseite. Als Basis dient Estuary 4.0.0 aus Kodi 21.3 Omega, Original-Commit
-a3a448d26b8d560a65655dab2cd122994dc4e146. Die vorhandenen Kodi-Bibliotheks-,
-Player-, PVR- und Einstellungen-Fenster funktionieren damit ohne eine zusätzliche
-Skin-Helper-Schicht. Nova ergänzt dunkle Farben, eigenes Logo und eigene
-Hintergrundgrafik, deutlichen Fokus, zwölf Hauptmenüs, Untermenüs und Posterreihen.
-Das Performance-Profil nutzt lokale Listen. Premium kann TMDb-Empfehlungen laden.
-Der Nova Installer ist über System erreichbar und ist keine Ersatz-Startseite.
+ÄNDERUNGEN UND NAVIGATION
+Die native Kodi-Startseite verwendet nur vier große Kacheln: Filme, Serien,
+Favoriten und System. Sie verwenden stabile, direkte Button-IDs und explizite
+Richtungsziele. Die von Container-Eigenschaften abhängige Seitennavigation
+und die vormals versteckten Untermenüs entfallen. Sichtbare Labels und Kacheln
+rufen ihre jeweiligen Quellen direkt auf. Zurück führt über Kodis Fensterhistorie.
 
-PAKETINHALT
-Das Universal-ZIP ist das installierbare Installer-ZIP mit eingebettetem Nova
-Skin, sieben Add-ons und zehn Python-Abhängigkeiten. Zusätzlich steht ein
-separates Nova-Repository-ZIP zur Verfügung. Windows x64, Android ARMv7 und
-ARM64 verwenden dasselbe Paket. Kodi löst ABI-abhängige PVR- und Wiedergabe-
-Komponenten über sein eigenes Repository auf. Das deutsche Kodi-Sprachpaket
-wird bei Bedarf aus dem offiziellen Kodi-Repository installiert. Die Nova-
-Navigation und die deutschen Skin-Ressourcen liegen im Paket.
+Eigene Grafiken zeigen Bergsilhouetten, Nebel, Festungen und goldene Wappen.
+Das Farbschema nutzt Schwarz, Anthrazit und Gold. Die PNG-Texturen werden durch
+scripts/nova_art.py erzeugt. Enthalten sind vier Kachelmotive, Hintergrund,
+Marke, Fokusrahmen und ein eigenes Cover für fehlende Poster. Es wurden
+keine Filmplakate, Vereinslogos oder Markenbilder für den Skin übernommen.
 
-ORIGINALPAKETE UND VERSIONEN
-- script.module.libmediathek4 1.0.0 · GPL-2.0-only
-- script.module.certifi 2023.5.7 · MPL-2.0
-- script.module.chardet 5.1.0 · LGPL-2.1
-- script.module.idna 3.10.0 · BSD-3-Clause
-- script.module.urllib3 2.2.3 · MIT
-- script.module.requests 2.31.0 · Apache-2.0
-- script.module.libzdf 5.0.2 · GPL-2.0-only
-- plugin.video.3satmediathek 5.0.2 · GPL-2.0-only
-- script.module.libard 6.0.3 · GPL-2.0-only
-- plugin.video.ardmediathek_de 6.0.0 · GPL-2.0-only
-- script.module.routing 0.2.3+matrix.1 · GPL-3.0
-- plugin.video.media-ccc-de 0.3.0+matrix.1 · MIT
-- script.module.libwdr 2.0.0 · GPL-2.0-only
-- plugin.video.wdrmaus 2.0.0 · GPL-2.0-only
-- plugin.video.zdf_de_lite 5.0.2 · GPL-2.0-only
-- plugin.video.zdftivi 5.0.2 · GPL-2.0-only
-- script.globalsearch 9.0.7 · GPL-2.0-only
+FILM- UND SERIENQUELLEN
+Standard: videodb://movies/titles/ bzw. videodb://tvshows/titles/ mit Kodis
+Posteransicht für lokale Filme und Serien. Kein Auswahlfenster beim Öffnen.
+Die getrennte Zuordnung liegt im Nova-Profil in personal-sources.json. Im
+Systemmenü kann für jede Kategorie ein aktiver TMDb Helper gewählt werden.
+Die verifizierten Einstiege unterscheiden movie und tv. TMDb liefert Metadaten.
+Bei einer nicht mehr verfügbaren Quelle folgt ein Hinweis und die entsprechende
+lokale Bibliothek. Kodi lädt Titel, Info, Poster, Staffeln und Episoden aus
+der tatsächlichen Bibliothek; das Build enthält keine Beispieltitel.
 
-QUELLEN UND AUSSCHLÜSSE
-xStream: Das Originalportal weist Repository 1.2.4 aus. Add-on 4.3.0.5 ist
-sekundär dokumentiert; Originaltag, genaues Releasedatum und Abhängigkeiten
-dieses Stands waren nicht belastbar verifizierbar. Fremde Streaming-Suchergebnisse
-lassen sich nicht auf nachweislich freigegebene Quellen einschränken.
-xShip: Michaz' Original-Issue bestätigt Basispaket 2026.01.18. Die Variante
-2026.03.01 erscheint in einem Fremdmanifest, nicht im aktiven Originalfeed.
-Original-Stable, Lizenz- und Integritätskette bleiben offen. Resolver, Hoster
-und die Medienautorisierung sind weitere Ausschlussgründe.
-xVAULT und MovieScout sind wegen ungeklärter Streamfreigaben ausgeschlossen.
-Joyn und RTL+ wurden als Community-Originale identifiziert; ein belegter
-autorisierter Konto- und DRM-Weg auf Fire OS fehlt. Jellyfin und Emby sind
-separate Originalinstallationen. Anlage: ADDON_COMPATIBILITY.md.
-Der Paket-Lock lockt alle gebündelten Drittanbieter-Versionen und SHA-256-Werte.
-Code- und Medienlizenzen wurden getrennt bewertet.
+ADD-ONS UND UPDATE
+Universalpaket: Nova-Skin 2.1.0, sieben lizenzgeprüfte optionale Add-ons und
+zehn gelockte Python-Abhängigkeiten. Alle Originalversionen und SHA-256-Werte
+stehen in addons/bundle.lock.json. Die Standardinstallation aktiviert keine
+zusätzlichen Video-Add-ons. Für eine Anpassung bleiben Originalpakete und
+Kodi-Add-on-Verwaltung verfügbar. Ein vorhandener, älterer Nova-Skin wird
+erkannt und im vorhandenen Staging-/Rollback-Ablauf ersetzt. Bereits installierte
+Video-Add-ons, Medienbibliothek und die persönliche Quellenwahl bleiben erhalten.
 
-INSTALLATION, BACKUP UND UPDATE
-1. Offizielles Kodi 21 Omega starten.
-2. Unter Einstellungen > Dateimanager die Quelle
-   https://c00perfc-hash.github.io/NovaMediaCenter/ als NovaMediaCenter hinzufügen.
-3. Über Add-ons > Aus ZIP-Datei installieren das Universal-ZIP auswählen.
-   Alternativ repository.novamedia-2.0.0.zip wählen und NovaMediaCenter über
-   Aus Repository installieren > NovaMediaCenter Repository installieren.
-4. Nova öffnen und Komplettinstallation starten. Eventuelle Kodi-Paket- und
-   Skin-Bestätigungen annehmen. Kodi öffnet die native Nova-Startseite.
-5. Eigene Bibliotheken, IPTV-Quellen und Konten bei Bedarf konfigurieren.
-Nova prüft freien Speicher, Prüfsummen, ZIP-Pfade und Paketmetadaten, entpackt
-lokal in eine Staging-Fläche und lässt Kodi die Add-ons neu erkennen. Es
-werden keine Kodi-Datenbanken direkt geändert. Konfigurationskopien und das
-Protokoll bleiben im lokalen Profil. Rollback und Rücksetzung setzen die von
-Nova geänderten Skin- und Spracheinstellungen zurück. Manuelle Updates verwenden
-die veröffentlichte Versionsinformation und die Prüfsumme des Installer-ZIPs.
+xStream: Das Originalportal führt Repository 1.2.4. Für Add-on 4.3.0.5 sind
+Originaltag, Integrität, Lizenz und vollständige Abhängigkeiten weiterhin
+nicht belastbar belegt. Externe Suchquellen sind nicht nachweislich freigegeben.
+Deshalb keine Integration oder Installation durch Nova.
 
-PAKETE UND ÖFFENTLICHE ADRESSEN
-https://c00perfc-hash.github.io/NovaMediaCenter/
-https://c00perfc-hash.github.io/NovaMediaCenter/NovaMediaCenter-Build-2.0.0-Universal.zip
-https://c00perfc-hash.github.io/NovaMediaCenter/repository.novamedia-2.0.0.zip
-https://c00perfc-hash.github.io/NovaMediaCenter/addons/script.novamedia.installer/script.novamedia.installer-2.0.0.zip
-https://c00perfc-hash.github.io/NovaMediaCenter/addons/skin.novamedia/skin.novamedia-2.0.0.zip
-https://c00perfc-hash.github.io/NovaMediaCenter/addons/addons.xml
+xShip: Michaz' Original-Issue bestätigt Basispaket 2026.01.18. Die Original-
+Release-Liste führt kein aktuelles xShip. Der zusätzlich geprüfte xS-Home-Index
+führt Repositories und den Versionsdienst, jedoch keine xShip-Anwendung.
+Ein weiterverteilbares stabiles Omega-Paket mit Integritäts- und Lizenznachweis
+sowie belegter Medienautorisierung war nicht verifizierbar. Deshalb keine
+Integration oder Installation durch Nova. Details und Nachweise: ADDON_COMPATIBILITY.md.
+
+SICHTBARER PRAXISTEST
+Separates portables Kodi 21.3 x64 unter Windows. Der Skin wurde im sichtbaren
+Kodi-Bestätigungsdialog angenommen und zeigte alle vier Kacheln mit Motiven.
+Mausklicks öffneten Filme und Serien direkt in deren lokaler Titelübersicht.
+Getestet wurden ebenfalls Links-Fokus von Serien auf Filme, Eingabetaste,
+Zurück-Navigation, Kodi-Favoriten sowie das sichtbare Systemmenü und der
+Filmquellen-Dialog. Die Testbibliothek war leer; die Aufnahmen belegen die
+geöffneten Ansichten, keine vorhandenen Filme. Die Testoberfläche von Kodi
+war auf Englisch eingestellt; Nova-Menü und Dialoge sind deutsch.
+Echte Bildschirmaufnahmen: screenshots/home.png, screenshots/movies.png,
+screenshots/series.png und screenshots/system.png.
+
+OFFENE GERÄTEFUNKTIONEN
+Die physische Fire-TV-Fernbedienung und die Leistung auf dem Fire TV wurden
+nicht gemessen. Filme/Serien mit echter Bibliothek sowie Online-TMDb und
+kontogebundene Wiedergabe waren nicht Teil des sichtbaren Tests. Das Upgrade
+einer persönlichen bestehenden Kodi-Installation wurde nicht ausgeführt.
+
+INSTALLATION
+Kodi 21 starten und unter Einstellungen > Dateimanager die Quelle
+https://c00perfc-hash.github.io/NovaMediaCenter/ eintragen. Im ZIP-Dialog
+das Repository oder Universal-ZIP auswählen. Beim Repository-Weg den Installer
+aus dem Nova-Repository installieren. Nova öffnen, Komplettinstallation
+wählen und den Kodi-Skin bestätigen. Vollständige Schritte stehen in INSTALL.md.
+
+DOWNLOADS
+https://c00perfc-hash.github.io/NovaMediaCenter/NovaMediaCenter-Build-2.1.0-Universal.zip
+https://c00perfc-hash.github.io/NovaMediaCenter/repository.novamedia-2.1.0.zip
+https://c00perfc-hash.github.io/NovaMediaCenter/addons/script.novamedia.installer/script.novamedia.installer-2.1.0.zip
+https://c00perfc-hash.github.io/NovaMediaCenter/addons/skin.novamedia/skin.novamedia-2.1.0.zip
 https://c00perfc-hash.github.io/NovaMediaCenter/version.json
 https://c00perfc-hash.github.io/NovaMediaCenter/SHA256SUMS.txt
 
-LOKALE PAKETGRÖSSEN
-- skin.novamedia: 4 189 355 Bytes
-- script.novamedia.installer: 6 994 720 Bytes
-- repository.novamedia: 1 293 Bytes
-- Universal-ZIP: 6 994 720 Bytes
-
-ABNAHME UND VERÖFFENTLICHUNG
-Zehn automatisierte Tests bestanden. Windows-Praxistest mit Kodi 21.3 x64
-in einem getrennten portablen Profil. Der Probelauf hat das Bundle geprüft,
-lokal entpackt und die Add-ons über Kodi registriert. Kodi hat den Nova-Skin
-geladen, den Wechsel jedoch im Bestätigungsdialog des verdeckten Testfensters
-zurückgenommen. Der Rollback wurde ausgelöst. Ein separater portabler Start mit
-Nova als Start-Skin bestätigte das native Home-Fenster (ID 10000) und die
-Menünavigation von Startseite zu Filme über Kodis tatsächliche GUI-Engine.
-Die Bildaufnahme des verdeckten Fensters war schwarz. Die interaktive
-Bestätigung des Skin-Wechsels, sichtbare Widgets und Medienwiedergabe sind
-damit nicht abgenommen. Die persönliche Kodi-Installation blieb unangetastet.
-
-Release-Commit: a3c97ac auf main.
-GitHub Actions und Pages erfolgreich: https://github.com/c00perFC-hash/NovaMediaCenter/actions/runs/50057344283
-Öffentlich verifiziert: Downloadseite, drei Kodi-Pakete, Universal-ZIP,
-Repository-XML/MD5, Katalog, Lock und alle veröffentlichten SHA-256-Werte.
-Alle 18 Paketbestandteile im Universal-ZIP stimmen mit dem inneren Lock.
-Veröffentlichte Größe des Universal-ZIPs: 6995266 Bytes.
-
-OFFENE GERÄTEPRÜFUNGEN
-Fire TV inklusive D-Pad, Kodi-ARM-Binärmodule, kontogebundene Wiedergabe und
-gemessene Startzeit, RAM- und CPU-Last. Die Metadaten- und Bibliotheks-Widgets
-zeigen nur tatsächlich verfügbare Daten. Der Fire-TV-Prüfplan steht in
-docs/FIRE_TV_TEST.md.
+VERÖFFENTLICHUNG
+Pages-Prüfung ausstehend.

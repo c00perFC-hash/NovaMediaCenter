@@ -16,7 +16,8 @@ import xbmcvfs
 from .bundle import SKIN
 from .edition import (SKIN_SETTING, acquire_skin, architecture, install_complete,
                       kodi_snapshot, setting)
-from .state import Profile, read_json
+from .personal import PersonalSources
+from .state import Profile, read_json, write_json
 from .updates import release, verify_release
 
 TITLE = "NovaMediaCenter"
@@ -288,10 +289,13 @@ class Installer:
                 if not self.ensure_addon(language):
                     raise RuntimeError("Gesichertes Sprachpaket nicht aktiv")
                 self.set_language(language)
-            saved_skin = read_json(path).get("skin")
+            snapshot_data = read_json(path)
+            saved_skin = snapshot_data.get("skin")
             if saved_skin:
                 acquire_skin(rpc, saved_skin, xbmc)
             self.profile.apply(build)
+            if isinstance(snapshot_data.get("personal_sources"), dict):
+                write_json(self.profile.path / "personal-sources.json", snapshot_data["personal_sources"])
         except (OSError, RuntimeError, ValueError):
             if self.language() != previous_language:
                 self.set_language(previous_language)
@@ -461,7 +465,49 @@ class Installer:
         else:
             xbmc.executebuiltin(f"RunScript({addon_id})")
 
+    def personal_system(self):
+        sources = PersonalSources(self.profile.path / "personal-sources.json")
+        def settings_window(command):
+            xbmc.executebuiltin(command)
+            return True
+
+        options = [
+            ("Build aktualisieren", self.update),
+            ("Add-ons verwalten", lambda: settings_window("ActivateWindow(AddonBrowser,addons://user/,return)")),
+            ("Filmquelle konfigurieren", lambda: sources.configure("movies", self.dialog, installed)),
+            ("Serienquelle konfigurieren", lambda: sources.configure("series", self.dialog, installed)),
+            ("Design-Einstellungen", lambda: settings_window("ActivateWindow(InterfaceSettings)")),
+            ("Backup erstellen", lambda: self.message(f"Sicherung: {self.snapshot().name}")),
+            ("Wiederherstellung", self.restore),
+            ("Kodi-Einstellungen", lambda: settings_window("ActivateWindow(Settings)")),
+            ("Systeminformationen", lambda: settings_window("ActivateWindow(SystemInfo)")),
+            ("Kodi beenden", self.quit_kodi),
+        ]
+        while True:
+            choice = self.dialog.select("Nova · System", [label for label, _ in options])
+            if choice < 0:
+                return
+            try:
+                if options[choice][1]() is True or choice == 0:
+                    return
+            except (OSError, ValueError, RuntimeError) as error:
+                self.log.exception("Systemaktion fehlgeschlagen: %s", options[choice][0])
+                self.message(str(error))
+
+    def quit_kodi(self):
+        if self.dialog.yesno(TITLE, "Kodi beenden?"):
+            xbmc.executebuiltin("Quit")
+            return True
+        return False
+
     def route(self, key):
+        if key == "personal_system":
+            self.personal_system()
+            return
+        if key in {"personal_movies", "personal_series"}:
+            sources = PersonalSources(self.profile.path / "personal-sources.json")
+            sources.open(key.split("_")[1], xbmc, self.dialog, installed)
+            return
         discover = {
             "discover": "",
             "popular_movies": "?info=popular&tmdb_type=movie",

@@ -4,24 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>NovaMediaCenter · Complete Edition</title>
+  <title>NovaMediaCenter · Personal Edition</title>
   <style>
-    *{box-sizing:border-box} body{margin:0;background:#0b131e;color:#eef6ff;font:1rem/1.65 system-ui,sans-serif}
+    *{box-sizing:border-box} body{margin:0;background:#141310;color:#fff0cd;font:1rem/1.65 system-ui,sans-serif}
     main{max-width:62rem;margin:auto;padding:5rem 1.6rem}
-    header{padding:2rem 0 3rem;border-bottom:1px solid #2c4257}
+    header{padding:2rem 0 3rem;border-bottom:1px solid #594528}
     h1{font-size:clamp(2rem,8vw,5rem);line-height:1;margin:.2em 0;letter-spacing:-.05em}
-    h2{margin-top:2rem} p,li{color:#c3d6e5} a{color:#a7e4ff;text-underline-offset:.2em}
+    h2{margin-top:2rem} p,li{color:#e4d3ad} a{color:#ffcf7e;text-underline-offset:.2em}
     a:focus-visible{outline:3px solid #fff;outline-offset:4px} code{overflow-wrap:anywhere}
-    .primary{display:inline-block;margin:.5rem 0;padding:.75rem 1.1rem;background:#176081;color:white;border-radius:.45rem;font-weight:650}
-    footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #2c4257}
+    .primary{display:inline-block;margin:.5rem 0;padding:.75rem 1.1rem;background:#76501e;color:white;border-radius:.45rem;font-weight:650}
+    footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #594528}
   </style>
 </head>
 <body>
   <main>
     <header>
-      <p>Complete Edition @VERSION@ · 17. Dezember 2026</p>
+      <p>Personal Edition @VERSION@ · 17. Dezember 2026</p>
       <h1>NovaMediaCenter</h1>
-      <p>Ein nativer Kodi-Skin für deine Bibliothek, Mediatheken, Live-TV und Musik.</p>
+      <p>Filme, Serien, Favoriten und System. Vier große Kacheln in Schwarz und Gold.</p>
       <p>Kodi 21 Omega · Windows x64 · Android ARMv7 und ARM64 · Fire TV Stick 4K</p>
       <p><a href="@BUILD_ZIP@" class="primary" download>@BUILD_ZIP@</a> · @BUILD_SIZE@</p>
       <p><a href="@REPO_ZIP@" download>@REPO_ZIP@</a></p>
@@ -35,6 +35,7 @@
     </ol>
     <p>Nova installiert den Skin und die enthaltenen Add-ons aus dem Universalpaket. Kodi lädt gewählte Zusatzpakete und die deutsche Oberflächensprache aus seiner Originalquelle nach. Bestätige den Skin-Wechsel in Kodi.</p>
     <p><a href="install.txt">Vollständige Installationsanleitung</a> · <a href="@INSTALLER_ZIP@" download>Installer-ZIP im Repository</a></p>
+    @SCREENSHOTS@
     <footer><a href="ADDON_COMPATIBILITY.md">Add-on-Übersicht</a> · <a href="bundle.lock.json">Festgeschriebene Versionen</a> · <a href="CHANGELOG.md">Änderungen</a> · <a href="SHA256SUMS.txt">SHA-256</a> · <a href="version.json">Versionsmanifest</a></footer>
   </main>
 </body>

@@ -52,14 +52,14 @@ def validate_sources(version, documents, catalog, config):
     require(config["kodi_major"] == 21, "Ungültiges Omega-Profil")
     native_home = documents[SKIN].find("./extension[@point='xbmc.gui.skin']/res").get("folder")
     home = ET.parse(SOURCES[SKIN] / native_home / "Home.xml").getroot()
-    navigation = home.find("./controls/control[@id='9000']/content")
-    require(home.findtext("defaultcontrol") == "9000" and len(navigation) == 12,
-            "Das native Kodi-Hauptmenü ist unvollständig")
-    require(all(item.findtext("onclick") for item in navigation), "Native Menüaktion fehlt")
-    definitions = json.loads((ROOT / "configs" / "native-menu.json").read_bytes())
-    require([item.findtext("label") for item in navigation] == [panel[0] for panel in definitions],
-            "Home.xml stimmt nicht mit der Menüdefinition überein")
-    require(len(home.findall(".//content[@target='videos']")) >= 3, "Native Poster-Widgets fehlen")
+    tiles = home.findall(".//control[@type='button']")
+    require([tile.findtext("label") for tile in tiles] == ["Filme", "Serien", "Favoriten", "System"],
+            "Personal Edition benötigt vier Hauptkacheln")
+    ids = {tile.get("id") for tile in tiles}
+    require(home.findtext("defaultcontrol") in ids, "Ungültiger Startfokus")
+    for tile in tiles:
+        require(tile.findtext("onclick") and all(tile.findtext(direction) in ids
+                for direction in ("onleft", "onright", "onup", "ondown")), "Ungültige Kachelnavigation")
     for field in ("id", "key"):
         require(len(catalog) == len({item[field] for item in catalog}), f"Doppelter Katalogwert: {field}")
     for item in catalog:
@@ -192,6 +192,16 @@ def build(output):
             .replace("@BUILD_SIZE@", f"{installer_zip['bytes'] / (1024 * 1024):.1f} MiB"))
     for name in ("CHANGELOG.md", "ADDON_COMPATIBILITY.md"):
         (output / name).write_bytes((ROOT / name).read_bytes())
+    screenshots = ROOT / "screenshots"
+    cards = []
+    for name in ("home", "movies", "series", "system"):
+        source = screenshots / f"{name}.png"
+        if source.is_file():
+            destination = output / "screenshots" / source.name
+            destination.parent.mkdir(exist_ok=True)
+            destination.write_bytes(source.read_bytes())
+            cards.append(f'<a href="screenshots/{source.name}">{name}.png</a>')
+    page = page.replace("@SCREENSHOTS@", '<p>' + ' · '.join(cards) + '</p>' if cards else '')
     (output / "index.html").write_bytes(page.encode("utf-8"))
     (output / "install.txt").write_bytes((ROOT / "INSTALL.md").read_bytes())
     (output / ".nojekyll").touch()

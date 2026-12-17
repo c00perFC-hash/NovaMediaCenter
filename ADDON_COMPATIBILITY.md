@@ -1,4 +1,4 @@
-# Add-on-Katalog für NovaMediaCenter 2.0.0
+# Add-on-Katalog für NovaMediaCenter 2.1.0
 
 Stand: 17. Dezember 2026. **Gebündelt** bedeutet, dass das Original-ZIP im Universalpaket liegt. **Originalrepository** bezeichnet ein kompatibles Angebot, auf das Nova bei Bedarf über Kodi zugreift. Der [geprüfte Katalog](addons/catalog-reviewed.json) enthält Omega-Versionen, Plattformangaben und Abhängigkeiten. Der [Bundle-Lock](addons/bundle.lock.json) enthält die tatsächlich ausgelieferten Versionen, Original-URLs, Lizenzen und SHA-256-Werte. Stände beziehen sich auf Kodi 21 und können von neueren Releases für andere Kodi-Versionen abweichen. Die Lizenzen erlauben die Weitergabe der Software unter ihren jeweiligen Bedingungen. Sie gewähren keinen Zugriff auf fremde Medien.
 
@@ -13,6 +13,11 @@ Stand: 17. Dezember 2026. **Gebündelt** bedeutet, dass das Original-ZIP im Univ
 | Medien und Entscheidung | Suche über fremde Stream-Websites; keine belastbare Beschränkung auf vom Rechteinhaber freigegebene Quellen. Ausgeschlossen. | Drittanbieter-Scraper und Hoster; Autorisierung der Quellen nicht belastbar. Ausgeschlossen. |
 
 [xStream Originalportal](https://streamxstream.github.io/xStreamRepoWeb/) · [Sekundärer Versionshinweis](https://www.digital-eliteboard.com/threads/xstream-letzte-oeffentliche-version-installieren.540464/page-3?amp=1) · [xShip Originalprojekt](https://github.com/michaz1988/michaz1988.github.io) · [Original-Issue zum Basispaket](https://github.com/michaz1988/michaz1988.github.io/issues/61)
+
+## Nachprüfung für die Personal Edition
+
+- **xStream:** Das Originalportal und das öffentlich sichtbare Projektkonto wurden erneut geprüft. Die 1.2.4 bezeichnet das Repository. Für die häufig genannte Add-on-Version 4.3.0.5 fehlt ein zuordenbares, datiertes Originalrelease mit Prüfsumme, Lizenztext und vollständigem Abhängigkeitsmanifest. Die als 4.3.0.6 berichtete Fassung ist kein belastbarer Stable-Nachweis. Die angebotene Suche über fremde Streaming-Websites ist nicht auf nachweislich freigegebene Quellen begrenzt. Daher weder gebündelt noch per Nova-Installer eingerichtet. [Originalportal](https://streamxstream.github.io/xStreamRepoWeb/) · [Original-Projektkonto](https://github.com/streamxstream) · [Issue zum Versionsstand](https://github.com/michaz1988/michaz1988.github.io/issues/1)
+- **xShip:** Michaz’ ursprüngliches Issue nennt das Basispaket 2026.01.18. Die Original-Release-Liste führt aktuell nur EPG und sein aktiver Index keinen xShip-Eintrag. Der vom Mitentwickler verlinkte xS-Home-Index enthält zwei Repository-Pakete und einen Versionsdienst, jedoch kein xShip-ZIP. Ein neueres stabiles Omega-Paket mit nachvollziehbarer Integrität, Lizenz und Quellenfreigabe bleibt unbestätigt. Die bekannte Variante setzt auf Resolver und Drittanbieter-Hoster. Es wurde deshalb kein Installationsweg zu einem nicht abgesicherten Paket eingebaut. [Michaz-Original](https://github.com/michaz1988/michaz1988.github.io) · [Basispaket im Original-Issue](https://github.com/michaz1988/michaz1988.github.io/issues/61) · [Entwicklerverweis](https://github.com/michaz1988/michaz1988.github.io/issues/77) · [xS-Home-Index](https://github.com/xS-Home/xs-home.github.io/blob/master/zips/addons.xml)
 
 ## Gebündelt und offiziell verfügbar
 

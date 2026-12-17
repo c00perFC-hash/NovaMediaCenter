@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import struct
 import time
+import xml.etree.ElementTree as ET
 
 from .bundle import ADDON_ID, SKIN, Placement, ordered_selection, read_bundle, stage_bundle
 from .state import read_json, write_json
@@ -84,6 +85,9 @@ def kodi_snapshot(profile, rpc, kodi_profile, addon_ids):
     result = profile.backup(original_language)
     data = read_json(result)
     data["skin"] = skin
+    preferences = profile.path / "personal-sources.json"
+    if preferences.is_file():
+        data["personal_sources"] = read_json(preferences)
     write_json(result, data)
     capture_files(result, kodi_profile, skin, addon_ids)
     return result
@@ -109,15 +113,18 @@ def install_complete(app, rpc, xbmc, vfs, root, keys, german, operation):
     edition = root / "resources/build"
     packages = read_bundle(edition)
     chosen = [entry["id"] for entry in app.catalog if entry["key"] in keys]
-    # The complete preset offers all verified bundled top-level add-ons.
-    if operation == "full":
-        chosen.extend(item["id"] for item in packages.values()
-                      if item.get("category") in {"mediathek", "program", "audio"})
     selected = ordered_selection(packages, [SKIN] + [item for item in chosen if item in packages])
     home = Path(vfs.translatePath("special://home/"))
     addons = home / "addons"
     profile = Path(vfs.translatePath("special://profile/"))
-    repair = operation in {"repair", "skin"}
+    skin_manifest = addons / SKIN / "addon.xml"
+    try:
+        existing_skin_version = ET.parse(skin_manifest).getroot().get("version")
+    except (OSError, ET.ParseError):
+        existing_skin_version = None
+    repair = operation in {"repair", "skin"} or (
+        (addons / SKIN).is_dir() and existing_skin_version != packages[SKIN]["version"]
+    )
     before_skin = setting(rpc, SKIN_SETTING)
     before_language = app.language()
     if not addons.is_dir() or addons.is_symlink():

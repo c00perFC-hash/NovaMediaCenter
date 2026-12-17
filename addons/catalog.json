@@ -3,14 +3,14 @@
     "key": "ard",
     "label": "ARD Mediathek",
     "id": "plugin.video.ardmediathek_de",
-    "recommended": true,
+    "recommended": false,
     "section": "mediathek"
   },
   {
     "key": "zdf",
     "label": "ZDF Mediathek (Lite)",
     "id": "plugin.video.zdf_de_lite",
-    "recommended": true,
+    "recommended": false,
     "section": "mediathek"
   },
   {
@@ -87,14 +87,14 @@
     "key": "radiobrowser",
     "label": "Radio Browser",
     "id": "plugin.audio.radiobrowser",
-    "recommended": true,
+    "recommended": false,
     "section": "radio"
   },
   {
     "key": "search",
     "label": "Global Search",
     "id": "script.globalsearch",
-    "recommended": true,
+    "recommended": false,
     "section": "tool"
   },
   {

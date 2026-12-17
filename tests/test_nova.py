@@ -136,6 +136,25 @@ class InstallerTests(unittest.TestCase):
             command.assert_not_called()
 
 
+class PersonalSourcesTests(unittest.TestCase):
+    def test_routes_without_dialog_and_falls_back_to_native_library(self):
+        from resources.nova.personal import PersonalSources
+        from resources.nova.state import write_json
+        with tempfile.TemporaryDirectory() as folder:
+            source = PersonalSources(Path(folder) / "sources.json")
+            calls, notices = [], []
+            kodi = SimpleNamespace(executebuiltin=lambda command, wait: calls.append(command))
+            dialog = SimpleNamespace(notification=lambda title, message: notices.append(message))
+            write_json(source.path, {"movies": "tmdb", "series": "tmdb"})
+            source.open("movies", kodi, dialog, lambda addon: True)
+            self.assertIn("tmdb_type=movie", calls[-1])
+            self.assertEqual(notices, [])
+            source.open("series", kodi, dialog, lambda addon: False)
+            self.assertIn("videodb://tvshows/titles/", calls[-2])
+            self.assertEqual(calls[-1], "Container.SetViewMode(51)")
+            self.assertEqual(len(notices), 1)
+
+
 class BundleTests(unittest.TestCase):
     def test_platform_uses_kodi_process_bitness(self):
         from resources.nova.edition import architecture

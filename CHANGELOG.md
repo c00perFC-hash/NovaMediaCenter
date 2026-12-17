@@ -1,5 +1,13 @@
 # Änderungen
 
+## 2.1.0 Personal Edition – 2026-12-17
+
+- Vier native, direkt ausführbare Kacheln mit eigenen Fantasy-Illustrationen, Goldfokus und festen Maus-/Tastatur-/D-Pad-Wegen.
+- Individuelle Film- und Serienquellen, direkter Rückfall auf die Kodi-Bibliothek und eigene Cover-Platzhalter.
+- Sichtbares Systemmenü für Quellen, Add-ons, Updates, Design und Sicherungen.
+- Der Installer erkennt einen älteren Nova-Skin und ersetzt ihn mit Rücksetzpfad. Die Standardinstallation richtet keine unnötigen Medien-Add-ons ein.
+- Neuprüfung von xStream und xShip einschließlich der öffentlich sichtbaren Originalindizes.
+
 ## 2.0.0 Complete Edition – 2026-12-17
 
 - Native Kodi-Oberfläche Nova mit zwölf Hauptbereichen, deutscher Navigation, lokalen Poster-Reihen und optionalen TMDb-Reihen.

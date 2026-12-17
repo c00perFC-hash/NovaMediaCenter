@@ -224,3 +224,5 @@ __marimo__/
 
 # Complete Edition release binaries are built by GitHub Actions.
 /builds/2.0.0/
+
+/builds/2.1.0/

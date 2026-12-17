@@ -1,17 +1,10 @@
-# NovaMediaCenter 2.0.0 Complete Edition
+# NovaMediaCenter 2.1.0 Personal Edition
 
-Deutschsprachiges Kodi-Build mit nativem Nova-Skin, vorkonfigurierten Film-, Serien-, Live-TV- und Mediathekbereichen sowie ressourcenschonenden Startseiten-Widgets. Primär für Fire TV Stick 4K mit Kodi 21 Omega, zusätzlich für Android ARMv7/ARM64 und Windows 10/11 mit Kodi x64.
+Kodi-Skin für Filme und Serien mit vier großen Kacheln **Filme**, **Serien**, **Favoriten** und **System**. Die eigens erzeugten Burgen-, Berg- und Schildmotive verwenden Schwarz, Anthrazit und Gold. Film- und Serienquellen sind getrennt konfigurierbar.
 
-- [Downloadseite und Kodi-Dateimanager-Quelle](https://c00perfc-hash.github.io/NovaMediaCenter/)
-- [Installationsanleitung](INSTALL.md)
-- [Add-on-Katalog und Entscheidungen](ADDON_COMPATIBILITY.md)
-- [Versionen mit SHA-256 für gebündelte Add-ons](addons/bundle.lock.json)
-- [Geprüfte Originalquellen und Versionen](addons/catalog-reviewed.json)
-- [Abschlussbericht](codex-tasks/auftrag-abgeschlossen.txt)
+Primäres Ziel ist der Fire TV Stick 4K mit Kodi 21 Omega. Das Universalpaket unterstützt auch Android ARMv7/ARM64 und Windows x64. Es enthält den nativen Nova-Skin und die bereits lizenzierten Originalpakete für die benutzerdefinierte Installation.
 
-Das Universal-ZIP ist das installierbare Nova-Programm-Add-on. Nach dem Start des Installers aktiviert die Komplettinstallation den nativen Skin. Bibliothek, PVR, Favoriten, Video-Add-ons und Einstellungen verwenden die Kodi-eigenen Fenster.
-
-## Entwicklung
+[Downloadseite](https://c00perfc-hash.github.io/NovaMediaCenter/) · [Installation](INSTALL.md) · [Add-on-Prüfung](ADDON_COMPATIBILITY.md) · [Abschlussbericht](codex-tasks/auftrag-abgeschlossen.txt)
 
 ```sh
 python scripts/create_home.py
@@ -20,4 +13,4 @@ python scripts/build_release.py
 python -m unittest discover -s tests -v
 ```
 
-Der Paketgenerator benötigt Python 3.9 oder neuer. GitHub Actions veröffentlicht die Build-Ausgabe aus dem vorhandenen Pages-Workflow. Das Verzeichnis `builds/2.0.0/` ist lokale Ausgabe. Die Original-ZIPs unter `addons/vendor/` und deren Lizenztexte sind fest an den Lock gebunden. Nova-Installer und Repository stehen unter [MIT](LICENSE). Für den Skin gelten die [Skin-Lizenzhinweise](skins/skin.novamedia/NOVA-ORIGIN.txt).
+Der Paketgenerator benötigt Python 3.9 oder neuer. GitHub Actions veröffentlicht die Build-Ausgabe über Pages. Die Original-ZIPs sind im [Bundle-Lock](addons/bundle.lock.json) versioniert. Nova-Installer und Repository stehen unter [MIT](LICENSE). Der Skin enthält die [Lizenz- und Herkunftshinweise](skins/skin.novamedia/NOVA-ORIGIN.txt).
