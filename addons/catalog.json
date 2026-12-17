@@ -1,0 +1,114 @@
+[
+  {
+    "key": "ard",
+    "label": "ARD Mediathek",
+    "id": "plugin.video.ardmediathek_de",
+    "recommended": true,
+    "section": "mediathek"
+  },
+  {
+    "key": "zdf",
+    "label": "ZDF Mediathek (Lite)",
+    "id": "plugin.video.zdf_de_lite",
+    "recommended": true,
+    "section": "mediathek"
+  },
+  {
+    "key": "arte",
+    "label": "ARTE Mediathek",
+    "id": "plugin.video.artemediathek",
+    "recommended": false,
+    "section": "mediathek"
+  },
+  {
+    "key": "arteplus",
+    "label": "ARTE +7",
+    "id": "plugin.video.arteplussept",
+    "recommended": false,
+    "section": "mediathek"
+  },
+  {
+    "key": "ardaktuell",
+    "label": "ARD Aktuell",
+    "id": "plugin.video.ardaktuell",
+    "recommended": false,
+    "section": "mediathek"
+  },
+  {
+    "key": "3sat",
+    "label": "3sat Mediathek",
+    "id": "plugin.video.3satmediathek",
+    "recommended": false,
+    "section": "mediathek"
+  },
+  {
+    "key": "radio",
+    "label": "Radio (radio.de)",
+    "id": "plugin.audio.radio_de",
+    "recommended": false,
+    "section": "radio"
+  },
+  {
+    "key": "radiobrowser",
+    "label": "Radio Browser",
+    "id": "plugin.audio.radiobrowser",
+    "recommended": true,
+    "section": "radio"
+  },
+  {
+    "key": "search",
+    "label": "Global Search",
+    "id": "script.globalsearch",
+    "recommended": true,
+    "section": "tool"
+  },
+  {
+    "key": "pluto",
+    "label": "Pluto TV (PVR)",
+    "id": "pvr.plutotv",
+    "recommended": false,
+    "section": "tool"
+  },
+  {
+    "key": "youtube",
+    "label": "YouTube",
+    "id": "plugin.video.youtube",
+    "recommended": false,
+    "section": "mediathek"
+  },
+  {
+    "key": "plex",
+    "label": "Plex",
+    "id": "script.plex",
+    "recommended": false,
+    "section": "tool"
+  },
+  {
+    "key": "plexmod",
+    "label": "PlexMod",
+    "id": "script.plexmod",
+    "recommended": false,
+    "section": "tool"
+  },
+  {
+    "key": "iptv",
+    "label": "IPTV Simple Client",
+    "id": "pvr.iptvsimple",
+    "recommended": false,
+    "section": "tool"
+  },
+  {
+    "key": "trakt",
+    "label": "Trakt (Hintergrunddienst, Konto erforderlich)",
+    "id": "script.trakt",
+    "recommended": false,
+    "section": "tool"
+  },
+  {
+    "key": "backup",
+    "label": "Backup (Kodi-Profile)",
+    "id": "script.xbmcbackup",
+    "recommended": false,
+    "section": "tool"
+  }
+]

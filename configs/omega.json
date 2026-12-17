@@ -1,0 +1,46 @@
+{
+  "kodi_major": 21,
+  "language": "resource.language.de_de",
+  "menu": [
+    {
+      "label": "Startseite",
+      "action": "home"
+    },
+    {
+      "label": "Filme",
+      "action": "movies"
+    },
+    {
+      "label": "Serien",
+      "action": "tvshows"
+    },
+    {
+      "label": "Live-TV",
+      "action": "live"
+    },
+    {
+      "label": "Mediatheken",
+      "action": "media"
+    },
+    {
+      "label": "Meine Medien / NAS",
+      "action": "files"
+    },
+    {
+      "label": "Musik und Radio",
+      "action": "music"
+    },
+    {
+      "label": "Favoriten",
+      "action": "favourites"
+    },
+    {
+      "label": "Suche",
+      "action": "search"
+    },
+    {
+      "label": "Einstellungen",
+      "action": "settings"
+    }
+  ]
+}

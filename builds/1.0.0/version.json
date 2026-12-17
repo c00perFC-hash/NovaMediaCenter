@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "kodi_major": 21,
+  "packages": [
+    {
+      "id": "script.novamedia.installer",
+      "version": "1.0.0",
+      "path": "addons/script.novamedia.installer/script.novamedia.installer-1.0.0.zip",
+      "url": "https://c00perfc-hash.github.io/NovaMediaCenter/addons/script.novamedia.installer/script.novamedia.installer-1.0.0.zip",
+      "sha256": "a48494146e7b7c0c164e058317ef96a11dd1d51a1d75fb9119566f3c0b83aaed",
+      "bytes": 10690
+    },
+    {
+      "id": "repository.novamedia",
+      "version": "1.0.0",
+      "path": "addons/repository.novamedia/repository.novamedia-1.0.0.zip",
+      "url": "https://c00perfc-hash.github.io/NovaMediaCenter/addons/repository.novamedia/repository.novamedia-1.0.0.zip",
+      "sha256": "3f08c63688378b96808ddc0265e4acaa3d3580fe6ae478525c7ec90e7e155117",
+      "bytes": 1301
+    }
+  ]
+}

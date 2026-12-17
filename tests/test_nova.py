@@ -1,0 +1,128 @@
+import contextlib
+import hashlib
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+from types import ModuleType, SimpleNamespace
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+from scripts import build_release
+
+ROOT = build_release.ROOT
+sys.path.insert(0, str(build_release.SOURCES[build_release.INSTALLER]))
+from resources.nova.state import Profile
+
+
+class ProfileTests(unittest.TestCase):
+    def test_round_trip_and_removed_addon(self):
+        with tempfile.TemporaryDirectory() as folder:
+            profile = Profile(folder, ["ard", "radio"])
+            profile.apply({"version": "1.0.0", "addons": ["ard", "removed"], "german": True})
+            snapshot = profile.backup("resource.language.en_gb")
+            profile.apply(None)
+            self.assertIsNone(profile.current())
+            language, saved = profile.load_backup(snapshot)
+            profile.apply(saved)
+            self.assertEqual(language, "resource.language.en_gb")
+            self.assertEqual(profile.current()["addons"], ["ard"])
+
+    def test_damaged_profile_can_be_backed_up_before_repair(self):
+        with tempfile.TemporaryDirectory() as folder:
+            profile = Profile(folder, [])
+            profile.selection.write_text("{", encoding="utf-8")
+            backup = profile.backup("resource.language.de_de")
+            self.assertEqual(json.loads(backup.read_bytes())["build_raw"], "{")
+            with self.assertRaises(ValueError):
+                profile.load_backup(backup)
+
+    def test_restore_rejects_non_language_setting(self):
+        with tempfile.TemporaryDirectory() as folder:
+            profile = Profile(folder, [])
+            path = Path(folder) / "backup.json"
+            path.write_text('{"schema":1,"language":"arbitrary","build_raw":null}')
+            with self.assertRaises(ValueError):
+                profile.load_backup(path)
+
+
+class InstallerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        addon = build_release.SOURCES[build_release.INSTALLER]
+        stubs = {name: ModuleType(name) for name in ("xbmc", "xbmcaddon", "xbmcgui", "xbmcvfs")}
+        stubs["xbmcgui"].WindowXMLDialog = object
+        spec = importlib.util.spec_from_file_location("resources.nova.app_test", addon / "resources/nova/app.py")
+        cls.app = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, stubs):
+            spec.loader.exec_module(cls.app)
+
+    def test_optional_failure_does_not_skip_other_addons(self):
+        app = self.app
+        with tempfile.TemporaryDirectory() as folder:
+            installer = object.__new__(app.Installer)
+            installer.profile = Profile(folder, ["ard", "radio"])
+            installer.version = "1.0.0"
+            installer.catalog = [
+                {"key": "ard", "id": "plugin.ard", "label": "ARD"},
+                {"key": "radio", "id": "plugin.radio", "label": "Radio"},
+            ]
+            installer.language = lambda: "resource.language.en_gb"
+            installer.log = SimpleNamespace(info=lambda *args: None, warning=lambda *args: None)
+            attempts, messages = [], []
+            installer.message = messages.append
+
+            def install(addon_id):
+                attempts.append(addon_id)
+                return addon_id != "plugin.ard"
+
+            installer.ensure_addon = install
+            installer.apply_build(["ard", "radio"], False, "test")
+            self.assertEqual(attempts, ["plugin.ard", "plugin.radio"])
+            self.assertIn("Offen: ARD", messages[0])
+            self.assertEqual(len(list(installer.profile.backups.glob("*.json"))), 1)
+            self.assertEqual(installer.profile.current()["addons"], ["ard", "radio"])
+
+    def test_third_party_origin_blocks_automatic_install(self):
+        app = self.app
+        installer = object.__new__(app.Installer)
+        installer.log = SimpleNamespace(warning=lambda *args: None)
+        with patch.object(app, "installed", return_value=False), patch.object(
+            app, "rpc", return_value={"addons": [{"addonid": app.OFFICIAL}, {"addonid": "repository.other"}]}
+        ), patch.object(app.xbmc, "executebuiltin", create=True) as command:
+            self.assertFalse(installer.ensure_addon("plugin.ard"))
+            command.assert_not_called()
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_release_structure_hashes_and_reproducibility(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+            first, second = Path(folder) / "first", Path(folder) / "second"
+            build_release.build(first)
+            build_release.build(second)
+            for path in first.rglob("*"):
+                if path.is_file():
+                    self.assertEqual(path.read_bytes(), (second / path.relative_to(first)).read_bytes())
+            manifest = json.loads((first / "version.json").read_bytes())
+            self.assertEqual({package["id"] for package in manifest["packages"]}, set(build_release.SOURCES))
+            for package in manifest["packages"]:
+                path = first / package["path"]
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), package["sha256"])
+                with ZipFile(path) as archive:
+                    self.assertIn(package["id"] + "/addon.xml", archive.namelist())
+            installer = first / next(
+                item["path"] for item in manifest["packages"] if item["id"] == build_release.INSTALLER
+            )
+            with ZipFile(installer) as archive:
+                files = archive.namelist()
+                self.assertTrue(any(name.endswith("/1080i/NovaHome.xml") for name in files))
+                self.assertTrue(any(name.endswith("/nova/app.py") for name in files))
+            feed = (first / "addons/addons.xml").read_bytes()
+            self.assertEqual(hashlib.md5(feed, usedforsecurity=False).hexdigest(),
+                             (first / "addons/addons.xml.md5").read_text().strip())
+            for line in (first / "SHA256SUMS.txt").read_text().splitlines():
+                expected, name = line.split("  ", 1)
+                self.assertEqual(hashlib.sha256((first / name).read_bytes()).hexdigest(), expected)

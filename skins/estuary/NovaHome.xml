@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">100</defaultcontrol>
+  <coordinates><left>0</left><top>0</top></coordinates>
+  <controls>
+    <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="FF10151D">nova-pixel.png</texture></control>
+    <control type="image"><left>100</left><top>199</top><width>1720</width><height>2</height><texture colordiffuse="FF294253">nova-pixel.png</texture></control>
+    <control type="label"><left>100</left><top>74</top><width>1720</width><height>106</height><font>font45</font><textcolor>FFF2F7FC</textcolor><aligny>center</aligny><label>NovaMediaCenter</label></control>
+    <control type="button" id="100">
+      <left>100</left><top>239</top><width>844</width><height>116</height>
+      <label>Startseite</label><font>font32</font><textoffsetx>30</textoffsetx><aligny>center</aligny>
+      <textcolor>FFE4EDF4</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF126381">nova-pixel.png</texturefocus>
+      <texturenofocus colordiffuse="FF1D2A38">nova-pixel.png</texturenofocus>
+      <onup>108</onup><ondown>102</ondown>
+      <onleft>101</onleft><onright>101</onright>
+    </control>
+    <control type="button" id="101">
+      <left>976</left><top>239</top><width>844</width><height>116</height>
+      <label>Filme</label><font>font32</font><textoffsetx>30</textoffsetx><aligny>center</aligny>
+      <textcolor>FFE4EDF4</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF126381">nova-pixel.png</texturefocus>
+      <texturenofocus colordiffuse="FF1D2A38">nova-pixel.png</texturenofocus>
+      <onup>109</onup><ondown>103</ondown>
+      <onleft>100</onleft><onright>100</onright>
+    </control>
+    <control type="button" id="102">
+      <left>100</left><top>378</top><width>844</width><height>116</height>
+      <label>Serien</label><font>font32</font><textoffsetx>30</textoffsetx><aligny>center</aligny>
+      <textcolor>FFE4EDF4</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF126381">nova-pixel.png</texturefocus>
+      <texturenofocus colordiffuse="FF1D2A38">nova-pixel.png</texturenofocus>
+      <onup>100</onup><ondown>104</ondown>
+      <onleft>103</onleft><onright>103</onright>
+    </control>
+    <control type="button" id="103">
+      <left>976</left><top>378</top><width>844</width><height>116</height>
+      <label>Live-TV</label><font>font32</font><textoffsetx>30</textoffsetx><aligny>center</aligny>
+      <textcolor>FFE4EDF4</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF126381">nova-pixel.png</texturefocus>
+      <texturenofocus colordiffuse="FF1D2A38">nova-pixel.png</texturenofocus>
+      <onup>101</onup><ondown>105</ondown>
+      <onleft>102</onleft><onright>102</onright>
+    </control>
+    <control type="button" id="104">
+      <left>100</left><top>517</top><width>844</width><height>116</height>
+      <label>Mediatheken</label><font>font32</font><textoffsetx>30</textoffsetx><aligny>center</aligny>
+      <textcolor>FFE4EDF4</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF126381">nova-pixel.png</texturefocus>
+      <texturenofocus colordiffuse="FF1D2A38">nova-pixel.png</texturenofocus>
+      <onup>102</onup><ondown>106</ondown>
+      <onleft>105</onleft><onright>105</onright>
+    </control>
+    <control type="button" id="105">
+      <left>976</left><top>517</top><width>844</width><height>116</height>
+      <label>Meine Medien / NAS</label><font>font32</font><textoffsetx>30</textoffsetx><aligny>center</aligny>
+      <textcolor>FFE4EDF4</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF126381">nova-pixel.png</texturefocus>
+      <texturenofocus colordiffuse="FF1D2A38">nova-pixel.png</texturenofocus>
+      <onup>103</onup><ondown>107</ondown>
+      <onleft>104</onleft><onright>104</onright>
+    </control>
+    <control type="button" id="106">
+      <left>100</left><top>656</top><width>844</width><height>116</height>
+      <label>Musik und Radio</label><font>font32</font><textoffsetx>30</textoffsetx><aligny>center</aligny>
+      <textcolor>FFE4EDF4</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF126381">nova-pixel.png</texturefocus>
+      <texturenofocus colordiffuse="FF1D2A38">nova-pixel.png</texturenofocus>
+      <onup>104</onup><ondown>108</ondown>
+      <onleft>107</onleft><onright>107</onright>
+    </control>
+    <control type="button" id="107">
+      <left>976</left><top>656</top><width>844</width><height>116</height>
+      <label>Favoriten</label><font>font32</font><textoffsetx>30</textoffsetx><aligny>center</aligny>
+      <textcolor>FFE4EDF4</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF126381">nova-pixel.png</texturefocus>
+      <texturenofocus colordiffuse="FF1D2A38">nova-pixel.png</texturenofocus>
+      <onup>105</onup><ondown>109</ondown>
+      <onleft>106</onleft><onright>106</onright>
+    </control>
+    <control type="button" id="108">
+      <left>100</left><top>795</top><width>844</width><height>116</height>
+      <label>Suche</label><font>font32</font><textoffsetx>30</textoffsetx><aligny>center</aligny>
+      <textcolor>FFE4EDF4</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF126381">nova-pixel.png</texturefocus>
+      <texturenofocus colordiffuse="FF1D2A38">nova-pixel.png</texturenofocus>
+      <onup>106</onup><ondown>100</ondown>
+      <onleft>109</onleft><onright>109</onright>
+    </control>
+    <control type="button" id="109">
+      <left>976</left><top>795</top><width>844</width><height>116</height>
+      <label>Einstellungen</label><font>font32</font><textoffsetx>30</textoffsetx><aligny>center</aligny>
+      <textcolor>FFE4EDF4</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF126381">nova-pixel.png</texturefocus>
+      <texturenofocus colordiffuse="FF1D2A38">nova-pixel.png</texturenofocus>
+      <onup>107</onup><ondown>101</ondown>
+      <onleft>108</onleft><onright>108</onright>
+    </control>
+    <control type="label"><left>100</left><top>957</top><width>1720</width><height>48</height><font>font12</font><textcolor>FFA0B6C5</textcolor><aligny>center</aligny><label>OK · Öffnen    /    Zurücktaste · Kodi</label></control>
+  </controls>
+</window>
