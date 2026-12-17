@@ -13,6 +13,7 @@ Standalone: builds/3.1.0/NovaMediaCenter-3.1.0-Dirk-Intro.mp4.
 Paketdatei: skins/skin.novamedia/media/nova/dirk-intro.mp4.
 FFmpeg-Messung: 10,00 s, 1920 × 1080, 30 fps, H.264 High, yuv420p,
 AAC-LC 48 kHz Stereo, 4.041.451 Byte. Mittelwert −24,6 dBFS, Spitze −8,1 dBFS.
+SHA-256: 0f6c0ca74b6654355e137fdd7c4b660db22f42b4ab5a1413e8a9600adde374af.
 Eigenes synthetisiertes Audio und für das Projekt generierte Bildmotive.
 Verwendete Motive und CC BY-SA 4.0: docs/dirk-edition-artwork.md.
 
@@ -42,6 +43,15 @@ Kodi hat im getrennten Windows-Profil Repository, Installer und aktiven Skin
 blieb bytegleich. Die beiden Test-Add-ons blieben aktiv und starteten nach
 dem Update direkt über die Kacheln. Das persönliche Profil blieb unangetastet.
 Initialer Release-Commit: b13ebe13021651e7448e8a260369aac874ae0b6b.
-Der finale Prüfstand ergänzt die Integritätsprüfung der beiden Introdateien.
+Final veröffentlichter Stand: 5708a18091461e2a983850cd69bc8ec9bfcf4205.
+GitHub Actions und Pages erfolgreich:
+https://github.com/c00perfc-hash/NovaMediaCenter/actions/runs/50157936292
+13 automatisierte Release-Tests bestanden. Öffentlich geprüft: drei ZIPs
+mit CRC und SHA-256, interne MP4-Prüfsummen, 3.1.0-Manifest, Feed-MD5 und
+sechs echte Kodi-Aufnahmen. Paketgrößen: Repository 1.291 Byte, Installer
+17.300.509 Byte, Skin 14.492.958 Byte. Der frühere lokale ZIP-Import bleibt
+eine separate Arbeitskopie-Änderung außerhalb dieses Releases.
 https://c00perfc-hash.github.io/NovaMediaCenter/
 https://c00perfc-hash.github.io/NovaMediaCenter/repository.novamedia-3.1.0.zip
+https://c00perfc-hash.github.io/NovaMediaCenter/addons/script.novamedia.installer/script.novamedia.installer-3.1.0.zip
+https://c00perfc-hash.github.io/NovaMediaCenter/addons/skin.novamedia/skin.novamedia-3.1.0.zip
