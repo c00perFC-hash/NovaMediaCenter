@@ -63,7 +63,10 @@ Ursache ist nicht belegt. Es erfolgt kein ungeprüfter Quellenwechsel.
 ABNAHME UND VERÖFFENTLICHUNG
 Build und 12 automatisierte Tests erfolgreich. Kodi 21.3 unter Windows: Installation im portablen Profil, Skin-Bestätigung, Filme, Serien, Favoriten, System und direktes Beenden mit Richtungstasten/OK geprüft. Fünf echte Screenshots unter screenshots/3.0.0. Native Kodi-Dialoge des englischen Testprofils verwenden dessen Sprache. GitHub: Release f69b38973bba21c6875ffd37c470ab5f751da689 und fünf
 Screenshots im Folgecommit 0a08106dc0c7bd0f6c9f2231394a750d9b30dfba.
-Die Pages-Deployments für beide Commits waren erfolgreich.
+Final veröffentlicht: be464d8ade6ec131bb16932a34c707d7b5999430.
+Actions und Pages erfolgreich: https://github.com/c00perfc-hash/NovaMediaCenter/actions/runs/50074463064
+Öffentlich verifiziert: SHA-256, ZIP-CRC, Feed und MD5, Manifest 3.0.0,
+fünf Screenshots und Skin-Vorschaubilder. Privates ZIP und Inventar: HTTP 404.
 https://c00perfc-hash.github.io/NovaMediaCenter/
 https://c00perfc-hash.github.io/NovaMediaCenter/repository.novamedia-3.0.0.zip
 https://c00perfc-hash.github.io/NovaMediaCenter/addons/script.novamedia.installer/script.novamedia.installer-3.0.0.zip
@@ -86,8 +89,8 @@ Der Skin 3.0.0 wurde direkt aus demselben Repository frisch installiert.
 Es wurde kein neues lokales ZIP für diesen Updateversuch verwendet. Ein
 In-place-Upgrade des Skins und der Erhalt von Einstellungen, Video-Add-ons
 sowie zusätzlichen Repository-Konfigurationen im Updateprofil sind offen.
-Die Mausaufrufe der Film-/Serienkacheln und die Wiedergabe über individuell
-eingerichtete Quellen wurden im Windows-Test nicht praktisch verifiziert.
+Die Film- und Serienbibliotheken öffneten sich auch per Mausklick. Die
+Wiedergabe über individuell eingerichtete Quellen bleibt ungetestet.
 
 Öffentlich installieren: In Kodi 21 unter Einstellungen → Dateimanager
 die oben genannte Pages-Adresse hinzufügen. Dann unter Add-ons → Aus
