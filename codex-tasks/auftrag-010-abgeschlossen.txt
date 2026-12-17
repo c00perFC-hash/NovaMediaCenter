@@ -25,3 +25,14 @@ Der gezielte Regressionstest prüft die Kodi-Abfrage, getrennte dauerhafte
 Auswahl, direkten Start und den Rückfall zur Kodi-Bibliothek. Der Build erzeugt
 Repository-, Installer- und Skin-ZIP sowie Feed, Manifest und Prüfsummen.
 https://c00perfc-hash.github.io/NovaMediaCenter/
+
+Ergebnis
+12 Tests bestanden im exakten veröffentlichten Quellstand. Ein zusätzlicher
+Praxistest in der portablen Instanz war bei geöffneter persönlicher Kodi-Instanz
+nicht möglich. Fire OS wurde für diesen Hotfix nicht separat praktisch geprüft.
+
+Release-Commit: 6b37978b007fd54b192d690a3a6f2fe889f14f73
+Pages-Deployment erfolgreich:
+https://github.com/c00perfc-hash/NovaMediaCenter/actions/runs/50127422071
+Öffentlich verifiziert: Manifest und Repository-Feed 3.0.1, Feed-MD5,
+SHA-256 und ZIP-CRC für die Downloadpakete sowie die Downloadseite.
