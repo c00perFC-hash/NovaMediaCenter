@@ -1,65 +1,53 @@
-Entwicklungsauftrag 002 – NovaMediaCenter v1.0.1
+Entwicklungsauftrag 003 – NovaMediaCenter v1.0.2
 Stand: 17. Dezember 2026
 
-UMGESETZT
-Dunkles Nova-Menü mit zwölf Fernbedienungszielen, drei Spalten und deutlichem
-Fokus. Video-Add-ons öffnet die native Liste aktiver Video-Add-ons. Filme und
-Serien öffnen getrennte Titelübersichten; bei leerer Bibliothek bietet Nova
-einen Wechsel zu den Videoquellen an. Entdecken startet den optionalen
-TMDb Helper. Nova verwendet lokale UI-Ressourcen und keinen eigenen Dienst.
+URSACHE UND KORREKTUR
+Die Meldung „anderes Betriebssystem“ kam aus der Plattformprüfung des
+Nova Installers. Diese ließ bisher nur Kodis System.Platform.Android zu,
+obwohl beide addon.xml-Dateien plattformneutral waren. Die Plattformprüfung
+erkennt jetzt Windows sowie Android / Fire OS und unterscheidet ein fremdes
+Betriebssystem von einer inkompatiblen Kodi-Hauptversion.
 
-TATSÄCHLICH INTEGRIERTE ADD-ONS
-Neu und optional über das Kodi-Omega-Repository: TMDb Helper, Sportschau,
-ORF ON, ORF Radiothek und SRF Play TV. Sie sind im Installer auswählbar.
-Bestehender Standard: ARD Mediathek, ZDF Mediathek Lite, Radio Browser und Global
-Search. Bestehende Optionen: ARTE Mediathek, ARTE +7, ARD Aktuell, 3sat Mediathek,
-Radio (radio.de), Pluto TV PVR, YouTube, Plex, PM4K for Plex, IPTV Simple Client,
-Trakt und Backup. Kodi lädt die Originalpakete; Nova veröffentlicht nur seine
-eigenen zwei Add-ons. Das separat installierbare Kodinerds-Repository ist
-nach Aktivierung über Nova → Einstellungen direkt erreichbar.
+UNTERSTÜTZTE PLATTFORMEN
+Kodi 21 Omega unter Windows (Entwicklung und Tests) sowie Android / Fire OS.
+Der Fire TV Stick 4K bleibt das primäre Zielgerät. Im Installer-Metadatensatz
+stehen windows und android. Fire OS verwendet Kodis Android-Plattformkennung.
+Das reine Repository bleibt plattformneutral. Menü, Add-on-Katalog und
+Fire-TV-Layout wurden für diesen Fix nicht verändert.
 
-QUELLENPRÜFUNG
-xStream, xShip, xVAULT und MovieScout sind wegen externer Streamquellen ohne
-belastbar belegte Inhaltsfreigabe nicht Teil des Nova-Katalogs. Für MovieScout
-wurde das Original inklusive der als Legal beschriebenen Variante gefunden;
-die veränderbare Scraper-Auswahl verhindert eine belastbare Abgrenzung.
-Joyn und RTL+ haben auffindbare Community-Originale. Die Autorisierung des
-Clients und die reguläre Konto-/DRM-Wiedergabe auf Fire OS bleiben ungeprüft.
-Quellen, Lizenzen und Details stehen in ADDON_COMPATIBILITY.md.
+ADD-ONS UND DATEIPFADE
+Windows verwendet dieselbe Add-on-Auswahl. Kodi wählt die Pakete und nativen
+Abhängigkeiten des jeweiligen Systems und der Architektur aus dem offiziellen
+Repository. Die bestehende Quellenprüfung gilt auf allen Plattformen.
+Regionale Wiedergaberechte und Kontoanforderungen richten sich nach dem Dienst.
+Tritt bei einem optionalen Paket ein Fehler auf, wird der Rest weiter versucht.
+Android-spezifische APK-/ADB-Schritte entfallen unter Windows und gehören
+ausschließlich zur Geräteanleitung. Der Installer verwendet
+xbmcvfs.translatePath für das Add-on-Verzeichnis und wie bisher für das
+Kodi-Profil, die lokale Wiederherstellungsdatei und den Kodi-Paketcache.
 
-INSTALLATION ÜBER DEN KODI-DATEIMANAGER
-1. Offizielles Kodi 21 Omega für den Fire TV installieren und starten.
-2. Kodi → Einstellungen (Zahnrad) → Dateimanager → Quelle hinzufügen.
-3. <Keine> wählen und diese Adresse einschließlich abschließendem / eingeben:
-   https://c00perfc-hash.github.io/NovaMediaCenter/
-4. Quelle NovaMediaCenter nennen und mit OK speichern.
-5. Einstellungen → System → Add-ons → Unbekannte Quellen aktivieren.
-6. Add-ons → Aus ZIP-Datei installieren → NovaMediaCenter öffnen und
-   repository.novamedia-1.0.1.zip wählen. Kodi lädt die Datei direkt per HTTPS.
-7. Add-ons → Aus Repository installieren → NovaMediaCenter Repository →
-   Programm-Add-ons → NovaMediaCenter → Installieren wählen.
-8. NovaMediaCenter unter Programm-Add-ons starten und Einrichtung wählen.
-   Unbekannte Quellen nach der ZIP-Installation wieder deaktivieren.
+INSTALLATION
+1. Offizielles Kodi 21 Omega für Windows oder Android / Fire OS starten.
+2. Unter Einstellungen > Dateimanager > Quelle hinzufügen die Adresse
+   https://c00perfc-hash.github.io/NovaMediaCenter/ als NovaMediaCenter speichern.
+3. Unbekannte Quellen für die ZIP-Installation kurz aktivieren.
+4. Add-ons > Aus ZIP-Datei installieren > NovaMediaCenter öffnen und
+   repository.novamedia-1.0.2.zip wählen.
+5. Aus Repository installieren > NovaMediaCenter Repository >
+   Programm-Add-ons > NovaMediaCenter wählen und Nova öffnen.
+Bei einer bestehenden Installation reicht die Aktualisierung aus dem
+Nova-Repository. Siehe INSTALL.md für die vollständige Anleitung.
 
-INSTALLATIONSPAKETE UND FEED
-https://c00perfc-hash.github.io/NovaMediaCenter/repository.novamedia-1.0.1.zip
-https://c00perfc-hash.github.io/NovaMediaCenter/addons/script.novamedia.installer/script.novamedia.installer-1.0.1.zip
+PAKETE UND METADATEN
+https://c00perfc-hash.github.io/NovaMediaCenter/repository.novamedia-1.0.2.zip
+https://c00perfc-hash.github.io/NovaMediaCenter/addons/script.novamedia.installer/script.novamedia.installer-1.0.2.zip
 https://c00perfc-hash.github.io/NovaMediaCenter/addons/addons.xml
 https://c00perfc-hash.github.io/NovaMediaCenter/addons/addons.xml.md5
 https://c00perfc-hash.github.io/NovaMediaCenter/version.json
 https://c00perfc-hash.github.io/NovaMediaCenter/SHA256SUMS.txt
 
 VERÖFFENTLICHUNG UND ABNAHME
-Release-Commit 48aa284 auf main gepusht. GitHub Actions hat den Build und
-Pages-Deploy erfolgreich abgeschlossen.
-https://github.com/c00perFC-hash/NovaMediaCenter/actions/runs/50009266717
-
-Sieben automatisierte Tests bestanden. Öffentlich geprüft: Downloadseite,
-Kodi-lesbarer ZIP-Link im Stammverzeichnis, Installationsanleitung, Feed mit
-beiden Add-ons auf 1.0.1, MD5 des Feeds, Versionsmanifest, alle ZIPs samt
-SHA-256 und Paketinhalt. Das Root-ZIP und das Repository-ZIP im Feed sind
-bytegleich. builds/1.0.1 enthält die tatsächlich veröffentlichten ZIPs und
-Prüfsummen. Der Generator vereinheitlicht die Zeilenenden des Lizenztexts;
-ZIP-Kompression kann zwischen Python-Umgebungen byteweise abweichen.
-Fire-TV-Gerätetest für D-Pad, Kodi-HTTPS-Quellenauswahl und Wiedergabe offen.
-Siehe docs/FIRE_TV_TEST.md.
+Die Online-Prüfung folgt nach dem GitHub-Pages-Deployment.
+Die Windows-Erkennung ist durch einen automatisierten Regressionstest
+abgedeckt. Interaktive Kodi-Installation und Medienwiedergabe gehören zur
+Geräteabnahme. Siehe docs/FIRE_TV_TEST.md.

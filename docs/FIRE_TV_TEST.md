@@ -1,6 +1,6 @@
 # Geräteabnahme für Kodi 21 Omega
 
-Status der folgenden Tests bei Version 1.0.1: **offen**. Die automatisierten Prüfungen laufen ohne Kodi und ersetzen diese Abnahme nicht.
+Status der folgenden Tests bei Version 1.0.2: **offen**. Die automatisierten Prüfungen laufen ohne Kodi und ersetzen diese Abnahme nicht.
 
 | Prüfung | Erwartung |
 | --- | --- |
@@ -14,3 +14,10 @@ Status der folgenden Tests bei Version 1.0.1: **offen**. Die automatisierten Pr�
 | Legale Medienwiedergabe und NAS | ARD/ZDF, Webradio und eigene lokale/SMB-Medien öffnen sich, sofern die Quelle verfügbar ist. |
 | PVR und Videodecoder | IPTV Simple verwendet die Geräte-ABI und ein autorisiertes M3U. Lokaler 4K-Testclip spielt mit bestehender MediaCodec-Einstellung. |
 | Navigation und Ressourcen | Startzeit, Wechsel zwischen Menüpunkten und Prozessspeicher aufzeichnen; Leerlauf ohne Nova-Hintergrundprozess. |
+
+## Kurzprüfung mit Kodi 21 unter Windows
+
+- Das Repository und den Installer über dieselbe HTTPS-Quelle installieren.
+- **Kompatibilität prüfen** zeigt **Windows** und **Unterstützte Plattform**.
+- Die Komplettinstallation öffnet die Kodi-Paketdialoge. Ein optionaler PVR-Client wird für die Windows-Architektur aufgelöst.
+- Nova mit Tastatur öffnen, Sicherung erstellen und wiederherstellen und prüfen, ob das Profil im aktiven Kodi-Benutzerprofil liegt.

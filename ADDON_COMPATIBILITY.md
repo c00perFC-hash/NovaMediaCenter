@@ -4,6 +4,11 @@ Quellenstand: 17. Dezember 2026. **Standard** bezeichnet die vorausgewählten Ad
 
 Nova bezieht Add-ons bei der Einrichtung über Kodis Installationsdialog. Sind neben dem offiziellen Kodi- und dem Nova-Repository weitere Repositories aktiv oder fehlt das Kodi-Repository, überlässt Nova die Auswahl der konkreten Quelle dem Nutzer im Kodi-Browser. Nova veröffentlicht ausschließlich eigene Pakete. [Offizielles Kodi-Repository](https://kodi.wiki/view/Official_repository) · [Omega-Paketindex](https://mirrors.kodi.tv/addons/omega/)
 
+Kodi 21 unter Windows verwendet denselben Katalog wie Android und Fire OS. Kodi
+löst binäre Add-ons und Abhängigkeiten anhand des Betriebssystems und der
+Architektur auf. Die automatisierte Windows-Prüfung deckt die Installer-Freigabe
+ab; Wiedergabe und externe Dienste gehören zur Geräteabnahme.
+
 ## Im Nova Installer verfügbar
 
 | Add-on | Auswahl und Softwarelizenz | Einsatz und Grenzen |
@@ -13,11 +18,11 @@ Nova bezieht Add-ons bei der Einrichtung über Kodis Installationsdialog. Sind n
 | [Radio Browser](https://kodi.tv/addons/omega/plugin.audio.radiobrowser/) | Standard · GPL-3.0-or-later | DACH-Sender über die Länderauswahl; Verzeichnis mit externen Stream-URLs. Öffentlich freigegebene Sender wählen. |
 | [Global Search](https://kodi.tv/addons/omega/script.globalsearch/) | Standard · GPL-2.0-only | Lokale Kodi-Bibliothek durchsuchen. |
 | [Radio (radio.de)](https://github.com/XBMC-Addons/plugin.audio.radio_de) | Optional · GPL-2.0 laut Projekt | Spiegel enthält das Omega-Paket; Dienstverfügbarkeit am Gerät prüfen. |
-| [Pluto TV PVR](https://kodi.tv/addons/omega/pvr.plutotv/) | Optional · GPL-2.0-or-later | Offizielles Kodi-Verzeichnis führt Android armv7/aarch64. Regionale Pluto-Live-Kanäle im Kodi-TV-Menü; tatsächliches Angebot am Gerät prüfen. |
+| [Pluto TV PVR](https://kodi.tv/addons/omega/pvr.plutotv/) | Optional · GPL-2.0-or-later | Offizielles Kodi-Verzeichnis führt Windows und Android (armv7/aarch64). Regionale Pluto-Live-Kanäle im Kodi-TV-Menü; tatsächliches Angebot am Gerät prüfen. |
 | [YouTube](https://kodi.tv/addons/omega/plugin.video.youtube/) | Optional · GPL-2.0-only | Öffentlich zugängliche Videos und autorisierte Kontonutzung nach YouTube-Regeln. API-Schlüssel oder Anmeldung können nötig sein; mögliche Service-Komponente des Add-ons. |
 | [Plex](https://kodi.tv/addons/omega/script.plex/) | Optional · GPL-2.0-only | Originalentwickler Plex; ältere Omega-Veröffentlichung, Vermittlung und Login offen. Eigener oder freigegebener Plex-Server. |
 | [PM4K for Plex](https://kodi.tv/addons/omega/script.plexmod/) | Optional · GPL-2.0-only | Im offiziellen Kodi-Verzeichnis gelistete Plex-Alternative mit eigenem Upstream und optionalen Dienstfunktionen. |
-| [IPTV Simple Client](https://kodi.tv/addons/omega/pvr.iptvsimple/) | Optional · GPL-2.0-or-later | Android armv7/aarch64. Erfordert eine eigene zulässige M3U-Quelle, EPG optional; Nova enthält keine Liste. |
+| [IPTV Simple Client](https://kodi.tv/addons/omega/pvr.iptvsimple/) | Optional · GPL-2.0-or-later | Windows und Android armv7/aarch64. Erfordert eine eigene zulässige M3U-Quelle, EPG optional; Nova enthält keine Liste. |
 | [Trakt](https://kodi.tv/addons/omega/script.trakt/) | Optional · GPL-2.0-only | Hintergrunddienst. Bei Kopplung werden Wiedergabedaten und gewählte Bibliotheksdaten mit Trakt synchronisiert. |
 | [Backup](https://kodi.tv/addons/omega/script.xbmcbackup/) | Optional · MIT | Kodi-Profil sichern; Zielordner und Schutz des Backups selbst konfigurieren. |
 | [ARTE Mediathek](https://kodi.tv/addons/omega/plugin.video.artemediathek/) und [ARTE +7](https://kodi.tv/addons/omega/plugin.video.arteplussept/) | Optional · jeweils GPL-2.0-only | Deutsch-französisches öffentliches Angebot; ARTE +7 hat aktuellere Veröffentlichungen. |

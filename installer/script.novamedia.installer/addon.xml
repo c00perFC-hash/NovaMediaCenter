@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="script.novamedia.installer" name="NovaMediaCenter" version="1.0.1" provider-name="NovaMediaCenter">
+<addon id="script.novamedia.installer" name="NovaMediaCenter" version="1.0.2" provider-name="NovaMediaCenter">
   <requires><import addon="xbmc.python" version="3.0.0"/></requires>
   <extension point="xbmc.python.script" library="default.py"><provides>executable</provides></extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="de_DE">Nova-Startmenü und Installer</summary>
     <description lang="de_DE">Deutsches Startmenü für Kodi Omega mit Installation, Add-on-Auswahl und Sicherung der Nova-Konfiguration.</description>
-    <platform>all</platform>
+    <platform>windows android</platform>
     <license>MIT</license>
     <source>https://github.com/c00perFC-hash/NovaMediaCenter</source>
   </extension>

@@ -1,6 +1,10 @@
-# NovaMediaCenter 1.0.1 auf Fire TV installieren
+# NovaMediaCenter 1.0.2 installieren
 
-## 1. Offizielles Kodi installieren
+## 1. Kodi 21 Omega installieren
+
+**Windows:** Installiere die offizielle Windows-Version von Kodi 21 Omega und starte sie einmal. Fahre mit Schritt 2 im Kodi-Dateimanager fort. [Kodi für Windows](https://kodi.tv/download/windows/)
+
+**Android / Fire OS:** Folge den nächsten Schritten für einen Fire TV Stick. Auf einem anderen Android-Gerät installiere Kodi 21 Omega für die Gerätearchitektur und fahre mit Schritt 2 fort.
 
 Verwende Kodi **21.x Omega** aus der offiziellen Android-Quelle. Fire-TV-Modelle unterstützen je nach Fire OS unterschiedliche Android-ABIs. Bei ADB liefert `adb shell getprop ro.product.cpu.abilist` die verfügbaren ABIs. Wähle die passende offizielle APK für ARMv7A oder ARMv8A. [Kodi Android-Downloads](https://kodi.tv/download/android/) · [Kodi Fire-TV-Anleitung](https://kodi.wiki/view/HOW-TO:Install_Kodi_on_Fire_TV)
 
@@ -21,17 +25,17 @@ Verwende Kodi **21.x Omega** aus der offiziellen Android-Quelle. Fire-TV-Modelle
 1. Öffne in Kodi **Einstellungen** (Zahnrad) → **Dateimanager** → **Quelle hinzufügen**.
 2. Wähle **<Keine>** und gib die vollständige Adresse `https://c00perfc-hash.github.io/NovaMediaCenter/` ein. Vergib als Namen **NovaMediaCenter** und bestätige mit **OK**.
 3. Aktiviere unter **Einstellungen → System → Add-ons** vorübergehend **Unbekannte Quellen**.
-4. Öffne **Add-ons → Aus ZIP-Datei installieren → NovaMediaCenter** und wähle **repository.novamedia-1.0.1.zip**. Kodi lädt das ZIP von der eingetragenen HTTPS-Quelle.
+4. Öffne **Add-ons → Aus ZIP-Datei installieren → NovaMediaCenter** und wähle **repository.novamedia-1.0.2.zip**. Kodi lädt das ZIP von der eingetragenen HTTPS-Quelle.
 5. Öffne **Add-ons → Aus Repository installieren → NovaMediaCenter Repository → Programm-Add-ons → NovaMediaCenter → Installieren**. Ist das Repository gerade hinzugefügt worden, warte auf Kodis Aktualisierung und öffne es erneut.
 6. Deaktiviere **Unbekannte Quellen** nach der ZIP-Installation. Falls du ADB für die Kodi-APK verwendet hast, kannst du das Debugging am Fire TV wieder ausschalten.
 
-Für einen bestehenden Nova-Installer genügt im Add-on-Browser die Aktualisierung aus dem Nova-Repository. Prüfe bei Bedarf den Fingerabdruck eines manuell heruntergeladenen ZIPs unter PowerShell mit `Get-FileHash .\repository.novamedia-1.0.1.zip -Algorithm SHA256`. [Repository-ZIP](https://c00perfc-hash.github.io/NovaMediaCenter/repository.novamedia-1.0.1.zip) · [Prüfsummen](https://c00perfc-hash.github.io/NovaMediaCenter/SHA256SUMS.txt)
+Für einen bestehenden Nova-Installer genügt im Add-on-Browser die Aktualisierung aus dem Nova-Repository. Prüfe bei Bedarf den Fingerabdruck eines manuell heruntergeladenen ZIPs unter PowerShell mit `Get-FileHash .\repository.novamedia-1.0.2.zip -Algorithm SHA256`. [Repository-ZIP](https://c00perfc-hash.github.io/NovaMediaCenter/repository.novamedia-1.0.2.zip) · [Prüfsummen](https://c00perfc-hash.github.io/NovaMediaCenter/SHA256SUMS.txt)
 
 ## 3. Einrichten und bedienen
 
 1. Unter **Add-ons → Programm-Add-ons → NovaMediaCenter** öffnen. Bei der ersten Abfrage den Installer starten. **Komplettinstallation** richtet das deutsche Sprachpaket sowie ARD, ZDF, Radio und Global Search ein. Kodi zeigt die Paketbestätigungen nacheinander an.
 2. Falls der Installer offene Einträge meldet, kannst du sie im **Kodi Add-on repository** installieren und **Installation reparieren** ausführen. Das ist auch der Weg, wenn weitere Dritt-Repositories aktiv sind. Deutsch lässt sich alternativ über **Einstellungen → Benutzeroberfläche → Regional → Sprache** auswählen.
-3. Verwende Estuary unter **Einstellungen → Benutzeroberfläche → Skin**. Halte auf dem Nova-Add-on die OK-Taste gedrückt und wähle **Zu Favoriten hinzufügen**. Danach ist der Start über Kodis Favoriten erreichbar. Im Nova-Menü navigierst du mit dem Steuerkreuz. OK öffnet den Eintrag. Zurück führt aus Kodi-Unterfenstern zur vorherigen Kodi-Ansicht. Das Nova-Menü lässt sich über den Favoriten erneut öffnen.
+3. Verwende Estuary unter **Einstellungen → Benutzeroberfläche → Skin**. Halte auf dem Nova-Add-on die OK-Taste gedrückt und wähle **Zu Favoriten hinzufügen**. Danach ist der Start über Kodis Favoriten erreichbar. Im Nova-Menü navigierst du mit dem Steuerkreuz. OK öffnet den Eintrag. Zurück führt aus Kodi-Unterfenstern zur vorherigen Kodi-Ansicht. Das Nova-Menü lässt sich über den Favoriten erneut öffnen. Unter Windows kannst du dafür auch Pfeiltasten, Eingabe- und Zurücktaste verwenden.
 4. **Meine Medien / NAS** öffnet die Kodi-Videoquellen. Füge dort deinen SMB- oder NFS-Pfad hinzu. **Filme** und **Serien** öffnen die jeweilige Titelübersicht und bieten bei leerer Bibliothek den Wechsel zu den Videoquellen an. **Suche** durchsucht deine Kodi-Bibliothek. **Video-Add-ons** öffnet Kodis Liste der aktivierten Video-Add-ons. **Entdecken** öffnet TMDb Helper, sobald es optional installiert wurde. Für **Live-TV** IPTV Simple auswählen und anschließend eine eigene autorisierte M3U-Quelle sowie bei Bedarf EPG konfigurieren. **Mediatheken** und **Musik und Radio** zeigen die aktiven Katalog-Add-ons.
 
 ## Wartung

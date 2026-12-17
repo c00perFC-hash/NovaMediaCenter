@@ -8,6 +8,7 @@ import sys
 import tempfile
 from types import ModuleType, SimpleNamespace
 import unittest
+import xml.etree.ElementTree as ET
 from unittest.mock import patch
 from zipfile import ZipFile
 
@@ -87,6 +88,28 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual(len(list(installer.profile.backups.glob("*.json"))), 1)
             self.assertEqual(installer.profile.current()["addons"], ["ard", "radio"])
 
+    def test_omega_platform_gate(self):
+        app = self.app
+        installer = object.__new__(app.Installer)
+        installer.config = {"kodi_major": 21}
+        messages = []
+        installer.message = messages.append
+        cases = [
+            ("Windows", 21, True, "Windows"),
+            ("Android", 21, True, "Android / Fire OS"),
+            ("Windows", 20, False, "benötigt Kodi 21"),
+            ("Linux", 21, False, "Nicht unterstütztes Betriebssystem"),
+        ]
+        for platform, major, allowed, label in cases:
+            with self.subTest(platform=platform, major=major), patch.object(
+                app, "rpc", return_value={"version": {"major": major, "minor": 0}}
+            ), patch.object(
+                app.xbmc, "getCondVisibility",
+                side_effect=lambda condition: condition == f"System.Platform.{platform}", create=True
+            ), patch.object(app.xbmc, "getSkinDir", return_value="skin.estuary", create=True):
+                self.assertIs(installer.compatible(explain=True), allowed)
+                self.assertIn(label, messages[-1])
+
     def test_video_addons_opens_native_video_sources(self):
         app = self.app
         installer = object.__new__(app.Installer)
@@ -131,6 +154,10 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), package["sha256"])
                 with ZipFile(path) as archive:
                     self.assertIn(package["id"] + "/addon.xml", archive.namelist())
+                    root = ET.fromstring(archive.read(package["id"] + "/addon.xml"))
+                    platform = root.findtext("./extension[@point='xbmc.addon.metadata']/platform")
+                    expected = {"windows", "android"} if package["id"] == build_release.INSTALLER else {"all"}
+                    self.assertEqual(set(platform.split()), expected)
             installer = first / next(
                 item["path"] for item in manifest["packages"] if item["id"] == build_release.INSTALLER
             )

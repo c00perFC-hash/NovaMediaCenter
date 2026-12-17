@@ -1,0 +1,6 @@
+5f63c80fdb134d9208393e66940630f75aa7a81beb37ed52b3ba5a1a6f5266ab  addons/addons.xml
+9da1290f59ae950dc79041780bf5a9994cc0a6418b52b5eefed906dd39cc6bcd  addons/addons.xml.md5
+f1809ba4681d468a23a8b5a5be0beb368dc8b26c9a847313ff2930c0b1aaebbc  addons/repository.novamedia/repository.novamedia-1.0.2.zip
+e70560a6c131dd773ba088ffffeaec8eebfafd5140891e4b0ba2edb5643de70d  addons/script.novamedia.installer/script.novamedia.installer-1.0.2.zip
+f1809ba4681d468a23a8b5a5be0beb368dc8b26c9a847313ff2930c0b1aaebbc  repository.novamedia-1.0.2.zip
+593562168992573ba2fc21d5408708f6444ea73ba6a230d4d606e73d5094a59b  version.json

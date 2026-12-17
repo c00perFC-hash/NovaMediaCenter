@@ -90,22 +90,35 @@ class Installer:
 
     def platform(self):
         version = rpc("Application.GetProperties", properties=["version"])["version"]
-        android = xbmc.getCondVisibility("System.Platform.Android")
-        return version, android
+        if xbmc.getCondVisibility("System.Platform.Android"):
+            return version, "Android / Fire OS"
+        if xbmc.getCondVisibility("System.Platform.Windows"):
+            return version, "Windows"
+        return version, None
 
     def compatible(self, explain=False):
-        version, android = self.platform()
-        valid = version["major"] == self.config["kodi_major"] and android
+        version, platform = self.platform()
+        required_major = self.config["kodi_major"]
+        valid = version["major"] == required_major and platform is not None
         if explain or not valid:
-            os_name = "Android / Fire OS" if android else "anderes Betriebssystem"
-            status = "Zielplattform erkannt" if valid else "Außerhalb der Zielplattform"
+            os_name = platform or "Nicht unterstütztes Betriebssystem"
+            if valid:
+                status = "Unterstützte Plattform"
+            elif platform is None:
+                status = "Unterstützt: Windows und Android / Fire OS"
+            else:
+                status = f"Dieses Nova-Build benötigt Kodi {required_major}."
             skin = ("Estuary aktiv" if xbmc.getSkinDir() == "skin.estuary"
                     else "Nova-Fenster auf diesem Skin nicht geprüft")
+            details = {
+                "Windows": "Entwicklungs- und Testumgebung. Kodi wählt die passenden Pakete.",
+                "Android / Fire OS": "Fernbedienung und Wiedergabe am Zielgerät prüfen.",
+            }.get(platform, "")
             self.message(
                 f"Kodi {version['major']}.{version['minor']} · {os_name}\n"
                 f"{status}\n{skin}\n"
                 f"Nova-Repository: {'aktiv' if installed(REPOSITORY) else 'fehlt'}\n"
-                "Gerätemodell, Fernbedienung und Wiedergabe am Gerät prüfen."
+                f"{details}"
             )
         return valid
 

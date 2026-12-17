@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.0.2 – 2026-12-17
+
+- Der Installer unterstützt Kodi 21 Omega auf Windows sowie Android und Fire OS. Die Kompatibilitätsanzeige unterscheidet Betriebssystem und Kodi-Version.
+- Der Installer löst seinen Add-on-Pfad über Kodis VFS ebenso wie Profil-, Sicherungs- und Paketcache-Pfade auf.
+- Windows und Android sind in den Installer-Metadaten angegeben. Kodi löst native Abhängigkeiten über sein Original-Repository für die jeweilige Plattform auf.
+
 ## 1.0.1 – 2026-12-17
 
 - HTTPS-Installation über den Kodi-Dateimanager mit klickbarem Repository-ZIP im Stammverzeichnis der Downloadseite.
