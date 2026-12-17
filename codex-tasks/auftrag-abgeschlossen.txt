@@ -47,7 +47,13 @@ https://c00perfc-hash.github.io/NovaMediaCenter/version.json
 https://c00perfc-hash.github.io/NovaMediaCenter/SHA256SUMS.txt
 
 VERÖFFENTLICHUNG UND ABNAHME
-Die Online-Prüfung folgt nach dem GitHub-Pages-Deployment.
+Release-Commit 8a43777 auf main gepusht. GitHub Actions hat den Build und
+das Pages-Deployment erfolgreich abgeschlossen.
+https://github.com/c00perFC-hash/NovaMediaCenter/actions/runs/50013008114
+Acht automatisierte Tests bestanden. Öffentlich geprüft: Downloadseite,
+Root-ZIP, Repository- und Installer-ZIP samt CRC, SHA-256 und Versionsmanifest,
+Feed-XML mit beiden Add-ons auf 1.0.2, MD5 des Feeds und Plattform-Metadaten.
+Die lokale Release-Kopie enthält die veröffentlichten Pages-Artefakte.
 Die Windows-Erkennung ist durch einen automatisierten Regressionstest
 abgedeckt. Interaktive Kodi-Installation und Medienwiedergabe gehören zur
 Geräteabnahme. Siehe docs/FIRE_TV_TEST.md.
