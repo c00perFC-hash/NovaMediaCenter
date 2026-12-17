@@ -58,11 +58,42 @@ verwendet die Prüfsumme als Änderungsindikator und seinen lokalen Repo-Cache.
 Im aktuell gelesenen Profil war Nova 2.1.0 bereits im Cache, daher war das
 historische Angebot 1.0.1 dort nicht reproduzierbar. Die genaue historische
 Ursache ist nicht belegt. Es erfolgt kein ungeprüfter Quellenwechsel.
-Ein End-to-End-Upgrade mit Kodi ausschließlich über das alte Repository
-wird nur als erfolgreich ausgewiesen, falls tatsächlich beobachtet.
+
 
 ABNAHME UND VERÖFFENTLICHUNG
-Build und 12 automatisierte Tests erfolgreich. Kodi 21.3 unter Windows: Installation im portablen Profil, Skin-Bestätigung, Filme, Serien, Favoriten, System und direktes Beenden mit Richtungstasten/OK geprüft. Fünf echte Screenshots unter screenshots/3.0.0. Native Kodi-Dialoge des englischen Testprofils verwenden dessen Sprache. Pages-Prüfung folgt nach dem Push.
+Build und 12 automatisierte Tests erfolgreich. Kodi 21.3 unter Windows: Installation im portablen Profil, Skin-Bestätigung, Filme, Serien, Favoriten, System und direktes Beenden mit Richtungstasten/OK geprüft. Fünf echte Screenshots unter screenshots/3.0.0. Native Kodi-Dialoge des englischen Testprofils verwenden dessen Sprache. GitHub: Release f69b38973bba21c6875ffd37c470ab5f751da689 und fünf
+Screenshots im Folgecommit 0a08106dc0c7bd0f6c9f2231394a750d9b30dfba.
+Die Pages-Deployments für beide Commits waren erfolgreich.
+https://c00perfc-hash.github.io/NovaMediaCenter/
+https://c00perfc-hash.github.io/NovaMediaCenter/repository.novamedia-3.0.0.zip
+https://c00perfc-hash.github.io/NovaMediaCenter/addons/script.novamedia.installer/script.novamedia.installer-3.0.0.zip
+https://c00perfc-hash.github.io/NovaMediaCenter/addons/skin.novamedia/skin.novamedia-3.0.0.zip
+Paketgrößen auf Pages: Repository 1293 Bytes, Installer 7909128 Bytes,
+Skin 5104467 Bytes. Privatpaket lokal 7909744 Bytes, SHA-256
+7c2a9957fd1410c21d029369bb1842251d98a83b994366bd9f8de32962d231f8.
+
+Enthaltene optionale Add-ons: ARD Mediathek, ZDF Mediathek, ZDFtivi,
+3sat Mediathek, Maus, media.ccc.de und Global Search. Abhängigkeiten:
+libmediathek4, certifi, chardet, idna, urllib3, requests, libzdf, libard,
+routing und libwdr. Versionen und Lizenzen im öffentlichen bundle.lock.json.
+
+Getrenntes portables Updateprofil: Kodi erkannte 3.0.0 und aktualisierte
+repository.novamedia von 2.1.0. Der Herkunftswechsel vom manuell installierten
+Installer 2.1.0 erforderte Bestätigung. Der erste Versuch scheiterte an Kodis
+Verschieben des entpackten Verzeichnisses auf Windows. Ein zweiter Versuch
+über „Aus Repository installieren“ installierte den Installer 3.0.0 erfolgreich.
+Der Skin 3.0.0 wurde direkt aus demselben Repository frisch installiert.
+Es wurde kein neues lokales ZIP für diesen Updateversuch verwendet. Ein
+In-place-Upgrade des Skins und der Erhalt von Einstellungen, Video-Add-ons
+sowie zusätzlichen Repository-Konfigurationen im Updateprofil sind offen.
+Die Mausaufrufe der Film-/Serienkacheln und die Wiedergabe über individuell
+eingerichtete Quellen wurden im Windows-Test nicht praktisch verifiziert.
+
+Öffentlich installieren: In Kodi 21 unter Einstellungen → Dateimanager
+die oben genannte Pages-Adresse hinzufügen. Dann unter Add-ons → Aus
+ZIP-Datei installieren die Quelle öffnen, das Repository-ZIP wählen und
+anschließend über Aus Repository installieren → NovaMediaCenter Repository
+→ Programm-Add-ons → NovaMediaCenter den Installer starten.
 
 OFFENE GERÄTEPRÜFUNGEN
 Fire-TV-Fernbedienung und Leistung bedürfen der Geräteabnahme. xStream und xShip

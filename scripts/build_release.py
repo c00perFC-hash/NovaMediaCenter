@@ -180,6 +180,15 @@ def build(output):
     checksum_paths = ["addons/addons.xml", "addons/addons.xml.md5", "version.json",
                       "bundle.lock.json", "catalog-reviewed.json", "addon-catalog.json", "repository-catalog.json", repo_zip_name]
     checksum_paths.extend(item["path"] for item in packages)
+    for asset in documents[SKIN].findall("./extension/assets/*"):
+        filename = asset.text
+        if not filename:
+            continue
+        relative = f"addons/{SKIN}/{filename}"
+        destination = output / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes((SOURCES[SKIN] / filename).read_bytes())
+        checksum_paths.append(relative)
     (output / "SHA256SUMS.txt").write_bytes(
         "".join(f"{digest((output / name).read_bytes())}  {name}\n"
                 for name in sorted(checksum_paths)).encode("ascii")
